@@ -1,0 +1,15 @@
+{
+  "calibrated_on": "train_split_only",
+  "num_train_images": 308,
+  "morph_kernel_size": 5,
+  "best_params": {
+    "active_a_min": 134,
+    "active_v_max": 190,
+    "degrad_a_min": 130,
+    "degrad_b_min": 132,
+    "hsv_s_min": 55,
+    "hue_max": 24
+  },
+  "train_calibration_score": 0.371092,
+  "train_calibration_miou_256": 0.373207
+}

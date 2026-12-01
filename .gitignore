@@ -1,0 +1,26 @@
+# Virtual environment & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.DS_Store
+
+# Raw & preprocessed datasets (reproduce via src/download_data.py & src/preprocess.py)
+data/raw/
+data/processed/
+
+# Large PyTorch model weights (reproduce via src/train_segmentation.py)
+outputs/checkpoints/*.pt
+outputs/predictions/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

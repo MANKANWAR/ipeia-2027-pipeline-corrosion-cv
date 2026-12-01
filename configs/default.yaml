@@ -1,0 +1,86 @@
+seed: 42
+image_size: 512
+
+classes:
+  0:
+    name: "Intact Coating"
+    color_hex: "#2ecc71"
+    color_rgb: [46, 204, 113]
+  1:
+    name: "Coating Degradation"
+    color_hex: "#f1c40f"
+    color_rgb: [241, 196, 15]
+  2:
+    name: "Active Surface Corrosion"
+    color_hex: "#e74c3c"
+    color_rgb: [231, 76, 60]
+
+splits:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+
+dataset:
+  figshare_article_id: 16624663
+  doi: "10.7294/16624663"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  splits_path: "data/splits/splits.json"
+
+preprocessing:
+  glare:
+    v_min: 235
+    s_max: 35
+    inpaint_radius: 3
+    max_region_fraction: 0.12
+  clahe:
+    clip_limit: 2.0
+    tile_grid_size: [8, 8]
+  bilateral:
+    d: 5
+    sigma_color: 35
+    sigma_space: 35
+
+classical_cv:
+  morph_kernel_size: 5
+  thresholds_path: "outputs/checkpoints/classical_cv_thresholds.json"
+  search_grid:
+    active_a_min: [134, 138, 142]
+    active_v_max: [190, 220]
+    degrad_a_min: [126, 130]
+    degrad_b_min: [132, 137]
+    hsv_s_min: [35, 55]
+    hue_max: [24, 30]
+
+deep_learning:
+  architecture: "Unet"
+  encoder_name: "resnet34"
+  encoder_weights: "imagenet"
+  batch_size: 8
+  max_epochs: 40
+  early_stopping_patience: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  loss: "ce_plus_dice"
+
+quantification:
+  reference_pipe_spec: "NPS 6 Schedule 40"
+  pipe_od_mm: 168.3
+  assumed_pipe_span_fraction: 0.85
+  cylindrical_correction: true
+  sspc_vis2_grades_percent:
+    grade_10: 0.01
+    grade_9: 0.03
+    grade_8: 0.10
+    grade_7: 0.30
+    grade_6: 1.00
+    grade_5: 3.00
+    grade_4: 10.00
+    grade_3: 16.00
+    grade_2: 33.00
+    grade_1: 50.00
+  ut_priority_thresholds:
+    low_max_total_pct: 2.0
+    low_max_active_pct: 0.5
+    moderate_max_total_pct: 10.0
+    moderate_max_active_pct: 3.0

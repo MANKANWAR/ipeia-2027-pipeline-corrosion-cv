@@ -1,0 +1,225 @@
+{
+  "dataset_doi": "10.7294/16624663",
+  "num_test_images": 66,
+  "device": "mps",
+  "postprocessing_params": {
+    "min_area_px": 0,
+    "close_kernel_size": 0
+  },
+  "methods": {
+    "classical_cv": {
+      "miou": 0.3655376063872606,
+      "macro_dice": 0.4917990261793445,
+      "macro_precision": 0.48472065121972846,
+      "macro_recall": 0.5071839427785699,
+      "pixel_accuracy": 0.6699074831875887,
+      "binary_corrosion": {
+        "iou": 0.3628085380889143,
+        "dice": 0.5324424201182153,
+        "precision": 0.4698741374511885,
+        "recall": 0.6142335543594013
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.6772223775377845,
+          "dice": 0.8075522800166408,
+          "precision": 0.8543798200256179,
+          "recall": 0.7655911416828745,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.10379424863171934,
+          "dice": 0.18806810917955827,
+          "precision": 0.15981904976948702,
+          "recall": 0.22844773659185827,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.31559619299227815,
+          "dice": 0.47977668934183443,
+          "precision": 0.43996308386408073,
+          "recall": 0.527512950060977,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          9897880,
+          1931772,
+          1098763
+        ],
+        [
+          1126569,
+          469273,
+          458339
+        ],
+        [
+          560422,
+          535232,
+          1223254
+        ]
+      ],
+      "per_image_miou_mean": 0.3252517485060188,
+      "per_image_miou_std": 0.09256454282824661,
+      "per_image_binary_dice_mean": 0.4717312879715795,
+      "per_image_binary_dice_std": 0.2327637476987614,
+      "area_quantification_agreement": {
+        "total_corroded_r2": -0.9893380622217824,
+        "total_corroded_mae_pct": 18.400146021987453,
+        "total_corroded_rmse_pct": 27.16001019656033,
+        "active_corroded_r2": 0.13487871083579606,
+        "active_corroded_mae_pct": 10.128703261866715,
+        "active_corroded_rmse_pct": 14.06405028002461
+      },
+      "inference_time_ms_per_image": 11.691307460282449,
+      "inference_time_std_ms": 6.163067864626004,
+      "label": "Classical CV Baseline"
+    },
+    "dl_only": {
+      "miou": 0.6895667285321547,
+      "macro_dice": 0.805067909646918,
+      "macro_precision": 0.8079657141856577,
+      "macro_recall": 0.8031752239163241,
+      "pixel_accuracy": 0.8964119535503965,
+      "binary_corrosion": {
+        "iou": 0.746247615855299,
+        "dice": 0.8546870547792187,
+        "precision": 0.8581956745822514,
+        "recall": 0.851207007220754
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.9067863113166558,
+          "dice": 0.9511147693214878,
+          "precision": 0.9498084198683018,
+          "recall": 0.9524247171830421,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.5053630769833204,
+          "dice": 0.6714168624303516,
+          "precision": 0.6528331977501625,
+          "recall": 0.6910895388478425,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.6565507972964881,
+          "dice": 0.7926720971889148,
+          "precision": 0.8212555249385091,
+          "recall": 0.766011415718088,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          12313342,
+          419040,
+          196033
+        ],
+        [
+          443981,
+          1419623,
+          190577
+        ],
+        [
+          206704,
+          335894,
+          1776310
+        ]
+      ],
+      "per_image_miou_mean": 0.6059803107816522,
+      "per_image_miou_std": 0.11460763538019475,
+      "per_image_binary_dice_mean": 0.7857658629382311,
+      "per_image_binary_dice_std": 0.1410404263055318,
+      "area_quantification_agreement": {
+        "total_corroded_r2": 0.9394760546100253,
+        "total_corroded_mae_pct": 3.2429088245738638,
+        "total_corroded_rmse_pct": 4.7373911888856455,
+        "active_corroded_r2": 0.9131841390966478,
+        "active_corroded_mae_pct": 2.7984272349964487,
+        "active_corroded_rmse_pct": 4.455243536306603
+      },
+      "inference_time_ms_per_image": 47.146837662722014,
+      "inference_time_std_ms": 1.0898106934243112,
+      "label": "Deep Learning Only (ResNet34 U-Net)"
+    },
+    "hybrid": {
+      "miou": 0.6801991291467813,
+      "macro_dice": 0.7984930057357437,
+      "macro_precision": 0.7933150649778481,
+      "macro_recall": 0.8046840615150076,
+      "pixel_accuracy": 0.889001210530599,
+      "binary_corrosion": {
+        "iou": 0.7258390302577926,
+        "dice": 0.8411433714642232,
+        "precision": 0.8271075261401676,
+        "recall": 0.8556638110955437
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.8957659549205323,
+          "dice": 0.945017450699057,
+          "precision": 0.9506007936493029,
+          "recall": 0.9394993121739982,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.49818507345120644,
+          "dice": 0.6650514442833041,
+          "precision": 0.6358507842592189,
+          "recall": 0.6970632091329829,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.646646359068605,
+          "dice": 0.7854101222248698,
+          "precision": 0.7934936170250223,
+          "recall": 0.7774896632380414,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          12146237,
+          517963,
+          264215
+        ],
+        [
+          417291,
+          1431894,
+          204996
+        ],
+        [
+          213904,
+          302077,
+          1802927
+        ]
+      ],
+      "per_image_miou_mean": 0.6043163268114602,
+      "per_image_miou_std": 0.12162981499928747,
+      "per_image_binary_dice_mean": 0.7567942489970871,
+      "per_image_binary_dice_std": 0.17777029127170116,
+      "area_quantification_agreement": {
+        "total_corroded_r2": 0.926867474028171,
+        "total_corroded_mae_pct": 3.4800847371419272,
+        "total_corroded_rmse_pct": 5.207519676889272,
+        "active_corroded_r2": 0.8737481404960388,
+        "active_corroded_mae_pct": 3.166718916459517,
+        "active_corroded_rmse_pct": 5.372677870248409
+      },
+      "inference_time_ms_per_image": 68.19705048639497,
+      "inference_time_std_ms": 6.269448403719058,
+      "label": "Hybrid Pipeline (Preproc + U-Net + Morph)"
+    }
+  },
+  "screening_summary": {
+    "hybrid_ut_flag_counts": {
+      "LOW": 7,
+      "MODERATE": 7,
+      "HIGH": 52
+    },
+    "ut_exact_agreement_count": 57,
+    "ut_exact_agreement_pct": 86.36,
+    "ut_non_undercall_pct": 93.94
+  }
+}

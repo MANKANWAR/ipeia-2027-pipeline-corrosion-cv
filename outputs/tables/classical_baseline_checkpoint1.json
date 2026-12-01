@@ -1,0 +1,56 @@
+{
+  "miou": 0.3655376063872606,
+  "macro_dice": 0.4917990261793445,
+  "macro_precision": 0.48472065121972846,
+  "macro_recall": 0.5071839427785699,
+  "pixel_accuracy": 0.6699074831875887,
+  "binary_corrosion": {
+    "iou": 0.3628085380889143,
+    "dice": 0.5324424201182153,
+    "precision": 0.4698741374511885,
+    "recall": 0.6142335543594013
+  },
+  "per_class": {
+    "Intact Coating": {
+      "iou": 0.6772223775377845,
+      "dice": 0.8075522800166408,
+      "precision": 0.8543798200256179,
+      "recall": 0.7655911416828745,
+      "support_pixels": 12928415
+    },
+    "Coating Degradation": {
+      "iou": 0.10379424863171934,
+      "dice": 0.18806810917955827,
+      "precision": 0.15981904976948702,
+      "recall": 0.22844773659185827,
+      "support_pixels": 2054181
+    },
+    "Active Surface Corrosion": {
+      "iou": 0.31559619299227815,
+      "dice": 0.47977668934183443,
+      "precision": 0.43996308386408073,
+      "recall": 0.527512950060977,
+      "support_pixels": 2318908
+    }
+  },
+  "confusion_matrix": [
+    [
+      9897880,
+      1931772,
+      1098763
+    ],
+    [
+      1126569,
+      469273,
+      458339
+    ],
+    [
+      560422,
+      535232,
+      1223254
+    ]
+  ],
+  "inference_time_ms_per_image": 11.46197915218319,
+  "inference_time_std_ms": 6.0757262769933815,
+  "num_test_images": 66
+}

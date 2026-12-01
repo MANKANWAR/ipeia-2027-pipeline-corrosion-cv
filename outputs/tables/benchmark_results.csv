@@ -1,0 +1,4 @@
+Method,mIoU,Macro_Dice_F1,Macro_Precision,Macro_Recall,Pixel_Accuracy,Binary_Corrosion_IoU,Binary_Corrosion_Dice,Intact_IoU,Degradation_IoU,Active_Corrosion_IoU,Area_R2,Area_MAE_pct,Inference_Time_ms
+Classical CV Baseline,0.3655,0.4918,0.4847,0.5072,0.6699,0.3628,0.5324,0.6772,0.1038,0.3156,-0.9893,18.400,11.69
+Deep Learning Only (ResNet34 U-Net),0.6896,0.8051,0.8080,0.8032,0.8964,0.7462,0.8547,0.9068,0.5054,0.6566,0.9395,3.243,47.15
+Hybrid Pipeline (Preproc + U-Net + Morph),0.6802,0.7985,0.7933,0.8047,0.8890,0.7258,0.8411,0.8958,0.4982,0.6466,0.9269,3.480,68.20
