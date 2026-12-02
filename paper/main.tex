@@ -11,6 +11,8 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
+\graphicspath{{../outputs/figures/}{outputs/figures/}{figures/}{./}}
+
 \captionsetup{font=small,labelfont=bf}
 
 \title{\textbf{Automated Detection and Spatial Quantification of Pipeline External Corrosion Using Computer Vision and Deep Learning}}
@@ -39,7 +41,7 @@ This work addresses these operational gaps through a reproducible, open-source P
 \section{Related Work}
 
 \subsection{Deep Learning for Corrosion Semantic Segmentation}
-Early deep learning corrosion detectors used sliding-window Convolutional Neural Networks (CNNs): Atha and Jahanshahi~\cite{atha2018evaluation} benchmarked VGG16 and lightweight custom CNNs (`Corrosion7`), achieving 96.57\%--98.47\% patch-level F1-scores, while Nash et al.~\cite{nash2018review,nash2022confidence} introduced Bayesian HRNetV2 uncertainty mapping (`SpotRust`, 0.55~mIoU / 0.70~F1 ensemble) to flag ambiguous pixels. Pixel-wise encoder--decoder models, notably \textbf{U-Net}~\cite{ronneberger2015unet} with \textbf{ResNet} backbones~\cite{he2016resnet} and \textbf{DeepLabV3+}~\cite{chen2018deeplabv3plus}, enabled precise defect boundary delineation. Bianchi and Hebdon~\cite{bianchi2021dataset,bianchi2022extendable} curated a 440-image structural inspection dataset spanning four AASHTO/BIRM condition states and achieved an 86.67\% F1-score using DeepLabV3+ (ResNet-50).
+Early deep learning corrosion detectors used sliding-window Convolutional Neural Networks (CNNs): Atha and Jahanshahi~\cite{atha2018evaluation} benchmarked VGG16 and lightweight custom CNNs (\texttt{Corrosion7}), achieving 96.57\%--98.47\% patch-level F1-scores, while Nash et al.~\cite{nash2018review,nash2022confidence} introduced Bayesian HRNetV2 uncertainty mapping (\texttt{SpotRust}, 0.55~mIoU / 0.70~F1 ensemble) to flag ambiguous pixels. Pixel-wise encoder--decoder models, notably \textbf{U-Net}~\cite{ronneberger2015unet} with \textbf{ResNet} backbones~\cite{he2016resnet} and \textbf{DeepLabV3+}~\cite{chen2018deeplabv3plus}, enabled precise defect boundary delineation. Bianchi and Hebdon~\cite{bianchi2021dataset,bianchi2022extendable} curated a 440-image structural inspection dataset spanning four AASHTO/BIRM condition states and achieved an 86.67\% F1-score using DeepLabV3+ (ResNet-50).
 
 More recent architectures explore Vision Transformers and attention-enhanced detectors. \textbf{SegFormer}~\cite{xie2021segformer} reached 71.16\% mIoU in Abid et al.~\cite{abid2023segformer}, while \textbf{MCD-Net}~\cite{guo2024efficient} fused CNN and transformer blocks for 73.55\% mIoU and 84.53\% F1, outperforming VGG16 U-Net (63.65\% mIoU) and DeepLabV3+ (68.12\% mIoU). For instance-level rating and drainage pipe CCTV inspection, Ameli et al.~\cite{ameli2024steel} compared \textbf{YOLOv8}~\cite{jocher2023yolov8} against Mask~R-CNN (0.730 vs.\ 0.745 F1), Chen et al.~\cite{chen2025yolov8} achieved 96.3\% mAP with attention-augmented YOLOv8, and Gao et al.~\cite{gao2025hrnetv2} reported 95.92\% mIoU using CBAM-enhanced HRNetV2. However, most prior studies stop at pixel metrics without translating masks into calibrated physical defect extents or API~570 screening decisions.
 
@@ -53,7 +55,7 @@ Three gaps limit field adoption of automated corrosion vision: (1)~pure classica
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{../outputs/figures/fig1_pipeline_architecture.png}
+  \includegraphics[width=\textwidth]{fig1_pipeline_architecture.png}
   \caption{End-to-end Hybrid Pipeline architecture integrating OpenCV glare suppression and CIELAB $L^*$-CLAHE preprocessing (Stage~1), ResNet34 U-Net semantic segmentation (Stage~2), morphological post-processing (Stage~3), and calibrated API~570 / SSPC-VIS~2 spatial quantification (Stage~4).}
   \label{fig:architecture}
 \end{figure*}
@@ -74,7 +76,7 @@ To suppress glossy coating glare without blurring bright overcast backgrounds, S
 
 For the \textbf{Classical CV Baseline}, a 96-combination grid search over HSV ($H, S, V$) and CIELAB ($a^*, b^*$) thresholds plus $5\times 5$ elliptical morphological opening/closing was conducted strictly on the 308 training images (128$\times$128 proxy). Optimal train thresholds ($a^*_{\text{active}} \ge 134$, $V_{\text{active}} \le 190$, $a^*_{\text{degrad}} \ge 130$, $b^*_{\text{degrad}} \ge 132$, $S \ge 55$, $H \le 24 \lor H \ge 168$) achieved 0.3732 mIoU on training calibration.
 
-\subsection{Stages 2--3: ResNet34 U-Net & Post-Processing}
+\subsection{Stages 2--3: ResNet34 U-Net \& Post-Processing}
 Stage~2 employs a \textbf{U-Net}~\cite{ronneberger2015unet} with an ImageNet-pretrained \textbf{ResNet34} encoder~\cite{he2016resnet} (24.44M parameters) predicting 3-class pixel logits. Two identical models were trained for 35 epochs (batch size 8, Apple M1 Pro MPS GPU) using deterministic geometric ($\pm 15^\circ$ rotation, 0.9--1.1 scaling, flips, $90^\circ$ rotations) and mild brightness/contrast ($\pm 12\%$) augmentations:
 \begin{itemize}
   \item \textbf{DL-Only:} trained on raw RGB images.
@@ -102,26 +104,31 @@ All evaluations ran on the held-out test set ($n=66$, $512\times 512$ resolution
   \centering
   \caption{Held-out test set ($n=66$) segmentation, quantification agreement, and latency comparison across all three pipelines.}
   \label{tab:benchmark}
-  \small
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{lccccccc}
     \toprule
-    \textbf{Method} & \textbf{3-Class mIoU} & \textbf{Macro Dice} & \textbf{Macro Prec / Rec} & \textbf{Pixel Acc.} & \textbf{Binary Corr. IoU / Dice} & \textbf{Area $R^2$ / MAE (\%)} & \textbf{Latency (ms/img)} \\
+    \textbf{Method} & \textbf{3-Class mIoU} & \textbf{Macro Dice} & \textbf{Macro Prec / Rec} & \textbf{Pixel Acc.} & \textbf{Bin. Corr. IoU / Dice} & \textbf{Area $R^2$ / MAE (\%)} & \textbf{Latency (ms)} \\
     \midrule
     Classical CV Baseline & 0.3655 & 0.4918 & 0.4847 / 0.5072 & 0.6699 & 0.3628 / 0.5324 & -0.9893 / 18.40 & \textbf{11.69} \\
     Deep Learning Only (U-Net) & \textbf{0.6896} & \textbf{0.8051} & \textbf{0.8080} / 0.8032 & \textbf{0.8964} & \textbf{0.7462} / \textbf{0.8547} & \textbf{0.9395} / \textbf{3.24} & 47.15 \\
     Hybrid Pipeline (Preproc + U-Net) & 0.6802 & 0.7985 & 0.7933 / \textbf{0.8047} & 0.8890 & 0.7258 / 0.8411 & 0.9269 / 3.48 & 68.20 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}%
+  }
 \end{table*}
 
 \begin{table}[t]
   \centering
   \caption{Per-class IoU and Recall on the held-out test set ($n=66$).}
   \label{tab:perclass}
-  \small
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \resizebox{\columnwidth}{!}{%
   \begin{tabular}{lccc}
     \toprule
-    \textbf{Class (Test Pixel Share)} & \textbf{Classical} & \textbf{DL-Only} & \textbf{Hybrid} \\
+    \textbf{Class (Test Share)} & \textbf{Classical} & \textbf{DL-Only} & \textbf{Hybrid} \\
     \midrule
     Intact Coating IoU (74.72\%) & 0.6772 & \textbf{0.9068} & 0.8958 \\
     Coating Degrad. IoU (11.87\%) & 0.1038 & \textbf{0.5054} & 0.4982 \\
@@ -130,12 +137,13 @@ All evaluations ran on the held-out test set ($n=66$, $512\times 512$ resolution
     Coating Degrad. Recall & 0.2284 & 0.6911 & \textbf{0.6971} \\
     Active Corrosion Recall & 0.5275 & 0.7660 & \textbf{0.7775} \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}%
+  }
 \end{table}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{../outputs/figures/fig3_performance_comparison.png}
+  \includegraphics[width=\textwidth]{fig3_performance_comparison.png}
   \caption{Quantitative comparison on the held-out test set ($n=66$): (a)~overall multi-class and binary corrosion metrics; (b)~per-class IoU across Intact Coating, Coating Degradation, and Active Surface Corrosion.}
   \label{fig:benchmark}
 \end{figure*}
@@ -145,19 +153,19 @@ Tables~\ref{tab:benchmark}--\ref{tab:perclass} and Figure~\ref{fig:benchmark} su
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{../outputs/figures/fig2_qualitative_grid.png}
+  \includegraphics[width=\textwidth]{fig2_qualitative_grid.png}
   \caption{Qualitative comparison across representative Low (\texttt{vt\_train\_044}), Moderate (\texttt{vt\_train\_106}), and High (\texttt{vt\_train\_304}) severity test samples showing Original Image, Ground Truth Mask, and Hybrid Prediction with automated SSPC-VIS~2 grade and API~570 UT priority flag.}
   \label{fig:qualitative}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{../outputs/figures/fig4_spatial_quantification.png}
+  \includegraphics[width=\textwidth]{fig4_spatial_quantification.png}
   \caption{Calibrated spatial quantification and API~570 screening on test images ($n=66$): (a)~numbered defect cluster bounding boxes in mm on \texttt{vt\_train\_030}; (b)~log-scale area distribution across all 452 detected clusters ($\text{median}=29.4\text{ mm}^2$); (c)~predicted vs.\ ground-truth corroded area agreement ($R^2=0.927$, $\text{MAE}=3.48\%$) colored by UT priority flag.}
   \label{fig:quantification}
 \end{figure*}
 
-\subsection{Qualitative & Spatial Quantification Results}
+\subsection{Qualitative \& Spatial Quantification Results}
 Figure~\ref{fig:qualitative} demonstrates pixel-level alignment across varied lighting, including severe flash glare (\texttt{vt\_train\_044}) and heavy flaking rust (\texttt{vt\_train\_304}, 31.3\% GT vs.\ 31.1\% Hybrid predicted area, matching Grade~2-H and HIGH UT priority). Across all 66 test images (Figure~\ref{fig:quantification}), Stage~4 identifies 452 discrete corrosion clusters (mean 6.85 zones/image, median cluster area $29.4\text{ mm}^2$) and achieves strong corroded-area agreement ($R^2=0.9269$, $\text{MAE}=3.48\%$, $\text{RMSE}=5.21\%$). Against ground-truth UT priority labels (47~HIGH, 16~MODERATE, 3~LOW), the Hybrid Pipeline assigns 52~HIGH, 7~MODERATE, and 7~LOW flags, yielding \textbf{86.36\% exact priority agreement} (57/66) and a \textbf{93.94\% non-undercall safety rate} (62/66).
 
 \section{Discussion, Field Workflow, and Limitations}
@@ -170,9 +178,9 @@ In an API~570 visual round, an inspector captures standardized images at $\le 60
 
 \subsection{Limitations}
 \begin{enumerate}
-  \item \textbf{Domain Shift (Structural Steel Proxy):} Training/testing used open-access bridge steel imagery~\cite{bianchi2021dataset} rather than dedicated process piping; curved pipe Specular bands, insulation jacketing, and flange geometry require future field fine-tuning.
-  \item \textbf{3D Cylindrical Foreshortening & Scale:} Without a physical fiducial target or stereo/LiDAR depth, pixel-to-mm scaling relies on nominal pipe OD occupancy and a single-angle arc-length factor ($1.2092\times$).
-  \item \textbf{Surface Occlusion & Rust Bleed:} Visual CV cannot inspect beneath intact CUI insulation~\cite{apirp583_2021} and can confuse harmless rust rundown staining with underlying coating breakdown.
+  \item \textbf{Domain Shift (Structural Steel Proxy):} Training/testing used open-access bridge steel imagery~\cite{bianchi2021dataset} rather than dedicated process piping; curved pipe specular bands, insulation jacketing, and flange geometry require future field fine-tuning.
+  \item \textbf{3D Cylindrical Foreshortening \& Scale:} Without a physical fiducial target or stereo/LiDAR depth, pixel-to-mm scaling relies on nominal pipe OD occupancy and a single-angle arc-length factor ($1.2092\times$).
+  \item \textbf{Surface Occlusion \& Rust Bleed:} Visual CV cannot inspect beneath intact CUI insulation~\cite{apirp583_2021} and can confuse harmless rust rundown staining with underlying coating breakdown.
 \end{enumerate}
 
 \section{Conclusion and Future Work}
