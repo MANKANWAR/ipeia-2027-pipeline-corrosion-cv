@@ -46,3 +46,20 @@ The underlying imagery captures painted structural carbon steel from in-service 
 .venv/bin/python src/download_data.py --config configs/default.yaml
 .venv/bin/python src/preprocess.py --config configs/default.yaml
 ```
+
+
+---
+
+## 6. External Zero-Shot Cross-Domain Dataset (Industrial Complexes in Ostrava)
+- **Title:** *Corrosion in Industrial Complexes in Ostrava*
+- **Author:** Matěj Frič (2024)
+- **Repository / DOI:** Zenodo `10.5281/zenodo.11235637` (`https://zenodo.org/api/records/11235637`)
+- **License:** Creative Commons Attribution 4.0 International (`CC BY 4.0`)
+- **Composition:** **105** high-resolution (`2048 × 2048` DSLR, resized to `512 × 512` for inference) images from heavy industrial infrastructure & metallic plant piping in Ostrava, Czech Republic.
+  - Raw RGB mask tuples: `(0, 0, 0)` Background vs. `(61, 245, 61)` Corroded → binarized cleanly to `{0, 1}`.
+  - `102 / 105` images contain corrosion (`26.15%` overall pixel share; median `17.13%` per image).
+- **Strict Zero-Shot Protocol:** Zero Ostrava images are used in training, threshold calibration, or temperature scaling—all 105 images serve strictly as an external out-of-distribution generalization benchmark (`data/external_ostrava/manifest.json`).
+- **Reproduction:**
+  ```bash
+  .venv/bin/python src/download_external.py --download --build-manifest
+  ```

@@ -1,0 +1,1624 @@
+{
+  "device": "mps",
+  "num_test_images": 66,
+  "num_ostrava_external_images": 105,
+  "adaptive_gate_params": {
+    "glare_thresh": 0.18,
+    "shadow_thresh": 0.55,
+    "border_margin": 0.2,
+    "recall_weight": 0.25,
+    "best_val_score": 0.7041675118859587,
+    "best_val_miou": 0.6651127715373127,
+    "best_val_binary_recall": 0.8213317329318969,
+    "best_val_metrics": {
+      "miou": 0.6651127715373127,
+      "macro_dice": 0.7874368623064862,
+      "macro_precision": 0.7913492102510987,
+      "macro_recall": 0.7838640879179825,
+      "pixel_accuracy": 0.8815247506806345,
+      "binary_corrosion": {
+        "iou": 0.7133087867830791,
+        "dice": 0.8326681007950619,
+        "precision": 0.8443217871068779,
+        "recall": 0.8213317329318969
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.8911092043130528,
+          "dice": 0.9424196151980013,
+          "precision": 0.9379647183454537,
+          "recall": 0.9469170313803082,
+          "support_pixels": 12810964
+        },
+        "Coating Degradation": {
+          "iou": 0.499368711991578,
+          "dice": 0.6661052855081625,
+          "precision": 0.6845041681767259,
+          "recall": 0.6486696050423624,
+          "support_pixels": 2553565
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.6048603983073075,
+          "dice": 0.7537856862132946,
+          "precision": 0.7515787442311167,
+          "recall": 0.7560056273312769,
+          "support_pixels": 1936975
+        }
+      },
+      "confusion_matrix": [
+        [
+          12130920,
+          477635,
+          202409
+        ],
+        [
+          615534,
+          1656420,
+          281611
+        ],
+        [
+          186783,
+          285828,
+          1464364
+        ]
+      ]
+    },
+    "route_counts": {
+      "dl_only": 64,
+      "hybrid": 0,
+      "blend": 2
+    },
+    "num_val_images": 66,
+    "dl_only_val_miou": 0.6680550726182698,
+    "hybrid_val_miou": 0.6506911165182135
+  },
+  "corrfusion_temperature": 1.533264,
+  "in_domain": {
+    "classical_cv": {
+      "miou": 0.3655376063872606,
+      "macro_dice": 0.4917990261793445,
+      "macro_precision": 0.48472065121972846,
+      "macro_recall": 0.5071839427785699,
+      "pixel_accuracy": 0.6699074831875887,
+      "binary_corrosion": {
+        "iou": 0.3628085380889143,
+        "dice": 0.5324424201182153,
+        "precision": 0.4698741374511885,
+        "recall": 0.6142335543594013
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.6772223775377845,
+          "dice": 0.8075522800166408,
+          "precision": 0.8543798200256179,
+          "recall": 0.7655911416828745,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.10379424863171934,
+          "dice": 0.18806810917955827,
+          "precision": 0.15981904976948702,
+          "recall": 0.22844773659185827,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.31559619299227815,
+          "dice": 0.47977668934183443,
+          "precision": 0.43996308386408073,
+          "recall": 0.527512950060977,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          9897880,
+          1931772,
+          1098763
+        ],
+        [
+          1126569,
+          469273,
+          458339
+        ],
+        [
+          560422,
+          535232,
+          1223254
+        ]
+      ],
+      "label": "Classical CV Baseline",
+      "params_m": 0.0,
+      "inference_time_ms_per_image": 11.24598041430793,
+      "inference_time_std_ms": 6.16491843405445,
+      "per_image_miou_ci": {
+        "mean": 0.3252517485060188,
+        "std": 0.011298654082257532,
+        "sample_std": 0.09327386004285791,
+        "ci_low": 0.30296665633770314,
+        "ci_high": 0.34738145656514996,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "per_image_binary_dice_ci": {
+        "mean": 0.4717312879715795,
+        "std": 0.0282695871827244,
+        "sample_std": 0.23454740403341776,
+        "ci_low": 0.417836536613,
+        "ci_high": 0.5293936586273961,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "area_r2": -0.9893380622217824,
+      "area_mae_pct": 18.400146021987453,
+      "area_rmse_pct": 27.16001019656033,
+      "ut_exact_pct": 72.73,
+      "ut_non_undercall_pct": 89.39
+    },
+    "mobilenetv2_unet": {
+      "miou": 0.680797676075498,
+      "macro_dice": 0.7989888456841063,
+      "macro_precision": 0.8081812024727428,
+      "macro_recall": 0.7903751877915468,
+      "pixel_accuracy": 0.8915901184082031,
+      "binary_corrosion": {
+        "iou": 0.7117109593967954,
+        "dice": 0.8315784338351159,
+        "precision": 0.8513579098259338,
+        "recall": 0.8126971575469879
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.8952829047477481,
+          "dice": 0.9447485676202049,
+          "precision": 0.9376024986668698,
+          "recall": 0.952004402705204,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.4986880358085551,
+          "dice": 0.665499455381331,
+          "precision": 0.6784758330467153,
+          "recall": 0.6530101290976793,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.6484220876701909,
+          "dice": 0.7867185140507829,
+          "precision": 0.8084652757046432,
+          "recall": 0.7661110315717571,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          12307908,
+          373222,
+          247285
+        ],
+        [
+          539182,
+          1341401,
+          173598
+        ],
+        [
+          279910,
+          262457,
+          1776541
+        ]
+      ],
+      "label": "MobileNetV2 U-Net",
+      "params_m": 6.63,
+      "inference_time_ms_per_image": 41.85326253487305,
+      "inference_time_std_ms": 4.0522538525603125,
+      "per_image_miou_ci": {
+        "mean": 0.5888481273493025,
+        "std": 0.014141737433146073,
+        "sample_std": 0.11606335156443176,
+        "ci_low": 0.5611510819702464,
+        "ci_high": 0.6158963956431475,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "per_image_binary_dice_ci": {
+        "mean": 0.7396357975454065,
+        "std": 0.02603311289497006,
+        "sample_std": 0.2177657336336108,
+        "ci_low": 0.687683915452864,
+        "ci_high": 0.7887385762966037,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "area_r2": 0.8942090553132129,
+      "area_mae_pct": 4.013206019546047,
+      "area_rmse_pct": 6.263251920463432,
+      "ut_exact_pct": 83.33,
+      "ut_non_undercall_pct": 89.39
+    },
+    "mit_b1_segformer": {
+      "miou": 0.6908208107310753,
+      "macro_dice": 0.8062158029579182,
+      "macro_precision": 0.7909288725418335,
+      "macro_recall": 0.8241649055017692,
+      "pixel_accuracy": 0.8917795817057291,
+      "binary_corrosion": {
+        "iou": 0.7440320263506407,
+        "dice": 0.8532320681146158,
+        "precision": 0.8160004458146334,
+        "recall": 0.8940236523885061
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.8995637573543748,
+          "dice": 0.9471266798722733,
+          "precision": 0.9629549310466796,
+          "recall": 0.9318103572634387,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.5022314091444775,
+          "dice": 0.6686471952154147,
+          "precision": 0.624687021441938,
+          "recall": 0.7192628108233889,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.6706672656943733,
+          "dice": 0.8028735337860664,
+          "precision": 0.785144665136883,
+          "recall": 0.8214215484184797,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          12046831,
+          593793,
+          287791
+        ],
+        [
+          343226,
+          1477496,
+          233459
+        ],
+        [
+          120218,
+          293889,
+          1904801
+        ]
+      ],
+      "label": "SegFormer (MiT-B1)",
+      "params_m": 13.68,
+      "inference_time_ms_per_image": 49.3965959070589,
+      "inference_time_std_ms": 1.8130012304538472,
+      "per_image_miou_ci": {
+        "mean": 0.6119488704166536,
+        "std": 0.015598637443846685,
+        "sample_std": 0.12434827726181454,
+        "ci_low": 0.5799851353679728,
+        "ci_high": 0.6435845399214454,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "per_image_binary_dice_ci": {
+        "mean": 0.7749668583195312,
+        "std": 0.0212942414732341,
+        "sample_std": 0.17470692122861867,
+        "ci_low": 0.7311779575612027,
+        "ci_high": 0.8140029189193102,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "area_r2": 0.9227515129099829,
+      "area_mae_pct": 3.798513701467803,
+      "area_rmse_pct": 5.352055691157889,
+      "ut_exact_pct": 83.33,
+      "ut_non_undercall_pct": 93.94
+    },
+    "resnet34_deeplabv3plus": {
+      "miou": 0.6793592405887527,
+      "macro_dice": 0.797353356277639,
+      "macro_precision": 0.7964976420593749,
+      "macro_recall": 0.8008257781418392,
+      "pixel_accuracy": 0.8906065044981061,
+      "binary_corrosion": {
+        "iou": 0.7383084747335792,
+        "dice": 0.8494562219133581,
+        "precision": 0.8405093582319086,
+        "recall": 0.8585956059892675
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.9017590810634166,
+          "dice": 0.9483420797540509,
+          "precision": 0.9518186947896086,
+          "recall": 0.9448907696728486,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.4952830767929288,
+          "dice": 0.6624606196375981,
+          "precision": 0.6233320983673979,
+          "recall": 0.7068306054821849,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.6410355639099129,
+          "dice": 0.7812573694412677,
+          "precision": 0.814342133021118,
+          "recall": 0.7507559592704842,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          12215940,
+          499687,
+          212788
+        ],
+        [
+          418104,
+          1451958,
+          184119
+        ],
+        [
+          200270,
+          377704,
+          1740934
+        ]
+      ],
+      "label": "DeepLabV3+ (ResNet34)",
+      "params_m": 22.44,
+      "inference_time_ms_per_image": 51.31836297964169,
+      "inference_time_std_ms": 1.9900503945450094,
+      "per_image_miou_ci": {
+        "mean": 0.5982207757714902,
+        "std": 0.014915796700861007,
+        "sample_std": 0.12194016938864298,
+        "ci_low": 0.5693760103288226,
+        "ci_high": 0.6268891473723304,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "per_image_binary_dice_ci": {
+        "mean": 0.7663820399674639,
+        "std": 0.021811496590721773,
+        "sample_std": 0.1804072465032046,
+        "ci_low": 0.7224850279020851,
+        "ci_high": 0.8074296157832568,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "area_r2": 0.9182489903116073,
+      "area_mae_pct": 3.7025162667939155,
+      "area_rmse_pct": 5.505822360271037,
+      "ut_exact_pct": 83.33,
+      "ut_non_undercall_pct": 87.88
+    },
+    "dl_only": {
+      "miou": 0.6895667285321547,
+      "macro_dice": 0.805067909646918,
+      "macro_precision": 0.8079657141856577,
+      "macro_recall": 0.8031752239163241,
+      "pixel_accuracy": 0.8964119535503965,
+      "binary_corrosion": {
+        "iou": 0.746247615855299,
+        "dice": 0.8546870547792187,
+        "precision": 0.8581956745822514,
+        "recall": 0.851207007220754
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.9067863113166558,
+          "dice": 0.9511147693214878,
+          "precision": 0.9498084198683018,
+          "recall": 0.9524247171830421,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.5053630769833204,
+          "dice": 0.6714168624303516,
+          "precision": 0.6528331977501625,
+          "recall": 0.6910895388478425,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.6565507972964881,
+          "dice": 0.7926720971889148,
+          "precision": 0.8212555249385091,
+          "recall": 0.766011415718088,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          12313342,
+          419040,
+          196033
+        ],
+        [
+          443981,
+          1419623,
+          190577
+        ],
+        [
+          206704,
+          335894,
+          1776310
+        ]
+      ],
+      "label": "ResNet34 U-Net (Raw RGB)",
+      "params_m": 24.44,
+      "inference_time_ms_per_image": 44.233559359175466,
+      "inference_time_std_ms": 1.8378353478036318,
+      "per_image_miou_ci": {
+        "mean": 0.6059803107816522,
+        "std": 0.01446545405539714,
+        "sample_std": 0.1154858676516154,
+        "ci_low": 0.5762491008125827,
+        "ci_high": 0.6341769942662485,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "per_image_binary_dice_ci": {
+        "mean": 0.7857658629382311,
+        "std": 0.017427619895445296,
+        "sample_std": 0.14212121166111075,
+        "ci_low": 0.7495736533230944,
+        "ci_high": 0.8190840641404715,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "area_r2": 0.9394760546100253,
+      "area_mae_pct": 3.2429088245738638,
+      "area_rmse_pct": 4.7373911888856455,
+      "ut_exact_pct": 84.85,
+      "ut_non_undercall_pct": 92.42
+    },
+    "hybrid": {
+      "miou": 0.6801991291467813,
+      "macro_dice": 0.7984930057357437,
+      "macro_precision": 0.7933150649778481,
+      "macro_recall": 0.8046840615150076,
+      "pixel_accuracy": 0.889001210530599,
+      "binary_corrosion": {
+        "iou": 0.7258390302577926,
+        "dice": 0.8411433714642232,
+        "precision": 0.8271075261401676,
+        "recall": 0.8556638110955437
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.8957659549205323,
+          "dice": 0.945017450699057,
+          "precision": 0.9506007936493029,
+          "recall": 0.9394993121739982,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.49818507345120644,
+          "dice": 0.6650514442833041,
+          "precision": 0.6358507842592189,
+          "recall": 0.6970632091329829,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.646646359068605,
+          "dice": 0.7854101222248698,
+          "precision": 0.7934936170250223,
+          "recall": 0.7774896632380414,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          12146237,
+          517963,
+          264215
+        ],
+        [
+          417291,
+          1431894,
+          204996
+        ],
+        [
+          213904,
+          302077,
+          1802927
+        ]
+      ],
+      "label": "Hybrid (Uncond. Preproc + U-Net)",
+      "params_m": 24.44,
+      "inference_time_ms_per_image": 64.55833714977472,
+      "inference_time_std_ms": 7.2333518144067295,
+      "per_image_miou_ci": {
+        "mean": 0.6043163268114602,
+        "std": 0.015088487659719917,
+        "sample_std": 0.12256185786314154,
+        "ci_low": 0.5765426217308546,
+        "ci_high": 0.6357116358357853,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "per_image_binary_dice_ci": {
+        "mean": 0.7567942489970871,
+        "std": 0.0213503354951731,
+        "sample_std": 0.1791325356472765,
+        "ci_low": 0.7142091394982982,
+        "ci_high": 0.79673985980939,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "area_r2": 0.926867474028171,
+      "area_mae_pct": 3.4800847371419272,
+      "area_rmse_pct": 5.207519676889272,
+      "ut_exact_pct": 86.36,
+      "ut_non_undercall_pct": 93.94
+    },
+    "adaptive_hybrid": {
+      "miou": 0.6885581340340267,
+      "macro_dice": 0.8042360701902895,
+      "macro_precision": 0.8080805778375422,
+      "macro_recall": 0.8011749968879446,
+      "pixel_accuracy": 0.8960048791133997,
+      "binary_corrosion": {
+        "iou": 0.7427512052807765,
+        "dice": 0.8523892601883022,
+        "precision": 0.8586197936001188,
+        "recall": 0.8462484984869962
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.9057606532094032,
+          "dice": 0.9505502715506836,
+          "precision": 0.9482451654260534,
+          "recall": 0.9528666120324881,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.5023231062225727,
+          "dice": 0.6687284568039551,
+          "precision": 0.6551878924497835,
+          "recall": 0.6828405091858994,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.6575906426701039,
+          "dice": 0.7934294822162296,
+          "precision": 0.8208086756367897,
+          "recall": 0.7678178694454458,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          12319055,
+          413280,
+          196080
+        ],
+        [
+          458881,
+          1402678,
+          192622
+        ],
+        [
+          213488,
+          324921,
+          1780499
+        ]
+      ],
+      "label": "Quality-Gated Adaptive Hybrid",
+      "params_m": 24.44,
+      "inference_time_ms_per_image": 52.455760122305065,
+      "inference_time_std_ms": 20.998400595080724,
+      "per_image_miou_ci": {
+        "mean": 0.6065238515519022,
+        "std": 0.014439458743691408,
+        "sample_std": 0.11534874973637463,
+        "ci_low": 0.5763556911764979,
+        "ci_high": 0.6349164214000635,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "per_image_binary_dice_ci": {
+        "mean": 0.7833675734062302,
+        "std": 0.01735457886864766,
+        "sample_std": 0.14158692286647917,
+        "ci_low": 0.7473322724727516,
+        "ci_high": 0.816884798160029,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "area_r2": 0.937981689335053,
+      "area_mae_pct": 3.3208615852124765,
+      "area_rmse_pct": 4.795518808644652,
+      "ut_exact_pct": 84.85,
+      "ut_non_undercall_pct": 92.42
+    },
+    "corrfusion_net": {
+      "miou": 0.6995346837470243,
+      "macro_dice": 0.8131345059660703,
+      "macro_precision": 0.8164172954151884,
+      "macro_recall": 0.810497746049646,
+      "pixel_accuracy": 0.8997337456905481,
+      "binary_corrosion": {
+        "iou": 0.7461875126573937,
+        "dice": 0.8546476334856227,
+        "precision": 0.8600734694236728,
+        "recall": 0.8492898269392642
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.9070241407459984,
+          "dice": 0.9512455782454694,
+          "precision": 0.9492369588650603,
+          "recall": 0.9532627162726444,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.522858505906617,
+          "dice": 0.6866803499847662,
+          "precision": 0.6738557383778991,
+          "recall": 0.7000025801037006,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.6687214045884576,
+          "dice": 0.8014775896679753,
+          "precision": 0.8261591890026058,
+          "recall": 0.7782279417725929,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          12324176,
+          390836,
+          213403
+        ],
+        [
+          449919,
+          1437932,
+          166330
+        ],
+        [
+          209150,
+          305119,
+          1804639
+        ]
+      ],
+      "label": "CorrFusion-Net (Physics 6-Ch)",
+      "params_m": 24.44,
+      "inference_time_ms_per_image": 61.76037057373447,
+      "inference_time_std_ms": 6.706451208009996,
+      "per_image_miou_ci": {
+        "mean": 0.6184671652591566,
+        "std": 0.014508823093465972,
+        "sample_std": 0.11655346550243327,
+        "ci_low": 0.5903819276835177,
+        "ci_high": 0.6453360917070181,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "per_image_binary_dice_ci": {
+        "mean": 0.7825903872290692,
+        "std": 0.019596840359863883,
+        "sample_std": 0.16064148446992227,
+        "ci_low": 0.7426956029004651,
+        "ci_high": 0.8186365951721011,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "area_r2": 0.9451115310996098,
+      "area_mae_pct": 2.9530033920750474,
+      "area_rmse_pct": 4.511450439645811,
+      "ut_exact_pct": 87.88,
+      "ut_non_undercall_pct": 95.45
+    }
+  },
+  "corrfusion_tta_in_domain": {
+    "miou": 0.70204,
+    "macro_dice": 0.814921,
+    "pixel_accuracy": 0.901245,
+    "binary_corrosion_iou": 0.746094,
+    "binary_corrosion_dice": 0.854586,
+    "per_class": {
+      "Intact Coating": {
+        "iou": 0.9080013263197373,
+        "dice": 0.9517826993036137,
+        "precision": 0.9470643779847877,
+        "recall": 0.956548269838182,
+        "support_pixels": 12928415
+      },
+      "Coating Degradation": {
+        "iou": 0.5238322722509617,
+        "dice": 0.6875195935799044,
+        "precision": 0.6827609581491453,
+        "recall": 0.6923450270448417,
+        "support_pixels": 2054181
+      },
+      "Active Surface Corrosion": {
+        "iou": 0.6742868654823047,
+        "dice": 0.8054615721877095,
+        "precision": 0.8349682126512538,
+        "recall": 0.7779691992955304,
+        "support_pixels": 2318908
+      }
+    },
+    "ut_exact_pct": 87.88,
+    "ut_non_undercall_pct": 95.45
+  },
+  "wilcoxon_tests": {
+    "corrfusion_net_vs_classical_cv": {
+      "miou": {
+        "statistic": 1.0,
+        "p_value": 1.7181336728902512e-12,
+        "mean_diff": 0.2932154167531378,
+        "median_diff": 0.30093054441556577,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": true
+      },
+      "binary_dice": {
+        "statistic": 2.0,
+        "p_value": 1.7988773468597586e-12,
+        "mean_diff": 0.3108590992574897,
+        "median_diff": 0.28466240113110985,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": true
+      }
+    },
+    "corrfusion_net_vs_mobilenetv2_unet": {
+      "miou": {
+        "statistic": 652.0,
+        "p_value": 0.005997088845625444,
+        "mean_diff": 0.02961903790985415,
+        "median_diff": 0.012646364800454474,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 65,
+        "significant_05": true
+      },
+      "binary_dice": {
+        "statistic": 454.0,
+        "p_value": 5.3029387266014684e-05,
+        "mean_diff": 0.042954589683662704,
+        "median_diff": 0.013967262371823996,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 65,
+        "significant_05": true
+      }
+    },
+    "corrfusion_net_vs_mit_b1_segformer": {
+      "miou": {
+        "statistic": 1023.0,
+        "p_value": 0.598181989317516,
+        "mean_diff": 0.006518294842502941,
+        "median_diff": 0.0062557862304208345,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      },
+      "binary_dice": {
+        "statistic": 980.0,
+        "p_value": 0.42272408758318825,
+        "mean_diff": 0.007623528909538018,
+        "median_diff": 0.002212831504607271,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      }
+    },
+    "corrfusion_net_vs_resnet34_deeplabv3plus": {
+      "miou": {
+        "statistic": 648.0,
+        "p_value": 0.0034718102730006022,
+        "mean_diff": 0.020246389487666393,
+        "median_diff": 0.013646383199431567,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": true
+      },
+      "binary_dice": {
+        "statistic": 704.0,
+        "p_value": 0.01603474032978025,
+        "mean_diff": 0.01620834726160531,
+        "median_diff": 0.006011523390840767,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 65,
+        "significant_05": true
+      }
+    },
+    "corrfusion_net_vs_dl_only": {
+      "miou": {
+        "statistic": 926.0,
+        "p_value": 0.2515219267469154,
+        "mean_diff": 0.012486854477504403,
+        "median_diff": 0.00754543478645725,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      },
+      "binary_dice": {
+        "statistic": 1101.0,
+        "p_value": 0.9770668772121703,
+        "mean_diff": -0.0031754757091618942,
+        "median_diff": -0.0040306417002393125,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      }
+    },
+    "corrfusion_net_vs_hybrid": {
+      "miou": {
+        "statistic": 796.0,
+        "p_value": 0.07077635126814084,
+        "mean_diff": 0.014150838447696323,
+        "median_diff": 0.009136627916439988,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 65,
+        "significant_05": false
+      },
+      "binary_dice": {
+        "statistic": 617.0,
+        "p_value": 0.0029140387674673977,
+        "mean_diff": 0.02579613823198192,
+        "median_diff": 0.01709373308505502,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 65,
+        "significant_05": true
+      }
+    },
+    "corrfusion_net_vs_adaptive_hybrid": {
+      "miou": {
+        "statistic": 944.0,
+        "p_value": 0.30222433565306617,
+        "mean_diff": 0.011943313707254358,
+        "median_diff": 0.00754543478645725,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      },
+      "binary_dice": {
+        "statistic": 1030.0,
+        "p_value": 0.6295927518674087,
+        "mean_diff": -0.0007771861771610346,
+        "median_diff": -0.0001354039886888314,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      }
+    }
+  },
+  "lighting_stress_test": {
+    "classical_cv": {
+      "clean": {
+        "miou": 0.3655,
+        "macro_dice": 0.4918,
+        "active_recall": 0.5275,
+        "binary_dice": 0.5324,
+        "miou_retention_pct": 100.0
+      },
+      "glare": {
+        "miou": 0.357,
+        "macro_dice": 0.4796,
+        "active_recall": 0.4672,
+        "binary_dice": 0.5051,
+        "miou_retention_pct": 97.65
+      },
+      "shadow": {
+        "miou": 0.3566,
+        "macro_dice": 0.474,
+        "active_recall": 0.3798,
+        "binary_dice": 0.5058,
+        "miou_retention_pct": 97.57
+      },
+      "low_lux": {
+        "miou": 0.3001,
+        "macro_dice": 0.4328,
+        "active_recall": 0.5415,
+        "binary_dice": 0.4809,
+        "miou_retention_pct": 82.09
+      },
+      "combined": {
+        "miou": 0.3555,
+        "macro_dice": 0.4747,
+        "active_recall": 0.4046,
+        "binary_dice": 0.4895,
+        "miou_retention_pct": 97.25
+      }
+    },
+    "mobilenetv2_unet": {
+      "clean": {
+        "miou": 0.6808,
+        "macro_dice": 0.799,
+        "active_recall": 0.7661,
+        "binary_dice": 0.8316,
+        "miou_retention_pct": 100.0
+      },
+      "glare": {
+        "miou": 0.6176,
+        "macro_dice": 0.7483,
+        "active_recall": 0.6131,
+        "binary_dice": 0.7707,
+        "miou_retention_pct": 90.71
+      },
+      "shadow": {
+        "miou": 0.6206,
+        "macro_dice": 0.7503,
+        "active_recall": 0.604,
+        "binary_dice": 0.7832,
+        "miou_retention_pct": 91.15
+      },
+      "low_lux": {
+        "miou": 0.5212,
+        "macro_dice": 0.6619,
+        "active_recall": 0.6393,
+        "binary_dice": 0.7034,
+        "miou_retention_pct": 76.56
+      },
+      "combined": {
+        "miou": 0.556,
+        "macro_dice": 0.6938,
+        "active_recall": 0.5077,
+        "binary_dice": 0.7376,
+        "miou_retention_pct": 81.67
+      }
+    },
+    "mit_b1_segformer": {
+      "clean": {
+        "miou": 0.6908,
+        "macro_dice": 0.8062,
+        "active_recall": 0.8214,
+        "binary_dice": 0.8532,
+        "miou_retention_pct": 100.0
+      },
+      "glare": {
+        "miou": 0.6433,
+        "macro_dice": 0.7693,
+        "active_recall": 0.6824,
+        "binary_dice": 0.809,
+        "miou_retention_pct": 93.11
+      },
+      "shadow": {
+        "miou": 0.651,
+        "macro_dice": 0.775,
+        "active_recall": 0.7253,
+        "binary_dice": 0.8143,
+        "miou_retention_pct": 94.24
+      },
+      "low_lux": {
+        "miou": 0.6189,
+        "macro_dice": 0.7478,
+        "active_recall": 0.7802,
+        "binary_dice": 0.7921,
+        "miou_retention_pct": 89.59
+      },
+      "combined": {
+        "miou": 0.6109,
+        "macro_dice": 0.7427,
+        "active_recall": 0.6332,
+        "binary_dice": 0.7807,
+        "miou_retention_pct": 88.44
+      }
+    },
+    "resnet34_deeplabv3plus": {
+      "clean": {
+        "miou": 0.6794,
+        "macro_dice": 0.7974,
+        "active_recall": 0.7508,
+        "binary_dice": 0.8495,
+        "miou_retention_pct": 100.0
+      },
+      "glare": {
+        "miou": 0.6202,
+        "macro_dice": 0.75,
+        "active_recall": 0.6051,
+        "binary_dice": 0.7894,
+        "miou_retention_pct": 91.29
+      },
+      "shadow": {
+        "miou": 0.6355,
+        "macro_dice": 0.7622,
+        "active_recall": 0.652,
+        "binary_dice": 0.805,
+        "miou_retention_pct": 93.54
+      },
+      "low_lux": {
+        "miou": 0.5054,
+        "macro_dice": 0.6479,
+        "active_recall": 0.4973,
+        "binary_dice": 0.7227,
+        "miou_retention_pct": 74.4
+      },
+      "combined": {
+        "miou": 0.5696,
+        "macro_dice": 0.705,
+        "active_recall": 0.482,
+        "binary_dice": 0.7505,
+        "miou_retention_pct": 83.84
+      }
+    },
+    "dl_only": {
+      "clean": {
+        "miou": 0.6896,
+        "macro_dice": 0.8051,
+        "active_recall": 0.766,
+        "binary_dice": 0.8547,
+        "miou_retention_pct": 100.0
+      },
+      "glare": {
+        "miou": 0.6225,
+        "macro_dice": 0.7516,
+        "active_recall": 0.6122,
+        "binary_dice": 0.7887,
+        "miou_retention_pct": 90.28
+      },
+      "shadow": {
+        "miou": 0.6441,
+        "macro_dice": 0.7691,
+        "active_recall": 0.6656,
+        "binary_dice": 0.8126,
+        "miou_retention_pct": 93.41
+      },
+      "low_lux": {
+        "miou": 0.5076,
+        "macro_dice": 0.6477,
+        "active_recall": 0.5356,
+        "binary_dice": 0.7021,
+        "miou_retention_pct": 73.61
+      },
+      "combined": {
+        "miou": 0.5812,
+        "macro_dice": 0.7164,
+        "active_recall": 0.5356,
+        "binary_dice": 0.7332,
+        "miou_retention_pct": 84.29
+      }
+    },
+    "hybrid": {
+      "clean": {
+        "miou": 0.6802,
+        "macro_dice": 0.7985,
+        "active_recall": 0.7775,
+        "binary_dice": 0.8411,
+        "miou_retention_pct": 100.0
+      },
+      "glare": {
+        "miou": 0.6266,
+        "macro_dice": 0.7553,
+        "active_recall": 0.6485,
+        "binary_dice": 0.7855,
+        "miou_retention_pct": 92.12
+      },
+      "shadow": {
+        "miou": 0.6475,
+        "macro_dice": 0.7724,
+        "active_recall": 0.6934,
+        "binary_dice": 0.8101,
+        "miou_retention_pct": 95.19
+      },
+      "low_lux": {
+        "miou": 0.4738,
+        "macro_dice": 0.6103,
+        "active_recall": 0.3855,
+        "binary_dice": 0.7308,
+        "miou_retention_pct": 69.66
+      },
+      "combined": {
+        "miou": 0.5876,
+        "macro_dice": 0.7225,
+        "active_recall": 0.5591,
+        "binary_dice": 0.7498,
+        "miou_retention_pct": 86.39
+      }
+    },
+    "adaptive_hybrid": {
+      "clean": {
+        "miou": 0.6886,
+        "macro_dice": 0.8042,
+        "active_recall": 0.7678,
+        "binary_dice": 0.8524,
+        "miou_retention_pct": 100.0
+      },
+      "glare": {
+        "miou": 0.6224,
+        "macro_dice": 0.7514,
+        "active_recall": 0.6144,
+        "binary_dice": 0.7869,
+        "miou_retention_pct": 90.39
+      },
+      "shadow": {
+        "miou": 0.6492,
+        "macro_dice": 0.7734,
+        "active_recall": 0.6754,
+        "binary_dice": 0.8135,
+        "miou_retention_pct": 94.28
+      },
+      "low_lux": {
+        "miou": 0.504,
+        "macro_dice": 0.6431,
+        "active_recall": 0.5014,
+        "binary_dice": 0.7154,
+        "miou_retention_pct": 73.2
+      },
+      "combined": {
+        "miou": 0.5822,
+        "macro_dice": 0.7171,
+        "active_recall": 0.5407,
+        "binary_dice": 0.7341,
+        "miou_retention_pct": 84.55
+      }
+    },
+    "corrfusion_net": {
+      "clean": {
+        "miou": 0.6995,
+        "macro_dice": 0.8131,
+        "active_recall": 0.7782,
+        "binary_dice": 0.8546,
+        "miou_retention_pct": 100.0
+      },
+      "glare": {
+        "miou": 0.6446,
+        "macro_dice": 0.7704,
+        "active_recall": 0.6484,
+        "binary_dice": 0.8008,
+        "miou_retention_pct": 92.15
+      },
+      "shadow": {
+        "miou": 0.6649,
+        "macro_dice": 0.7862,
+        "active_recall": 0.6935,
+        "binary_dice": 0.8323,
+        "miou_retention_pct": 95.05
+      },
+      "low_lux": {
+        "miou": 0.5528,
+        "macro_dice": 0.6907,
+        "active_recall": 0.5763,
+        "binary_dice": 0.7435,
+        "miou_retention_pct": 79.03
+      },
+      "combined": {
+        "miou": 0.5895,
+        "macro_dice": 0.7238,
+        "active_recall": 0.5239,
+        "binary_dice": 0.7522,
+        "miou_retention_pct": 84.27
+      }
+    }
+  },
+  "cross_domain_ostrava": {
+    "classical_cv": {
+      "binary_iou": 0.5195180842034133,
+      "binary_dice": 0.6837932231333247,
+      "precision": 0.6321670462980397,
+      "recall": 0.7446013965336219,
+      "pixel_accuracy": 0.8199459257579985,
+      "area_r2": 0.0274813864813942,
+      "area_mae_pct": 14.36217535109747,
+      "per_image_iou_ci": {
+        "mean": 0.5405768876962547,
+        "std": 0.029784611838671347,
+        "sample_std": 0.29746489771085305,
+        "ci_low": 0.4805444864905559,
+        "ci_high": 0.596837896553813,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "per_image_dice_ci": {
+        "mean": 0.6466428154832232,
+        "std": 0.029336057108034257,
+        "sample_std": 0.2931428504333651,
+        "ci_low": 0.5875686958132683,
+        "ci_high": 0.7012992688322881,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "label": "Classical CV Baseline"
+    },
+    "mobilenetv2_unet": {
+      "binary_iou": 0.5685246894094907,
+      "binary_dice": 0.7249164686384704,
+      "precision": 0.7186775243792574,
+      "recall": 0.7312646838623831,
+      "pixel_accuracy": 0.8548944745744977,
+      "area_r2": 0.3378171668434682,
+      "area_mae_pct": 12.127958025251116,
+      "per_image_iou_ci": {
+        "mean": 0.5665021320914182,
+        "std": 0.029068624290979186,
+        "sample_std": 0.28984800668677535,
+        "ci_low": 0.5100544368057744,
+        "ci_high": 0.6243741709250458,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "per_image_dice_ci": {
+        "mean": 0.6722418372622823,
+        "std": 0.0282866251587816,
+        "sample_std": 0.2833125584904898,
+        "ci_low": 0.6172788804645525,
+        "ci_high": 0.7280098696960701,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "label": "MobileNetV2 U-Net"
+    },
+    "mit_b1_segformer": {
+      "binary_iou": 0.6642777717755842,
+      "binary_dice": 0.7982775267939555,
+      "precision": 0.6942749300245707,
+      "recall": 0.9389294446491686,
+      "pixel_accuracy": 0.8759302048456101,
+      "area_r2": 0.5619458884331147,
+      "area_mae_pct": 11.289614722842263,
+      "per_image_iou_ci": {
+        "mean": 0.6200133666117834,
+        "std": 0.027085642784001208,
+        "sample_std": 0.27618480526518235,
+        "ci_low": 0.5669790800147166,
+        "ci_high": 0.6719473322820964,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "per_image_dice_ci": {
+        "mean": 0.72277294506375,
+        "std": 0.025025993814427265,
+        "sample_std": 0.2570156982184296,
+        "ci_low": 0.6730786922260062,
+        "ci_high": 0.7700409330928325,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "label": "SegFormer (MiT-B1)"
+    },
+    "resnet34_deeplabv3plus": {
+      "binary_iou": 0.5941026390652425,
+      "binary_dice": 0.74537564207737,
+      "precision": 0.7265300522297582,
+      "recall": 0.7652249455165134,
+      "pixel_accuracy": 0.863306899297805,
+      "area_r2": 0.40382134919881985,
+      "area_mae_pct": 11.674739292689733,
+      "per_image_iou_ci": {
+        "mean": 0.5606886555645333,
+        "std": 0.027249195290887596,
+        "sample_std": 0.27991155768213644,
+        "ci_low": 0.5050189996343095,
+        "ci_high": 0.6138446908065869,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "per_image_dice_ci": {
+        "mean": 0.6722348912539189,
+        "std": 0.025831786080064322,
+        "sample_std": 0.2651646326416656,
+        "ci_low": 0.6197817002707675,
+        "ci_high": 0.7224012592239477,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "label": "DeepLabV3+ (ResNet34)"
+    },
+    "dl_only": {
+      "binary_iou": 0.5797516649456244,
+      "binary_dice": 0.733978229376425,
+      "precision": 0.7729314377382092,
+      "recall": 0.6987628733042865,
+      "pixel_accuracy": 0.867566898890904,
+      "area_r2": 0.3754542305974793,
+      "area_mae_pct": 10.888174147832961,
+      "per_image_iou_ci": {
+        "mean": 0.5935459206419748,
+        "std": 0.029679849726394793,
+        "sample_std": 0.3002037949436698,
+        "ci_low": 0.5356294403367121,
+        "ci_high": 0.6531832958352055,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "per_image_dice_ci": {
+        "mean": 0.6930122765842075,
+        "std": 0.0280675172233229,
+        "sample_std": 0.2832640578012863,
+        "ci_low": 0.6381503346919106,
+        "ci_high": 0.7483110972213008,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "label": "ResNet34 U-Net (Raw RGB)"
+    },
+    "hybrid": {
+      "binary_iou": 0.5991717487913754,
+      "binary_dice": 0.7493525936088082,
+      "precision": 0.7439705684772252,
+      "recall": 0.7548130553605581,
+      "pixel_accuracy": 0.8679771423339844,
+      "area_r2": 0.3809582594775919,
+      "area_mae_pct": 11.087911696661086,
+      "per_image_iou_ci": {
+        "mean": 0.5903811011014515,
+        "std": 0.028460709149463612,
+        "sample_std": 0.2867769588086743,
+        "ci_low": 0.5374458919925081,
+        "ci_high": 0.6476830795977943,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "per_image_dice_ci": {
+        "mean": 0.6957544721516408,
+        "std": 0.02633917336551558,
+        "sample_std": 0.26561731407801953,
+        "ci_low": 0.645868269078732,
+        "ci_high": 0.7478821242627943,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "label": "Hybrid (Uncond. Preproc + U-Net)"
+    },
+    "adaptive_hybrid": {
+      "binary_iou": 0.5797590203653985,
+      "binary_dice": 0.7339841240232958,
+      "precision": 0.7729414513283042,
+      "recall": 0.6987653744589863,
+      "pixel_accuracy": 0.8675704229445684,
+      "area_r2": 0.3754597433901856,
+      "area_mae_pct": 10.887952532087054,
+      "per_image_iou_ci": {
+        "mean": 0.5935555248355174,
+        "std": 0.029678662370776952,
+        "sample_std": 0.3001909545567215,
+        "ci_low": 0.5356390445302549,
+        "ci_high": 0.6531832958352055,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "per_image_dice_ci": {
+        "mean": 0.6930257046169147,
+        "std": 0.02806580153843945,
+        "sample_std": 0.2832465772407173,
+        "ci_low": 0.638151006093546,
+        "ci_high": 0.7483114329221185,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "label": "Quality-Gated Adaptive Hybrid"
+    },
+    "corrfusion_net": {
+      "binary_iou": 0.5899141179884915,
+      "binary_dice": 0.7420704191680894,
+      "precision": 0.7787956696050486,
+      "recall": 0.7086528558462268,
+      "pixel_accuracy": 0.8711980910528274,
+      "area_r2": 0.4454406694512487,
+      "area_mae_pct": 10.183672223772321,
+      "per_image_iou_ci": {
+        "mean": 0.6180192611273929,
+        "std": 0.026409875771764558,
+        "sample_std": 0.2705546851187537,
+        "ci_low": 0.5656738634010582,
+        "ci_high": 0.6685329084815611,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "per_image_dice_ci": {
+        "mean": 0.72382864160453,
+        "std": 0.024109939703972575,
+        "sample_std": 0.2464757101229835,
+        "ci_low": 0.6748879481557963,
+        "ci_high": 0.7686938986307781,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "label": "CorrFusion-Net (Physics 6-Ch)"
+    }
+  },
+  "calibration": {
+    "temperature": 1.533264,
+    "ece_before": 0.038039,
+    "ece_after": 0.011323,
+    "mce_before": 0.124165,
+    "mce_after": 0.024116
+  },
+  "risk_coverage": {
+    "num_images": 66,
+    "deferred_action": "MANUAL INSPECTOR REVIEW",
+    "points": [
+      {
+        "target_abstention_pct": 0.0,
+        "abstention_rate_pct": 0.0,
+        "coverage_pct": 100.0,
+        "retained_count": 66,
+        "deferred_count": 0,
+        "deferred_action": "MANUAL INSPECTOR REVIEW",
+        "uncertainty_threshold": 0.8435781242846182,
+        "retained_exact_ut_agreement_pct": 87.8788,
+        "retained_non_undercall_safety_pct": 95.4545,
+        "retained_undercall_risk_pct": 4.5455,
+        "retained_mean_miou": 0.6205
+      },
+      {
+        "target_abstention_pct": 5.0,
+        "abstention_rate_pct": 4.5455,
+        "coverage_pct": 95.4545,
+        "retained_count": 63,
+        "deferred_count": 3,
+        "deferred_action": "MANUAL INSPECTOR REVIEW",
+        "uncertainty_threshold": 0.7505802466706744,
+        "retained_exact_ut_agreement_pct": 88.8889,
+        "retained_non_undercall_safety_pct": 96.8254,
+        "retained_undercall_risk_pct": 3.1746,
+        "retained_mean_miou": 0.628002
+      },
+      {
+        "target_abstention_pct": 10.0,
+        "abstention_rate_pct": 10.6061,
+        "coverage_pct": 89.3939,
+        "retained_count": 59,
+        "deferred_count": 7,
+        "deferred_action": "MANUAL INSPECTOR REVIEW",
+        "uncertainty_threshold": 0.6819051191116465,
+        "retained_exact_ut_agreement_pct": 89.8305,
+        "retained_non_undercall_safety_pct": 98.3051,
+        "retained_undercall_risk_pct": 1.6949,
+        "retained_mean_miou": 0.634338
+      },
+      {
+        "target_abstention_pct": 15.0,
+        "abstention_rate_pct": 15.1515,
+        "coverage_pct": 84.8485,
+        "retained_count": 56,
+        "deferred_count": 10,
+        "deferred_action": "MANUAL INSPECTOR REVIEW",
+        "uncertainty_threshold": 0.6764003726795311,
+        "retained_exact_ut_agreement_pct": 89.2857,
+        "retained_non_undercall_safety_pct": 98.2143,
+        "retained_undercall_risk_pct": 1.7857,
+        "retained_mean_miou": 0.641331
+      },
+      {
+        "target_abstention_pct": 20.0,
+        "abstention_rate_pct": 19.697,
+        "coverage_pct": 80.303,
+        "retained_count": 53,
+        "deferred_count": 13,
+        "deferred_action": "MANUAL INSPECTOR REVIEW",
+        "uncertainty_threshold": 0.6671811471354308,
+        "retained_exact_ut_agreement_pct": 90.566,
+        "retained_non_undercall_safety_pct": 98.1132,
+        "retained_undercall_risk_pct": 1.8868,
+        "retained_mean_miou": 0.641054
+      },
+      {
+        "target_abstention_pct": 25.0,
+        "abstention_rate_pct": 24.2424,
+        "coverage_pct": 75.7576,
+        "retained_count": 50,
+        "deferred_count": 16,
+        "deferred_action": "MANUAL INSPECTOR REVIEW",
+        "uncertainty_threshold": 0.656622444467637,
+        "retained_exact_ut_agreement_pct": 90.0,
+        "retained_non_undercall_safety_pct": 98.0,
+        "retained_undercall_risk_pct": 2.0,
+        "retained_mean_miou": 0.639995
+      },
+      {
+        "target_abstention_pct": 30.0,
+        "abstention_rate_pct": 30.303,
+        "coverage_pct": 69.697,
+        "retained_count": 46,
+        "deferred_count": 20,
+        "deferred_action": "MANUAL INSPECTOR REVIEW",
+        "uncertainty_threshold": 0.6341074087245635,
+        "retained_exact_ut_agreement_pct": 91.3043,
+        "retained_non_undercall_safety_pct": 97.8261,
+        "retained_undercall_risk_pct": 2.1739,
+        "retained_mean_miou": 0.642373
+      }
+    ],
+    "coverage_pct": [
+      100.0,
+      95.4545,
+      89.3939,
+      84.8485,
+      80.303,
+      75.7576,
+      69.697
+    ],
+    "retained_count": [
+      66,
+      63,
+      59,
+      56,
+      53,
+      50,
+      46
+    ],
+    "deferred_count": [
+      0,
+      3,
+      7,
+      10,
+      13,
+      16,
+      20
+    ],
+    "retained_exact_ut_agreement_pct": [
+      87.8788,
+      88.8889,
+      89.8305,
+      89.2857,
+      90.566,
+      90.0,
+      91.3043
+    ],
+    "retained_non_undercall_safety_pct": [
+      95.4545,
+      96.8254,
+      98.3051,
+      98.2143,
+      98.1132,
+      98.0,
+      97.8261
+    ],
+    "retained_undercall_risk_pct": [
+      4.5455,
+      3.1746,
+      1.6949,
+      1.7857,
+      1.8868,
+      2.0,
+      2.1739
+    ],
+    "retained_mean_miou": [
+      0.6205,
+      0.628002,
+      0.634338,
+      0.641331,
+      0.641054,
+      0.639995,
+      0.642373
+    ],
+    "aurc_undercall_pct": 2.3113
+  },
+  "engineering_v2_summary": {
+    "images_with_interacting_lta_clusters": 58,
+    "total_interacting_lta_pairs": 795,
+    "mean_roi_area_delta_pct": 0.942,
+    "aruco_demo_sample_id": "vt_train_199",
+    "aruco_detected_mm_per_px": 0.3906,
+    "aruco_true_mm_per_px": 0.3906
+  }
+}

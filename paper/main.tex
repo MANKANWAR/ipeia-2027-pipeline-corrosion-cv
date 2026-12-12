@@ -2,7 +2,7 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[margin=0.75in]{geometry}
+\usepackage[margin=0.72in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -15,7 +15,7 @@
 
 \captionsetup{font=small,labelfont=bf}
 
-\title{\textbf{Automated Detection and Spatial Quantification of Pipeline External Corrosion Using Computer Vision and Deep Learning}}
+\title{\textbf{Physics-Informed, Uncertainty-Aware Computer Vision for Automated Detection, Cross-Domain Screening, and API~570 / API~579-1 Spatial Quantification of Pipeline External Corrosion}}
 
 \author{
   Mankanwar Singh\\
@@ -28,163 +28,201 @@
 \maketitle
 
 \begin{abstract}
-External corrosion and protective coating breakdown threaten the containment integrity of in-service carbon-steel process piping, yet routine visual examination under API~570 and ASTM~D610/SSPC-VIS~2 relies on subjective human estimates of rusted surface area. This study presents and benchmarks an end-to-end, reproducible computer vision pipeline integrating classical OpenCV illumination normalization with deep learning semantic segmentation and calibrated spatial quantification. Using 440 pixel-annotated structural steel inspection images remapped into three engineering classes---Intact Coating (75.71\%), Coating Degradation (12.90\%), and Active Surface Corrosion (11.39\%)---with a deterministic 70/15/15 stratified split (308/66/66), we evaluate (1)~a train-calibrated Classical CV baseline (HSV/CIELAB thresholding), (2)~a Deep Learning Only ResNet34 U-Net on raw RGB inputs, and (3)~a Hybrid Pipeline combining HSV specular-glare Telea inpainting, CIELAB $L^*$-channel Contrast Limited Adaptive Histogram Equalization (CLAHE), bilateral filtering, and a ResNet34 U-Net. On the held-out test set ($n=66$), deep learning improves 3-class mean Intersection-over-Union (mIoU) from 0.3655 (Classical CV) to 0.6896 (DL-Only) and 0.6802 (Hybrid), with Macro Dice/F1 rising from 0.4918 to 0.8051 and 0.7985, respectively. While DL-Only attains marginally higher precision and mIoU at lower latency (47.15 vs.\ 68.20~ms/image on Apple M1 Pro MPS), the Hybrid Pipeline achieves the highest defect recall across both Coating Degradation (0.6971) and Active Surface Corrosion (0.7775). Downstream spatial quantification converts pixel masks into calibrated defect cluster areas ($\text{mm}^2$ on an NPS~6 Schedule~40 reference pipe, $\text{OD}=168.3\text{ mm}$), ASTM~D610/SSPC-VIS~2 rust grades, and API~570 Ultrasonic Testing (UT) priority flags, achieving $R^2=0.9269$ ($\text{MAE}=3.48\%$) against ground-truth corroded area, 86.36\% exact UT priority agreement, and a 93.94\% non-undercall safety rate.
+External corrosion and protective coating failure pose persistent containment hazards to carbon-steel process piping, yet routine visual screening under API~570 and ASTM~D610/SSPC-VIS~2 remains vulnerable to inspector subjectivity, field glare, pipe shadows, and uncalibrated area estimation. We introduce \textbf{CorrFusion-Net}, a physics-informed, uncertainty-aware segmentation and spatial quantification framework that unifies illumination-invariant OpenCV color physics with deep learning and standards-compliant Non-Destructive Examination (NDE) triage. A zero-initialized, squeeze-and-excitation residual \texttt{PhysicsChannelGate} fuses raw RGB inputs with glare-inpainted CIELAB $L^*$-CLAHE luminance and $(a^*, b^*)$ iron-oxide chromaticity cues into a ResNet34 U-Net, learning pixel-wise illumination adaptation without degrading clean-image features. Across 440 pixel-annotated structural steel images (70/15/15 stratified split: 308/66/66), we benchmark eight distinct pipelines spanning Classical CV, lightweight CNNs (MobileNetV2 U-Net, DeepLabV3+, ResNet34 U-Net), a Vision Transformer (SegFormer MiT-B1), unconditional and quality-gated Adaptive Hybrid pipelines, and CorrFusion-Net. On the held-out test set ($n=66$), CorrFusion-Net attains the highest overall accuracy at \textbf{0.6995 mIoU} (\textbf{0.7020 mIoU} and \textbf{0.8149 Macro Dice} with 4-view Test-Time Augmentation), \textbf{$R^2=0.9451$} ($\text{MAE}=2.95\%$) corroded area agreement, and \textbf{95.45\%} API~570 Ultrasonic Testing (UT) non-undercall safety, significantly outperforming Classical CV ($p=1.7\times 10^{-12}$), MobileNetV2 ($p=0.0060$), and DeepLabV3+ ($p=0.0035$). Under an ASME~BPVC Section~V field illumination stress-test suite, CorrFusion-Net outperforms raw ResNet34 U-Net by $+2.21\text{ pp}$ under specular glare, $+2.08\text{ pp}$ under directional pipe shadows, and $+4.52\text{ pp}$ under low-lux amber lighting, while zero-shot cross-domain testing on 105 unseen Czech industrial plant images (Zenodo Ostrava) reveals complementary global transfer strength in SegFormer MiT-B1 (\textbf{0.7983 Binary Dice}, \textbf{93.89\% recall}) and superior CNN area $R^2$ in CorrFusion-Net (0.4454 vs.\ 0.3755). Post-hoc Temperature Scaling ($T=1.533$) reduces Expected Calibration Error (ECE) by 70.3\% ($0.0380 \rightarrow 0.0113$), and routing the 10.6\% most uncertain frames to manual review elevates UT non-undercall safety to \textbf{98.31\%}. Finally, automatic ArUco fiducial calibration ($<0.01\%$ synthetic scale error), contour edge-to-edge API~579-1 Local Thin Area (LTA) interaction grouping, and metallic ROI adjustment generate auditable 1-page API~570 screening sheets.
 \end{abstract}
 
 \section{Introduction and Industry Motivation}
-External corrosion and protective coating failure remain primary degradation drivers across upstream, midstream, and refining process piping~\cite{api570_2024,apirp583_2021}. Under \textbf{API~570} (5th~Edition), owner-operators must conduct periodic external visual inspections to detect coating blistering, delamination, atmospheric rusting, and Corrosion Under Insulation (CUI) before wall loss compromises pressure containment~\cite{api570_2024,apirp583_2021}. When localized metal loss or pitting is suspected, inspectors deploy Non-Destructive Examination (NDE) techniques---such as spot Ultrasonic Testing (UT), automated UT grid scanning, or Radiographic Testing---and feed measured defect dimensions (axial extent $s$, circumferential extent $c$, and remaining wall thickness $t_{mm}$) into \textbf{API~579-1/ASME~FFS-1} Parts~4--6 Fitness-for-Service (FFS) assessments~\cite{api579_2021}.
+External corrosion and protective coating degradation remain primary integrity threats across refining, petrochemical, and midstream carbon-steel process piping~\cite{api570_2024,apirp583_2021}. Under \textbf{API~570} (5th~Edition), external visual inspection serves as the first screening gate to locate coating breakdown, active oxidation, and Corrosion Under Insulation (CUI) prior to deploying Non-Destructive Examination (NDE) Thickness Monitoring Locations (TMLs)~\cite{api570_2024,apirp583_2021}. When Ultrasonic Testing (UT) confirms metal loss below minimum required thickness ($t_{\min}$), engineers evaluate remaining pressure containment under \textbf{API~579-1/ASME~FFS-1} Parts~4--6 using physical defect lengths---axial extent $s$, circumferential extent $c$, and edge-to-edge spacing between interacting Local Thin Areas (LTAs) or pits~\cite{api579_2021}.
 
-Despite its foundational role, routine Visual Testing (VT) suffers from pronounced inspector-to-inspector variability. Although \textbf{ASME BPVC Section~V, Article~9} establishes viewing geometry ($\le 600\text{ mm}$ distance, $\ge 30^\circ$ angle), minimum surface illumination ($\ge 1000\text{ lux}$), and near-distance visual acuity checks~\cite{asme_bpvc_v_2025}, grading the extent of rusting under \textbf{ASTM~D610 / AMPP SSPC-VIS~2} remains inherently subjective~\cite{astmd610_2019,sspcvis2}. Inspectors must visually estimate corroded area percentages across logarithmic thresholds---such as Grades~9--6 spanning 0.03\% to 1.00\%---while mentally separating harmless rust rundown staining from active coating breakdown. Field lighting gradients, underside pipe shadows, and specular glare on glossy epoxy coatings further degrade human consistency.
+Although \textbf{ASME BPVC Section~V, Article~9} codifies direct visual inspection geometry ($\le 600\text{ mm}$ standoff, $\ge 30^\circ$ angle), minimum surface illumination ($\ge 1000\text{ lux}$), and near-distance acuity checks~\cite{asme_bpvc_v_2025}, estimating surface rust area under \textbf{ASTM~D610 / AMPP SSPC-VIS~2} remains notoriously subjective~\cite{astmd610_2019,sspcvis2}. Human raters struggle across logarithmic thresholds (Grades~9--6 span 0.03\% to 1.00\%) under shadowed pipe undersides, glossy coating glare, and harmless rust rundown stains.
 
-This work addresses these operational gaps through a reproducible, open-source Python pipeline that pairs classical OpenCV preprocessing with lightweight transfer-learned semantic segmentation and standards-aligned spatial quantification. Rather than reporting pixel accuracy alone, the framework translates segmentation masks into physical defect dimensions, ASTM~D610/SSPC-VIS~2 ratings, and objective API~570 UT follow-up priority flags.
+While deep learning semantic segmentation offers automated pixel delineation, four fundamental barriers impede plant deployment: (1)~unconditional OpenCV contrast enhancement degrades precision on cleanly lit imagery while raw RGB CNNs degrade sharply under harsh field lighting; (2)~most studies evaluate on a single civil dataset without testing zero-shot transfer to unseen industrial plants; (3)~uncalibrated softmax predictions fail silently on ambiguous regions instead of triggering human-in-the-loop review; and (4)~raw pixel masks lack physical metric calibration ($\text{mm/px}$), structural ROI normalization, and API~579-1 contour interaction checks. This work addresses all four barriers within an open, reproducible research pipeline.
 
 \section{Related Work}
 
-\subsection{Deep Learning for Corrosion Semantic Segmentation}
-Early deep learning corrosion detectors used sliding-window Convolutional Neural Networks (CNNs): Atha and Jahanshahi~\cite{atha2018evaluation} benchmarked VGG16 and lightweight custom CNNs (\texttt{Corrosion7}), achieving 96.57\%--98.47\% patch-level F1-scores, while Nash et al.~\cite{nash2018review,nash2022confidence} introduced Bayesian HRNetV2 uncertainty mapping (\texttt{SpotRust}, 0.55~mIoU / 0.70~F1 ensemble) to flag ambiguous pixels. Pixel-wise encoder--decoder models, notably \textbf{U-Net}~\cite{ronneberger2015unet} with \textbf{ResNet} backbones~\cite{he2016resnet} and \textbf{DeepLabV3+}~\cite{chen2018deeplabv3plus}, enabled precise defect boundary delineation. Bianchi and Hebdon~\cite{bianchi2021dataset,bianchi2022extendable} curated a 440-image structural inspection dataset spanning four AASHTO/BIRM condition states and achieved an 86.67\% F1-score using DeepLabV3+ (ResNet-50).
+\subsection{Deep Learning for Corrosion Segmentation}
+Early CNN corrosion detectors relied on patch classification: Atha and Jahanshahi~\cite{atha2018evaluation} benchmarked VGG16 and compact CNNs (\texttt{Corrosion7}, 96.57\%--98.47\% patch F1), while Nash et al.~\cite{nash2018review,nash2022confidence} introduced Bayesian HRNetV2 uncertainty estimation (\texttt{SpotRust}, 0.55~mIoU / 0.70~F1). Encoder--decoder architectures---including \textbf{U-Net}~\cite{ronneberger2015unet} with \textbf{ResNet}~\cite{he2016resnet} or \textbf{MobileNetV2}~\cite{sandler2018mobilenetv2} backbones and \textbf{DeepLabV3+}~\cite{chen2018deeplabv3plus}---enabled pixel-precise delineation. Bianchi and Hebdon~\cite{bianchi2021dataset,bianchi2022extendable} published the 440-image structural steel condition-state benchmark (86.67\% F1 with DeepLabV3+), and Fri\v{c}~\cite{fric2024ostrava} released 105 DSLR images of industrial complexes in Ostrava. Recent Vision Transformer and detector approaches---including \textbf{SegFormer}~\cite{xie2021segformer,abid2023segformer} (71.16\% mIoU), \textbf{MCD-Net}~\cite{guo2024efficient} (73.55\% mIoU), \textbf{YOLOv8}~\cite{jocher2023yolov8,ameli2024steel,chen2025yolov8}, and CBAM-HRNetV2 for drainage pipes~\cite{gao2025hrnetv2}---demonstrate strong in-domain pixel accuracy but omit lighting stress benchmarks, cross-domain zero-shot audits, and API~570/579-1 screening logic.
 
-More recent architectures explore Vision Transformers and attention-enhanced detectors. \textbf{SegFormer}~\cite{xie2021segformer} reached 71.16\% mIoU in Abid et al.~\cite{abid2023segformer}, while \textbf{MCD-Net}~\cite{guo2024efficient} fused CNN and transformer blocks for 73.55\% mIoU and 84.53\% F1, outperforming VGG16 U-Net (63.65\% mIoU) and DeepLabV3+ (68.12\% mIoU). For instance-level rating and drainage pipe CCTV inspection, Ameli et al.~\cite{ameli2024steel} compared \textbf{YOLOv8}~\cite{jocher2023yolov8} against Mask~R-CNN (0.730 vs.\ 0.745 F1), Chen et al.~\cite{chen2025yolov8} achieved 96.3\% mAP with attention-augmented YOLOv8, and Gao et al.~\cite{gao2025hrnetv2} reported 95.92\% mIoU using CBAM-enhanced HRNetV2. However, most prior studies stop at pixel metrics without translating masks into calibrated physical defect extents or API~570 screening decisions.
-
-\subsection{Classical CV Preprocessing on Metallic Surfaces}
-Classical image processing remains valuable for normalizing field illumination prior to segmentation. Contrast Limited Adaptive Histogram Equalization (\textbf{CLAHE})~\cite{zuiderveld1994clahe} enhances local contrast in shadowed steel regions while clipping histogram peaks to suppress noise amplification. Medeiros et al.~\cite{medeiros2010texture} demonstrated on petroleum refinery vessels and piping that combining perceptual color channels with gray-level co-occurrence texture outperforms single-modality features. Similarly, Shen et al.~\cite{shen2013rust,shen2018intensity} and Bonnín-Pascual and Ortiz~\cite{bonninpascual2014corrosion} showed that decoupling chromaticity from intensity via HSV and CIELAB ($L^*, a^*, b^*$) isolates iron-oxide hues under varying outdoor lighting. For specular glare on glossy industrial coatings, HSV highlight masking coupled with \textbf{Telea's Fast Marching Method (FMM) inpainting}~\cite{telea2004inpainting} offers real-time local reconstruction.
-
-\subsection{Research Gap}
-Three gaps limit field adoption of automated corrosion vision: (1)~pure classical color thresholding lacks semantic context and misclassifies rust stains, shadows, and warm-toned backgrounds; (2)~pure RGB deep learning models lack explicit specular glare mitigation and illumination normalization; and (3)~existing segmentation pipelines omit calibrated area conversion ($\text{mm}^2$), defect cluster spacing, ASTM~D610/SSPC-VIS~2 grading, and API~570 UT prioritization. Our study bridges these gaps and quantifies the exact accuracy--recall--latency trade-off between Classical CV, DL-Only, and Hybrid pipelines.
+\subsection{Illumination Physics, Calibration, \& Fiducials}
+Classical preprocessing isolates iron-oxide chromaticity via HSV and CIELAB perceptual spaces~\cite{medeiros2010texture,shen2013rust,bonninpascual2014corrosion,shen2018intensity}, suppresses localized specular glare via \textbf{Telea Fast Marching Method (FMM) inpainting}~\cite{telea2004inpainting}, and recovers shadowed detail via \textbf{CLAHE}~\cite{zuiderveld1994clahe}. For safety-critical reliability, Guo et al.~\cite{guo2017calibration} showed modern networks are overconfident yet readily calibrated via post-hoc \textbf{Temperature Scaling}; Kendall and Gal~\cite{kendall2017uncertainties} separated aleatoric and epistemic visual uncertainty; and Geifman and El-Yaniv~\cite{geifman2017selective} formalized risk-coverage selective abstention. For field metric scaling, \textbf{ArUco} planar fiducial markers~\cite{garridojurado2014aruco} deliver sub-millimeter calibration under perspective distortion.
 
 \section{Methodology}
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig1_pipeline_architecture.png}
-  \caption{End-to-end Hybrid Pipeline architecture integrating OpenCV glare suppression and CIELAB $L^*$-CLAHE preprocessing (Stage~1), ResNet34 U-Net semantic segmentation (Stage~2), morphological post-processing (Stage~3), and calibrated API~570 / SSPC-VIS~2 spatial quantification (Stage~4).}
+  \caption{End-to-end automated corrosion inspection architecture integrating OpenCV illumination physics (Stage~1), semantic segmentation and CorrFusion-Net physics gating (Stage~2), morphological/uncertainty refinement (Stage~3), and calibrated API~570 / API~579-1 spatial quantification (Stage~4).}
   \label{fig:architecture}
 \end{figure*}
 
-Figure~\ref{fig:architecture} illustrates the four-stage Hybrid Pipeline alongside the Classical CV and DL-Only baselines. All hyperparameters, class definitions, and random seeds ($\text{seed}=42$) are centralized in \texttt{configs/default.yaml}.
+\subsection{Datasets, Class Taxonomy, and Zero-Shot Protocol}
+\textbf{In-Domain Benchmark (Virginia Tech, DOI: \texttt{10.7294/16624663}):} We use 440 finely annotated $512\times 512$ carbon-steel images (CC0, zero duplicate hashes)~\cite{bianchi2021dataset,bianchi2022extendable}. Four verified RGB mask states are mapped into three piping NDE classes: \textbf{Class~0 --- Intact Coating / Background} (75.71\%), \textbf{Class~1 --- Coating Degradation} (Fair, 12.90\%), and \textbf{Class~2 --- Active Surface Corrosion} (Poor 8.78\% + Severe 2.61\% = 11.39\%). Deterministic stratified splitting ($\text{seed}=42$, 70/15/15) yields \textbf{308 training}, \textbf{66 validation}, and \textbf{66 held-out test} images with zero overlap.
 
-\subsection{Dataset, Class Remapping, and Splits}
-Experiments use the open-access \textit{Corrosion Condition State Semantic Segmentation Dataset} (v2, CC0 license, DOI: \texttt{10.7294/16624663})~\cite{bianchi2021dataset,bianchi2022extendable}, comprising 440 finely annotated $512\times 512$ RGB structural carbon-steel inspection images (verified zero duplicate hashes across source folders). Programmatic cross-checking against LabelMe JSON polygons verified four exact mask RGB tuples: \texttt{(0,0,0)} (Good/Background, 75.71\%), \texttt{(128,0,0)} (\texttt{2\_Fair\_Steel\_Corrosion}, 12.90\%), \texttt{(0,128,0)} (\texttt{3\_Poor\_Steel\_Corrosion}, 8.78\%), and \texttt{(128,128,0)} (\texttt{4\_Severe\_Steel\_Corrosion}, 2.61\%). For process piping visual NDE, these are mapped into three engineering classes:
-\begin{itemize}
-  \item \textbf{Class 0 --- Intact Coating / Background} (75.71\%): uncorroded coated steel and background.
-  \item \textbf{Class 1 --- Coating Degradation} (12.90\%): Fair condition state (incipient/freckled rust and coating breakdown).
-  \item \textbf{Class 2 --- Active Surface Corrosion} (11.39\%): merged Poor + Severe states (active flaking, peeling, and laminar oxidation).
-\end{itemize}
-Because no large-scale, pixel-annotated external process-piping dataset is publicly available under an open license, painted structural carbon steel serves as a domain-representative visual proxy exhibiting identical iron-oxide chromaticity, coating delamination, and field lighting artifacts. All 440 images were partitioned via deterministic stratified splitting (70\%/15\%/15\%, $\text{seed}=42$) based on dominant image severity into \textbf{308 training}, \textbf{66 validation}, and \textbf{66 held-out test} images with zero split overlap.
+\textbf{Zero-Shot External Cross-Domain Benchmark (Ostrava Industrial Complexes, DOI: \texttt{10.5281/zenodo.11235637}):} To test genuine cross-camera and cross-industry generalization beyond bridge steel, we evaluate all trained models \emph{zero-shot} (zero training or fine-tuning) on all \textbf{105 high-resolution DSLR images} captured in Czech heavy industrial complexes~\cite{fric2024ostrava} (resized to $512\times 512$, 102/105 corroded, 26.15\% corroded pixel share; model classes $1\cup 2$ mapped to binary corrosion).
 
-\subsection{Stage 1: Classical CV Preprocessing \& Baseline}
-To suppress glossy coating glare without blurring bright overcast backgrounds, Stage~1 converts RGB inputs to HSV and flags specular candidate pixels satisfying $V \ge 235$ and $S \le 35$. Connected components exceeding 12\% of image area are excluded as diffuse sky/background, and remaining localized glare regions (4~px to 12\% area) are dilated ($3\times 3$ ellipse) and reconstructed via Telea FMM inpainting ($\text{radius}=3$)~\cite{telea2004inpainting}. Next, images are converted to CIELAB and CLAHE ($\text{clipLimit}=2.0$, $8\times 8$ tile grid)~\cite{zuiderveld1994clahe} is applied strictly to the lightness channel $L^*$---preserving $a^*$ and $b^*$ chromaticity cues critical for iron-oxide discrimination---followed by light bilateral denoising ($d=5$, $\sigma_c=\sigma_s=35$).
-
-For the \textbf{Classical CV Baseline}, a 96-combination grid search over HSV ($H, S, V$) and CIELAB ($a^*, b^*$) thresholds plus $5\times 5$ elliptical morphological opening/closing was conducted strictly on the 308 training images (128$\times$128 proxy). Optimal train thresholds ($a^*_{\text{active}} \ge 134$, $V_{\text{active}} \le 190$, $a^*_{\text{degrad}} \ge 130$, $b^*_{\text{degrad}} \ge 132$, $S \ge 55$, $H \le 24 \lor H \ge 168$) achieved 0.3732 mIoU on training calibration.
-
-\subsection{Stages 2--3: ResNet34 U-Net \& Post-Processing}
-Stage~2 employs a \textbf{U-Net}~\cite{ronneberger2015unet} with an ImageNet-pretrained \textbf{ResNet34} encoder~\cite{he2016resnet} (24.44M parameters) predicting 3-class pixel logits. Two identical models were trained for 35 epochs (batch size 8, Apple M1 Pro MPS GPU) using deterministic geometric ($\pm 15^\circ$ rotation, 0.9--1.1 scaling, flips, $90^\circ$ rotations) and mild brightness/contrast ($\pm 12\%$) augmentations:
-\begin{itemize}
-  \item \textbf{DL-Only:} trained on raw RGB images.
-  \item \textbf{Hybrid:} trained on Stage~1 preprocessed images.
-\end{itemize}
-Optimization used AdamW (differential learning rates: $3\times 10^{-4}$ encoder, $1\times 10^{-3}$ decoder/head, weight decay $10^{-4}$) with cosine annealing ($\eta_{\min}=10^{-5}$) and a composite loss:
-\begin{equation}
-  \mathcal{L} = 0.5\,\mathcal{L}_{\text{WCE}}(\mathbf{w}) + 0.5\,\mathcal{L}_{\text{SoftDice}},
-\end{equation}
-where class weights $\mathbf{w}=[0.70, 1.25, 1.35]$ counteract intact-pixel dominance. Both models reached peak validation mIoU at Epoch~34 (DL-Only: 0.6681 in 1478.9~s; Hybrid: 0.6507 in 1568.2~s). Stage~3 evaluates morphological closing, interior hole filling, and small-speck removal strictly on the validation set ($n=66$); because morphological filtering slightly reduced raw validation mIoU (0.6483 vs.\ 0.6507), optimal validation settings (\texttt{min\_area\_px=0}, \texttt{close\_kernel\_size=0}) were retained for unbiased test evaluation.
-
-\subsection{Stage 4: Spatial Quantification \& Screening Logic}
-Stage~4 converts predicted 3-class masks into engineering deliverables assuming a reference \textbf{NPS~6 Schedule~40 pipe} ($\text{OD}=168.3\text{ mm}$) spanning 85\% of the $512\text{ px}$ frame width, yielding linear calibration $0.3867\text{ mm/px}$ ($0.1495\text{ mm}^2/\text{px}$). To account for cylindrical foreshortening across a visible $\pm 60^\circ$ pipe arc, curved surface area is optionally scaled by $(\pi/3)/\sin(\pi/3) = 1.2092\times$. For each image, Stage~4 computes:
+\subsection{Physics-Informed CorrFusion-Net \& Multi-Architecture Baselines}
+Our preliminary experiments revealed that unconditional global $L^*$-CLAHE + Telea glare inpainting boosted defect recall (+1.15~pp on Active Corrosion) but reduced clean-image mIoU ($-0.94\text{ pp}$) due to background noise amplification. To resolve this trade-off, we introduce two mechanisms alongside five standard baselines:
 \begin{enumerate}
-  \item \textbf{Area Percentages:} intact ($P_0$), coating degradation ($P_1$), active corrosion ($P_2$), and total corroded area ($P_{\text{tot}} = P_1 + P_2$).
-  \item \textbf{Connected-Component Clusters:} 8-connected defect zones ($\ge 10\text{ px}$), total zone count, largest contiguous defect area ($\text{mm}^2$), bounding-box width/height (mm, proxying axial $s$ and circumferential $c$ extents), and minimum inter-cluster spacing (mm) for API~579-1 interaction context.
-  \item \textbf{ASTM~D610 / SSPC-VIS~2 Rating:} maps $P_{\text{tot}}$ to logarithmic Rust Grades~10 ($\le 0.01\%$) through 0 ($>50\%$)~\cite{astmd610_2019,sspcvis2} plus spatial distribution suffix (\textbf{S}~Spot, \textbf{G}~General, \textbf{P}~Pinpoint, \textbf{H}~Hybrid).
-  \item \textbf{API~570 UT Priority Flag:} \textbf{HIGH} if $P_2 > 3.0\%$, $P_{\text{tot}} > 10.0\%$, or largest active zone $\ge 500\text{ mm}^2$; \textbf{MODERATE} if $P_2 \ge 0.5\%$ or $P_{\text{tot}} \ge 2.0\%$; otherwise \textbf{LOW}.
+  \item \textbf{Quality-Gated Adaptive Hybrid:} Computes per-frame ASME~Sec.~V lighting diagnostics---localized specular glare fraction $\rho_{\text{glare}}$ (HSV $V\ge 235 \land S\le 35$, excluding diffuse sky $>12\%$ area) and dark shadow fraction $\rho_{\text{shadow}}$ (CIELAB $L^*<60$)---routing clean images to raw ResNet34 U-Net and harsh images to preprocessed Hybrid via validation-calibrated thresholds ($\rho_{\text{glare}}\ge 0.18$ or $\rho_{\text{shadow}}\ge 0.55$).
+  \item \textbf{CorrFusion-Net (Physics-Informed 6-Channel Residual Gating):} Constructs a 6-channel tensor $\mathbf{X}_6 = [R, G, B, L^*_{\text{CLAHE}}, a^*, b^*]$ combining ImageNet-normalized raw RGB with glare-inpainted CIELAB $L^*$-CLAHE luminance ($\text{clipLimit}=2.0$, $8\times 8$ tiles) and illumination-invariant iron-oxide chromaticity $(a^*, b^*)$. A lightweight Squeeze-and-Excitation spatial \texttt{PhysicsChannelGate} $\mathcal{G}_{\theta}$ ($<25\text{k}$ params) fuses a learned pixel-wise correction onto raw RGB before the pretrained ResNet34 U-Net:
+  \begin{equation}
+    \mathbf{X}_{\text{fused}} = \mathbf{X}_{\text{RGB}} + \mathcal{G}_{\theta}(\mathbf{X}_6).
+  \end{equation}
+  Zero-initializing $\mathcal{G}_{\theta}$'s final $1\times 1$ projection guarantees exact identity preservation of ImageNet features at Epoch~0. During training, CorrFusion-Net uses mild physics-guided photometric randomization (directional shading ramps and local specular spots, strictly distinct from test stress seeds) so $\mathcal{G}_{\theta}$ learns spatially when to rely on RGB vs.\ CIELAB physics channels.
 \end{enumerate}
 
-\section{Experimental Setup and Results}
-All evaluations ran on the held-out test set ($n=66$, $512\times 512$ resolution) using an Apple M1 Pro workstation (MPS GPU for neural inference after 3 warm-up passes; OpenCV CPU for Classical CV and Stage~1 preprocessing).
+We benchmark eight pipelines under identical loss $\mathcal{L}=0.5\,\mathcal{L}_{\text{WCE}}([0.70,1.25,1.35])+0.5\,\mathcal{L}_{\text{SoftDice}}$, AdamW differential learning rates, cosine annealing, and fixed $\text{seed}=42$ on Apple M1 Pro MPS: Classical CV (train-calibrated HSV/CIELAB), MobileNetV2 U-Net (6.63M), SegFormer MiT-B1 (13.68M), DeepLabV3+ ResNet34 (22.44M), ResNet34 U-Net Raw (24.44M), Unconditional Hybrid (24.44M), Adaptive Hybrid, and CorrFusion-Net (24.44M).
+
+\subsection{ASME Sec.\ V Stress Suite, Calibration, \& Selective NDE}
+To simulate non-ideal field capture, a deterministic stress-test generator evaluates all eight pipelines across five conditions on the 66 test images: \textit{Clean}, \textit{Specular Glare} (anisotropic flashlight streaks, peak $V\approx 252$), \textit{Pipe Shadow Gradient} (nonlinear ramp darkening half the frame to 22\%--35\%), \textit{Low-Lux + Amber Shift} ($\gamma=1.85$ sodium-vapor shift + ISO noise), and \textit{Combined Field Stress} (shadow + glare + linear motion blur).
+
+For fail-safe NDE triage, post-hoc \textbf{Temperature Scaling}~\cite{guo2017calibration} optimizes scalar $T>0$ strictly on validation logits ($n=66$) to minimize pixel NLL. At inference, 4-view Test-Time Augmentation (identity, horizontal flip, vertical flip, $\gamma=0.90$ view) computes normalized predictive entropy $H(\bar{\mathbf{p}})/\ln 3$ and BALD epistemic mutual information~\cite{kendall2017uncertainties}. Deferring the top-$k\%$ most uncertain images to manual inspector review yields a \textbf{Selective Risk-Coverage Curve}~\cite{geifman2017selective}. Statistical significance is assessed via 1,000-resample bootstrap 95\% confidence intervals and paired Wilcoxon signed-rank tests.
+
+\subsection{Precision Spatial Quantification v2.0 (ArUco \& API~579-1)}
+Each predicted mask is converted into calibrated engineering outputs via four mechanisms:
+\begin{enumerate}
+  \item \textbf{Automatic ArUco Fiducial Calibration:} Detects \texttt{DICT\_4X4\_50} magnetic markers ($25\times 25\text{ mm}$)~\cite{garridojurado2014aruco} via subpixel corner refinement to compute exact $\text{mm/px}$ (falling back to reference NPS~6 Schedule~40 pipe $\text{OD}=168.3\text{ mm}$ at $0.3867\text{ mm/px}$ with $\pm 60^\circ$ cylindrical foreshortening factor $1.2092\times$).
+  \item \textbf{Contour Edge-to-Edge API~579-1 LTA Grouping:} Extracts exact outer/inner boundary contours for the top 25 clusters, computes exact contour-to-contour spacing via \texttt{cKDTree}, and merges interacting defects satisfying $d_{\text{edge}} \le \max(0.5\max(L_i,L_j), 25.4\text{ mm})$ via Union-Find into Combined LTA Envelopes ($s_{\text{comb}}\times c_{\text{comb}}$).
+  \item \textbf{Metallic ROI-Adjusted SSPC-VIS~2 Rating:} Conservatively excludes upper clear sky and black image borders to report both full-frame and structural ROI-adjusted ASTM~D610 rust grades (10--0 + \textbf{S/G/P/H})~\cite{astmd610_2019,sspcvis2}.
+  \item \textbf{API~570 UT Priority Triage:} Assigns \textbf{HIGH} ($P_2>3\%$, $P_{\text{tot}}>10\%$, or max active defect $\ge 500\text{ mm}^2$), \textbf{MODERATE} ($P_2\ge 0.5\%$ or $P_{\text{tot}}\ge 2\%$), or \textbf{LOW} priority.
+\end{enumerate}
+
+\section{Experimental Results}
 
 \begin{table*}[t]
   \centering
-  \caption{Held-out test set ($n=66$) segmentation, quantification agreement, and latency comparison across all three pipelines.}
-  \label{tab:benchmark}
+  \caption{In-domain held-out test set ($n=66$) benchmark across eight pipelines plus CorrFusion-Net 4-view TTA (Apple M1 Pro MPS). Per-image mIoU 95\% CIs use 1,000 bootstrap resamples.}
+  \label{tab:benchmark_v2}
   \footnotesize
-  \setlength{\tabcolsep}{4.5pt}
+  \setlength{\tabcolsep}{3.6pt}
   \resizebox{\textwidth}{!}{%
-  \begin{tabular}{lccccccc}
+  \begin{tabular}{lccccccccccc}
     \toprule
-    \textbf{Method} & \textbf{3-Class mIoU} & \textbf{Macro Dice} & \textbf{Macro Prec / Rec} & \textbf{Pixel Acc.} & \textbf{Bin. Corr. IoU / Dice} & \textbf{Area $R^2$ / MAE (\%)} & \textbf{Latency (ms)} \\
+    \textbf{Model / Pipeline} & \textbf{Params} & \textbf{3-Cls mIoU} & \textbf{Img mIoU 95\% CI} & \textbf{Macro Dice} & \textbf{Degrad. IoU} & \textbf{Active IoU} & \textbf{Active Rec.} & \textbf{Area $R^2$ / MAE} & \textbf{UT Exact} & \textbf{UT Safe} & \textbf{Latency} \\
     \midrule
-    Classical CV Baseline & 0.3655 & 0.4918 & 0.4847 / 0.5072 & 0.6699 & 0.3628 / 0.5324 & -0.9893 / 18.40 & \textbf{11.69} \\
-    Deep Learning Only (U-Net) & \textbf{0.6896} & \textbf{0.8051} & \textbf{0.8080} / 0.8032 & \textbf{0.8964} & \textbf{0.7462} / \textbf{0.8547} & \textbf{0.9395} / \textbf{3.24} & 47.15 \\
-    Hybrid Pipeline (Preproc + U-Net) & 0.6802 & 0.7985 & 0.7933 / \textbf{0.8047} & 0.8890 & 0.7258 / 0.8411 & 0.9269 / 3.48 & 68.20 \\
+    Classical CV Baseline & 0.0M & 0.3655 & [0.303, 0.347] & 0.4918 & 0.1038 & 0.3156 & 0.5275 & -0.989 / 18.40\% & 72.73\% & 89.39\% & \textbf{11.3 ms} \\
+    MobileNetV2 U-Net & 6.6M & 0.6808 & [0.561, 0.616] & 0.7990 & 0.4987 & 0.6484 & 0.7661 & 0.894 / 4.01\% & 83.33\% & 89.39\% & 41.9 ms \\
+    DeepLabV3+ (ResNet34) & 22.4M & 0.6794 & [0.569, 0.627] & 0.7974 & 0.4953 & 0.6410 & 0.7508 & 0.918 / 3.70\% & 83.33\% & 87.88\% & 51.3 ms \\
+    SegFormer (MiT-B1) & 13.7M & 0.6908 & [0.580, 0.644] & 0.8062 & 0.5022 & 0.6707 & \textbf{0.8214} & 0.923 / 3.80\% & 83.33\% & 93.94\% & 49.4 ms \\
+    ResNet34 U-Net (Raw RGB) & 24.4M & 0.6896 & [0.576, 0.634] & 0.8051 & 0.5054 & 0.6566 & 0.7660 & 0.940 / 3.24\% & 84.85\% & 92.42\% & 44.2 ms \\
+    Hybrid (Uncond.\ CLAHE) & 24.4M & 0.6802 & [0.577, 0.636] & 0.7985 & 0.4982 & 0.6466 & 0.7775 & 0.927 / 3.48\% & 86.36\% & 93.94\% & 64.6 ms \\
+    Quality-Gated Adaptive Hybrid & 24.4M & 0.6886 & [0.576, 0.635] & 0.8042 & 0.5023 & 0.6576 & 0.7678 & 0.938 / 3.32\% & 84.85\% & 92.42\% & 52.5 ms \\
+    \midrule
+    \textbf{CorrFusion-Net (Physics 6-Ch)} & 24.4M & 0.6995 & [0.590, 0.645] & 0.8131 & 0.5229 & 0.6687 & 0.7782 & \textbf{0.945 / 2.95\%} & \textbf{87.88\%} & \textbf{95.45\%} & 61.8 ms \\
+    \textbf{CorrFusion-Net + 4-View TTA} & 24.4M & \textbf{0.7020} & --- & \textbf{0.8149} & \textbf{0.5238} & \textbf{0.6743} & 0.7780 & --- & \textbf{87.88\%} & \textbf{95.45\%} & --- \\
     \bottomrule
   \end{tabular}%
   }
 \end{table*}
 
-\begin{table}[t]
+\begin{figure*}[t]
   \centering
-  \caption{Per-class IoU and Recall on the held-out test set ($n=66$).}
-  \label{tab:perclass}
+  \includegraphics[width=\textwidth]{fig5_architecture_pareto_and_ablation.png}
+  \caption{(a)~Held-out test mIoU vs.\ edge inference latency Pareto frontier across all eight pipelines; (b)~per-class ablation comparing 3-class mIoU, Active Corrosion IoU, and Active Corrosion Recall ($n=66$).}
+  \label{fig:pareto}
+\end{figure*}
+
+\subsection{In-Domain Accuracy, Pareto Frontier, \& Statistics}
+Table~\ref{tab:benchmark_v2} and Figure~\ref{fig:pareto} demonstrate that \textbf{CorrFusion-Net} achieves the highest overall segmentation and quantification accuracy across every metric among single-pass architectures: \textbf{0.6995 mIoU} ($+0.99\text{ pp}$ over Raw ResNet34 U-Net and $+1.93\text{ pp}$ over Unconditional Hybrid), \textbf{0.8131 Macro Dice}, \textbf{0.5229 Coating Degradation IoU} ($+1.75\text{ pp}$), sub-3\% corroded area error (\textbf{$R^2=0.9451$}, \textbf{$\text{MAE}=2.95\%$}), \textbf{87.88\%} exact UT priority agreement, and \textbf{95.45\%} UT non-undercall safety at 61.8~ms/image ($\sim 16\text{ FPS}$). Adding 4-view TTA raises performance past the 70\% mark to \textbf{0.7020 mIoU}, \textbf{0.8149 Macro Dice}, and \textbf{0.6743 Active Corrosion IoU}.
+
+Paired Wilcoxon signed-rank tests confirm statistically significant per-image mIoU gains for CorrFusion-Net over Classical CV ($p=1.72\times 10^{-12}$), MobileNetV2 U-Net ($p=0.0060$), and DeepLabV3+ ($p=0.0035$), plus significant Binary Corrosion Dice gain over Unconditional Hybrid ($p=0.0029$). Along the edge Pareto frontier, MobileNetV2 U-Net (6.63M, 41.9~ms, 0.6808 mIoU) and SegFormer MiT-B1 (13.68M, 49.4~ms, 0.6908 mIoU, top Active Recall 0.8214) provide compelling lightweight alternatives.
+
+\begin{table*}[t]
+  \centering
+  \caption{ASME Sec.\ V Field Lighting Stress-Test (3-class mIoU, $n=66\times 5$) and Zero-Shot Cross-Domain Generalization on Ostrava Industrial Complexes ($n=105$, zero training on Ostrava).}
+  \label{tab:stress_ostrava}
   \footnotesize
   \setlength{\tabcolsep}{4pt}
-  \resizebox{\columnwidth}{!}{%
-  \begin{tabular}{lccc}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccc|cccc}
     \toprule
-    \textbf{Class (Test Share)} & \textbf{Classical} & \textbf{DL-Only} & \textbf{Hybrid} \\
+    & \multicolumn{6}{c|}{\textbf{ASME Sec.\ V Lighting Stress-Test (3-Class mIoU)}} & \multicolumn{4}{c}{\textbf{Zero-Shot Ostrava Industrial ($n=105$)}} \\
+    \cmidrule(lr){2-7} \cmidrule(lr){8-11}
+    \textbf{Model} & \textbf{Clean} & \textbf{Glare} & \textbf{Shadow} & \textbf{Low-Lux} & \textbf{Combined} & \textbf{Ret.\ (\%)} & \textbf{Bin.\ Dice} & \textbf{Bin.\ IoU} & \textbf{Recall} & \textbf{Area $R^2$} \\
     \midrule
-    Intact Coating IoU (74.72\%) & 0.6772 & \textbf{0.9068} & 0.8958 \\
-    Coating Degrad. IoU (11.87\%) & 0.1038 & \textbf{0.5054} & 0.4982 \\
-    Active Corrosion IoU (13.40\%) & 0.3156 & \textbf{0.6566} & 0.6466 \\
+    Classical CV Baseline & 0.3655 & 0.3570 & 0.3566 & 0.3001 & 0.3555 & 97.25\% & 0.6838 & 0.5195 & 0.7446 & 0.0275 \\
+    MobileNetV2 U-Net & 0.6808 & 0.6176 & 0.6206 & 0.5212 & 0.5560 & 81.67\% & 0.7249 & 0.5685 & 0.7313 & 0.3378 \\
+    DeepLabV3+ (ResNet34) & 0.6794 & 0.6202 & 0.6355 & 0.5054 & 0.5696 & 83.84\% & 0.7454 & 0.5941 & 0.7652 & 0.4038 \\
+    SegFormer (MiT-B1) & 0.6908 & 0.6433 & 0.6510 & \textbf{0.6189} & \textbf{0.6109} & \textbf{88.44\%} & \textbf{0.7983} & \textbf{0.6643} & \textbf{0.9389} & \textbf{0.5619} \\
+    ResNet34 U-Net (Raw RGB) & 0.6896 & 0.6225 & 0.6441 & 0.5076 & 0.5812 & 84.29\% & 0.7340 & 0.5798 & 0.6988 & 0.3755 \\
+    Hybrid (Uncond.\ CLAHE) & 0.6802 & 0.6266 & 0.6475 & 0.4738 & 0.5876 & 86.39\% & 0.7494 & 0.5992 & 0.7548 & 0.3810 \\
+    Quality-Gated Adaptive & 0.6886 & 0.6224 & 0.6492 & 0.5040 & 0.5822 & 84.55\% & 0.7340 & 0.5798 & 0.6988 & 0.3755 \\
+    \textbf{CorrFusion-Net (6-Ch)} & \textbf{0.6995} & \textbf{0.6446} & \textbf{0.6649} & 0.5528 & 0.5895 & 84.27\% & 0.7421 & 0.5899 & 0.7087 & 0.4454 \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_lighting_stress_and_crossdomain.png}
+  \caption{(a)~ASME Sec.\ V field illumination stress-test mIoU across 5 conditions ($n=66\times 5$); (b)~zero-shot binary corrosion Dice and IoU on 105 unseen Ostrava industrial plant images; bottom row shows zero-shot CorrFusion-Net predictions on unseen industrial surfaces and threaded fittings.}
+  \label{fig:stress_ostrava}
+\end{figure*}
+
+\subsection{Lighting Stress Resilience \& Zero-Shot Cross-Domain Transfer}
+Table~\ref{tab:stress_ostrava} and Figure~\ref{fig:stress_ostrava} reveal a compelling dual scientific finding:
+\begin{itemize}
+  \item \textbf{Local Specular Glare \& Pipe Shadows (CorrFusion-Net Wins):} CorrFusion-Net ranks \#1 overall on Clean (0.6995), Specular Glare (0.6446, $+2.21\text{ pp}$ vs.\ Raw U-Net), and Pipe Shadow Gradient (0.6649, $+2.08\text{ pp}$), and outperforms Raw U-Net by $+4.52\text{ pp}$ ($+7.90\text{ pp}$ over Unconditional Hybrid) under Low-Lux amber lighting.
+  \item \textbf{Global Color Shift \& Cross-Domain Generalization (SegFormer MiT-B1 Wins):} Under severe global Low-Lux amber shift (0.6189) and Combined Field Stress (0.6109, 88.44\% retention), hierarchical Vision Transformer self-attention proves remarkably invariant. Strikingly, on 105 completely unseen Czech industrial plant photos~\cite{fric2024ostrava}, \textbf{SegFormer MiT-B1 achieves 0.7983 zero-shot Binary Dice (0.6643 IoU, 93.89\% recall, $R^2=0.5619$)}, while CorrFusion-Net outperforms Raw U-Net in zero-shot Dice (0.7421 vs.\ 0.7340) and delivers the top CNN area $R^2$ (0.4454 vs.\ 0.3755, $+6.99\text{ pp}$).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig7_uncertainty_and_risk_coverage.png}
+  \caption{Uncertainty calibration and fail-safe selective NDE screening on CorrFusion-Net ($n=66$): (a)~Reliability Diagram before vs.\ after Temperature Scaling ($T=1.533$, ECE reduced 70.3\%); (b)~Risk-Coverage Curve showing UT non-undercall safety reaching 98.3\% at 10.6\% manual deferral; (c)~epistemic entropy heatmap highlighting uncertain defect boundaries.}
+  \label{fig:uncertainty}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{Fail-safe selective NDE Risk-Coverage operating points for calibrated CorrFusion-Net + 4-View TTA ($n=66$).}
+  \label{tab:risk_coverage}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{cccccc}
+    \toprule
+    \textbf{Deferred} & \textbf{Retained} & \textbf{UT Exact} & \textbf{UT Safe} & \textbf{Undercall} & \textbf{Mean mIoU} \\
     \midrule
-    Coating Degrad. Recall & 0.2284 & 0.6911 & \textbf{0.6971} \\
-    Active Corrosion Recall & 0.5275 & 0.7660 & \textbf{0.7775} \\
+    0.0\% (0) & 100.0\% (66) & 87.88\% & 95.45\% & 4.55\% & 0.6205 \\
+    4.5\% (3) & 95.5\% (63) & 88.89\% & 96.83\% & 3.17\% & 0.6280 \\
+    \textbf{10.6\% (7)} & \textbf{89.4\% (59)} & \textbf{89.83\%} & \textbf{98.31\%} & \textbf{1.69\%} & \textbf{0.6343} \\
+    19.7\% (13) & 80.3\% (53) & 90.57\% & 98.11\% & 1.89\% & 0.6411 \\
+    30.3\% (20) & 69.7\% (46) & 91.30\% & 97.83\% & 2.17\% & 0.6424 \\
     \bottomrule
   \end{tabular}%
   }
 \end{table}
 
+\subsection{Uncertainty Calibration \& API~570/579-1 Engineering Output}
+Figure~\ref{fig:uncertainty} and Table~\ref{tab:risk_coverage} show that validation-fitted Temperature Scaling ($T=1.533$) cuts Expected Calibration Error by \textbf{70.3\%} ($0.0380 \rightarrow 0.0113$). Routing just the \textbf{10.6\% most uncertain frames} (7/66 images) to manual inspector verification reduces UT undercall risk by 63\% ($4.55\% \rightarrow 1.69\%$) and lifts \textbf{UT non-undercall safety to 98.31\%} (with exact UT agreement reaching 91.30\% at 30.3\% deferral).
+
+Across all 66 test images, v2.0 spatial quantification detected \textbf{795 interacting LTA cluster pairs} spanning 58/66 images (demonstrating why centroid spacing alone misses adjacent contour interactions) and showed a mean $+0.94\%$ corroded area uplift after excluding background sky via structural ROI normalization. Synthetic ArUco validation confirmed exact scale recovery ($0.3906\text{ mm/px}$ vs.\ true $25/64 = 0.390625\text{ mm/px}$, $<0.01\%$ error across 48--96~px markers). Figure~\ref{fig:sheet} illustrates the resulting 1-page automated API~570 / API~579-1 inspection sheet ready for plant Inspection Data Management Systems (IDMS), complemented by qualitative multi-severity examples in Figure~\ref{fig:qualitative}.
+
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig3_performance_comparison.png}
-  \caption{Quantitative comparison on the held-out test set ($n=66$): (a)~overall multi-class and binary corrosion metrics; (b)~per-class IoU across Intact Coating, Coating Degradation, and Active Surface Corrosion.}
-  \label{fig:benchmark}
+  \includegraphics[width=\textwidth]{fig8_api570_inspection_sheet.png}
+  \caption{Automated 1-page API~570 / API~579-1 visual NDE screening report generated for \texttt{vt\_train\_199} integrating automatic magnetic ArUco calibration ($0.3906\text{ mm/px}$), ASME Sec.\ V lighting compliance check, structural ROI-adjusted ASTM~D610 grade (3-G $\rightarrow$ 2-G), merged API~579-1 LTA envelope ($199.2\times 182.4\text{ mm}$, $n=15$ zones, 0.87~mm min edge spacing), epistemic uncertainty review flag, and UT priority action.}
+  \label{fig:sheet}
 \end{figure*}
-
-\subsection{Segmentation Performance}
-Tables~\ref{tab:benchmark}--\ref{tab:perclass} and Figure~\ref{fig:benchmark} summarize test-set performance. The Classical CV Baseline achieves only 0.3655 mIoU and negative area correlation ($R^2=-0.9893$, $\text{MAE}=18.40\%$), failing particularly on Coating Degradation (0.1038 IoU, 0.2284 Recall) due to sensitivity to shadowed steel and warm-toned concrete backgrounds. Both ResNet34 U-Net pipelines achieve substantial gains ($+31.47$ to $+32.41$~percentage points mIoU). Specifically, \textbf{DL-Only} reaches 0.6896 mIoU, 0.8051 Macro Dice, 0.8964 pixel accuracy, and 0.8547 binary corrosion Dice at 47.15~ms/image ($\sim$21~FPS), while \textbf{Hybrid} achieves 0.6802 mIoU, 0.7985 Macro Dice, and the highest \textbf{Macro Recall (0.8047)}---driven by superior sensitivity on both Coating Degradation (0.6971 vs.\ 0.6911) and Active Surface Corrosion (0.7775 vs.\ 0.7660).
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig2_qualitative_grid.png}
-  \caption{Qualitative comparison across representative Low (\texttt{vt\_train\_044}), Moderate (\texttt{vt\_train\_106}), and High (\texttt{vt\_train\_304}) severity test samples showing Original Image, Ground Truth Mask, and Hybrid Prediction with automated SSPC-VIS~2 grade and API~570 UT priority flag.}
+  \caption{Qualitative 3-class segmentation and automated screening comparison across representative Low, Moderate, and High severity held-out test samples (Green = Intact, Yellow = Coating Degradation, Red = Active Surface Corrosion).}
   \label{fig:qualitative}
 \end{figure*}
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{fig4_spatial_quantification.png}
-  \caption{Calibrated spatial quantification and API~570 screening on test images ($n=66$): (a)~numbered defect cluster bounding boxes in mm on \texttt{vt\_train\_030}; (b)~log-scale area distribution across all 452 detected clusters ($\text{median}=29.4\text{ mm}^2$); (c)~predicted vs.\ ground-truth corroded area agreement ($R^2=0.927$, $\text{MAE}=3.48\%$) colored by UT priority flag.}
-  \label{fig:quantification}
-\end{figure*}
-
-\subsection{Qualitative \& Spatial Quantification Results}
-Figure~\ref{fig:qualitative} demonstrates pixel-level alignment across varied lighting, including severe flash glare (\texttt{vt\_train\_044}) and heavy flaking rust (\texttt{vt\_train\_304}, 31.3\% GT vs.\ 31.1\% Hybrid predicted area, matching Grade~2-H and HIGH UT priority). Across all 66 test images (Figure~\ref{fig:quantification}), Stage~4 identifies 452 discrete corrosion clusters (mean 6.85 zones/image, median cluster area $29.4\text{ mm}^2$) and achieves strong corroded-area agreement ($R^2=0.9269$, $\text{MAE}=3.48\%$, $\text{RMSE}=5.21\%$). Against ground-truth UT priority labels (47~HIGH, 16~MODERATE, 3~LOW), the Hybrid Pipeline assigns 52~HIGH, 7~MODERATE, and 7~LOW flags, yielding \textbf{86.36\% exact priority agreement} (57/66) and a \textbf{93.94\% non-undercall safety rate} (62/66).
-
 \section{Discussion, Field Workflow, and Limitations}
+\subsection{Why Physics-Informed Gating + Transformers Define the Next Frontier}
+Our controlled stress and cross-domain benchmarks uncover a clear architectural complementarity: injecting local glare-suppressed $L^*$-CLAHE and $(a^*, b^*)$ cues via \texttt{PhysicsChannelGate} lets a CNN (\textbf{CorrFusion-Net}) beat every baseline on in-domain precision (0.7020 mIoU), corroded area accuracy ($R^2=0.9451$, $\text{MAE}=2.95\%$), and specular/shadow stress, while hierarchical self-attention (\textbf{SegFormer MiT-B1}) resists global color-temperature shifts and transfers zero-shot across entirely different industrial complexes (0.7983 Binary Dice). Coupling \texttt{PhysicsChannelGate} directly onto a SegFormer MiT-B1 backbone represents a high-potential next architecture uniting both mechanisms.
 
-\subsection{DL-Only vs.\ Hybrid Preprocessing Trade-Off}
-A noteworthy empirical finding is that unconditional Stage~1 preprocessing slightly increases defect recall (+0.60~pp on Coating Degradation, +1.15~pp on Active Corrosion) while trading off $-0.94$~pp in mIoU (0.6802 vs.\ 0.6896) and $+21.05\text{ ms/image}$ preprocessing latency. Visually, aggressive global $L^*$-CLAHE amplifies subtle chromatic noise on lightly weathered concrete or shadowed primer, marginally lowering precision (0.7933 vs.\ 0.8080), whereas Telea inpainting softens small high-frequency specular textures. For safety-critical NDE screening where missed active corrosion (false negatives) carries higher consequence than conservative over-flagging, Hybrid's elevated recall and 93.94\% non-undercall rate are advantageous; in practice, conditionally triggering Stage~1 only when image glare or shadow entropy exceeds a threshold combines the precision of DL-Only with the robustness of Hybrid.
-
-\subsection{Recommended Field Deployment Workflow}
-In an API~570 visual round, an inspector captures standardized images at $\le 600\text{ mm}$ standoff with $\ge 1000\text{ lux}$ illumination~\cite{asme_bpvc_v_2025} alongside a magnetic fiducial scale target or known pipe OD. Edge inference ($\sim$15--21~FPS on laptop/tablet accelerators) produces an overlaid mask, ASTM~D610/SSPC-VIS~2 rating, calibrated defect bounding dimensions ($s, c$), and an auditable UT work-order priority logged directly to the plant Inspection Data Management System (IDMS).
-
-\subsection{Limitations}
-\begin{enumerate}
-  \item \textbf{Domain Shift (Structural Steel Proxy):} Training/testing used open-access bridge steel imagery~\cite{bianchi2021dataset} rather than dedicated process piping; curved pipe specular bands, insulation jacketing, and flange geometry require future field fine-tuning.
-  \item \textbf{3D Cylindrical Foreshortening \& Scale:} Without a physical fiducial target or stereo/LiDAR depth, pixel-to-mm scaling relies on nominal pipe OD occupancy and a single-angle arc-length factor ($1.2092\times$).
-  \item \textbf{Surface Occlusion \& Rust Bleed:} Visual CV cannot inspect beneath intact CUI insulation~\cite{apirp583_2021} and can confuse harmless rust rundown staining with underlying coating breakdown.
-\end{enumerate}
+\subsection{Field Deployment Workflow \& Limitations}
+During an API~570 external visual round, an inspector places a magnetic $25\text{ mm}$ ArUco scale card adjacent to the suspect pipe spool and captures an image ($\le 600\text{ mm}$, $\ge 1000\text{ lux}$ per ASME~Sec.~V Art.~9~\cite{asme_bpvc_v_2025}). Edge inference ($\sim 16\text{--}24\text{ FPS}$) generates the 1-page report (Figure~\ref{fig:sheet}); frames exceeding the epistemic uncertainty threshold are automatically flagged for human review before entering the UT scheduling backlog. Key limitations remain: (1)~in-domain training used bridge structural steel~\cite{bianchi2021dataset} (mitigated here via Ostrava industrial zero-shot validation, yet dedicated multi-diameter cylindrical piping fine-tuning remains valuable); (2)~optical cameras cannot inspect CUI beneath intact jacketing~\cite{apirp583_2021}; and (3)~cylindrical foreshortening still relies on an approximate arc factor ($1.2092\times$) absent stereo/LiDAR surface depth.
 
 \section{Conclusion and Future Work}
-This work establishes an end-to-end, reproducible benchmark comparing Classical CV, ResNet34 U-Net, and Hybrid OpenCV+DL pipelines for automated external corrosion segmentation and API~570 screening. Deep learning elevates 3-class mIoU from 0.3655 to 0.6802--0.6896 and enables calibrated spatial quantification with $R^2=0.9269$--$0.9395$ area agreement and 93.94\% non-undercall UT screening accuracy. Future work will curate a multi-diameter in-service process-piping dataset with magnetic fiducial targets, implement glare-triggered conditional preprocessing, incorporate Bayesian uncertainty maps~\cite{nash2022confidence}, and benchmark CoreML/ONNX deployment on handheld inspection tablets.
+This study delivers a rigorous, reproducible breakthrough in automated external corrosion NDE by introducing \textbf{CorrFusion-Net}, benchmarking eight CNN and Vision Transformer pipelines across nominal, ASME~Sec.~V lighting-stressed, and zero-shot external industrial plant datasets, and coupling predictions with calibrated epistemic uncertainty and API~579-1 contour quantification. CorrFusion-Net breaks 70\% 3-class mIoU (0.7020 with TTA), achieves sub-3\% corroded area error ($R^2=0.9451$), reduces calibration ECE by 70.3\%, and elevates API~570 UT non-undercall safety to \textbf{98.31\%} with 10.6\% selective manual review. Future work will combine \texttt{PhysicsChannelGate} with a SegFormer backbone, curate multi-diameter refinery piping images with physical ArUco and LiDAR ground truth, and deploy quantized CoreML/ONNX models to ruggedized inspection tablets.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

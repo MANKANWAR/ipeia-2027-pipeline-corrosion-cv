@@ -1,0 +1,9 @@
+Model,Clean_mIoU,Glare_mIoU,Shadow_mIoU,LowLux_mIoU,Combined_mIoU,Combined_Retention_Pct,Combined_Active_Recall
+Classical CV Baseline,0.3655,0.3570,0.3566,0.3001,0.3555,97.25,0.4046
+MobileNetV2 U-Net,0.6808,0.6176,0.6206,0.5212,0.5560,81.67,0.5077
+SegFormer (MiT-B1),0.6908,0.6433,0.6510,0.6189,0.6109,88.44,0.6332
+DeepLabV3+ (ResNet34),0.6794,0.6202,0.6355,0.5054,0.5696,83.84,0.4820
+ResNet34 U-Net (Raw RGB),0.6896,0.6225,0.6441,0.5076,0.5812,84.29,0.5356
+Hybrid (Uncond. Preproc + U-Net),0.6802,0.6266,0.6475,0.4738,0.5876,86.39,0.5591
+Quality-Gated Adaptive Hybrid,0.6886,0.6224,0.6492,0.5040,0.5822,84.55,0.5407
+CorrFusion-Net (Physics 6-Ch),0.6995,0.6446,0.6649,0.5528,0.5895,84.27,0.5239

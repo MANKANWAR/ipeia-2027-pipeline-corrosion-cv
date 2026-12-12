@@ -241,3 +241,28 @@ This is one of the strongest, most credible findings of your research—do not h
 
 8. **Q: What does your 93.94% non-undercall rate mean operationally?**  
    *A:* In pressure equipment integrity, **under-calling** a severe defect (false negative) is a safety risk, while slightly over-calling a moderate defect simply triggers a conservative spot UT check. Across 66 test images, our Hybrid pipeline matched exact UT priority `86.36%` of the time and avoided under-calling `93.94%` of the time (`62/66`).
+
+
+---
+
+## 9. Breakthrough v2.0 Concepts (`CorrFusion-Net`, Cross-Domain Transfer, Calibration & ArUco/LTA)
+
+### 9.1 `CorrFusion-Net`: Why 6-Channel Physics Residual Gating Beats Unconditional CLAHE
+- **The Problem:** Feeding raw RGB loses corroded pixels inside dark shadows and specular glare; applying global $L^*$-CLAHE to every image degrades clean-image precision (`0.6802` vs. `0.6896` mIoU).
+- **Our Solution (`src/train_models_v2.py`):** Feed a 6-channel input $\mathbf{X}_6 = [R, G, B, L^*_{\text{CLAHE}}, a^*, b^*]$ into a zero-initialized Squeeze-and-Excitation `PhysicsChannelGate` ($\mathcal{G}_\theta$, $<25\text{k}$ params) that predicts a pixel-wise residual added onto raw RGB before ResNet34 U-Net:
+  $$\mathbf{X}_{\text{fused}} = \mathbf{X}_{\text{RGB}} + \mathcal{G}_\theta(\mathbf{X}_6)$$
+  - At Epoch 0, $\mathcal{G}_\theta = 0$ so ImageNet pretraining is 100% preserved.
+  - Result: **#1 in-domain accuracy (`0.6995` single-pass / `0.7020` with 4-view TTA mIoU, `0.8149` Macro Dice, `R² = 0.9451`, `MAE = 2.95%`)** AND **+2.08 to +4.52 pp higher mIoU under glare, pipe shadow, and low-lux stress** compared to raw ResNet34 U-Net!
+
+### 9.2 The Vision Transformer Cross-Domain Discovery (`SegFormer MiT-B1`)
+- On **105 completely unseen industrial plant photos from Ostrava, Czech Republic** (`DOI: 10.5281/zenodo.11235637`, zero training!), **`SegFormer MiT-B1` (13.68M params)** achieved **0.7983 zero-shot Binary Dice (`0.6643` IoU, `93.89%` recall)**—outperforming all CNNs (`0.725–0.749` Dice) because hierarchical self-attention generalizes better across cameras and industrial backgrounds than local convolutional texture filters. Meanwhile `CorrFusion-Net` led all CNNs in zero-shot area $R^2$ (`0.4454` vs. `0.3755`).
+
+### 9.3 Temperature Scaling (ECE) & Fail-Safe Selective NDE (Risk-Coverage)
+- **Expected Calibration Error (ECE):** Measures how well predicted softmax confidence matches true pixel accuracy. Fitting a single scalar temperature $T = 1.533$ on validation logits (`src/uncertainty.py`) slashed ECE by **70.3%** (`0.0380 → 0.0113`).
+- **4-View TTA Epistemic Uncertainty:** Running 4 deterministic views (identity, h-flip, v-flip, $\gamma=0.90$) reveals pixels where predictions disagree (high entropy / BALD mutual information).
+- **Risk-Coverage Curve:** Automatically routing just the **10.6% most uncertain images (7/66)** to *"Manual Inspector Review"* cuts UT undercall risk by **63%** (`4.55% → 1.69%`) and lifts **API 570 UT Non-Undercall Safety to 98.31%**!
+
+### 9.4 Precision Engineering v2.0 (`src/quantify.py` & `src/inspection_report.py`)
+- **Automatic ArUco Fiducial Scale Calibration (`cv2.aruco`, `DICT_4X4_50`, 25 mm):** Detects a magnetic scale sticker automatically with `<0.01%` synthetic scale error (`0.3906 mm/px` vs true `0.390625 mm/px`), eliminating camera-distance guesswork.
+- **API 579-1 Part 5/6 Contour Edge-to-Edge LTA Grouping:** Computes exact contour boundary spacing via `cKDTree` (catching `795` interacting pairs across `58/66` test images that centroid spacing misses) and merges interacting defects via Union-Find into a Combined LTA Envelope ($s_{\text{comb}} \times c_{\text{comb}}$).
+- **Structural Metallic ROI Adjustment:** Excludes upper clear sky/dark borders so ASTM D610 percentages aren't artificially diluted by background pixels (`+0.94%` mean area uplift across the test set).

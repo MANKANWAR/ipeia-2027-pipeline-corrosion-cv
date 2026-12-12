@@ -1,0 +1,9 @@
+Model,ZeroShot_Bin_IoU,ZeroShot_Bin_Dice,Precision,Recall,Pixel_Acc,Area_R2,Area_MAE_pct
+Classical CV Baseline,0.5195,0.6838,0.6322,0.7446,0.8199,0.0275,14.36
+MobileNetV2 U-Net,0.5685,0.7249,0.7187,0.7313,0.8549,0.3378,12.13
+SegFormer (MiT-B1),0.6643,0.7983,0.6943,0.9389,0.8759,0.5619,11.29
+DeepLabV3+ (ResNet34),0.5941,0.7454,0.7265,0.7652,0.8633,0.4038,11.67
+ResNet34 U-Net (Raw RGB),0.5798,0.7340,0.7729,0.6988,0.8676,0.3755,10.89
+Hybrid (Uncond. Preproc + U-Net),0.5992,0.7494,0.7440,0.7548,0.8680,0.3810,11.09
+Quality-Gated Adaptive Hybrid,0.5798,0.7340,0.7729,0.6988,0.8676,0.3755,10.89
+CorrFusion-Net (Physics 6-Ch),0.5899,0.7421,0.7788,0.7087,0.8712,0.4454,10.18

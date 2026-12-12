@@ -9,6 +9,9 @@ __pycache__/
 # Raw & preprocessed datasets (reproduce via src/download_data.py & src/preprocess.py)
 data/raw/
 data/processed/
+data/external_ostrava/raw/
+data/external_ostrava/extracted/
+data/external_ostrava/processed/
 
 # Large PyTorch model weights (reproduce via src/train_segmentation.py)
 outputs/checkpoints/*.pt

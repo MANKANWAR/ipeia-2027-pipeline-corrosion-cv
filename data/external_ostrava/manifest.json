@@ -1,0 +1,3913 @@
+{
+  "dataset_name": "Corrosion in Industrial Complexes in Ostrava",
+  "zenodo_record_id": 11235637,
+  "doi": "10.5281/zenodo.11235637",
+  "zenodo_api_url": "https://zenodo.org/api/records/11235637",
+  "image_size": 512,
+  "classes": {
+    "0": "Background / Intact",
+    "1": "Corroded"
+  },
+  "extracted_dir": "data/external_ostrava/extracted",
+  "processed_dir": "data/external_ostrava/processed",
+  "total_pairs": 105,
+  "corroded_image_count": 102,
+  "background_only_image_count": 3,
+  "total_pixels": 27525120,
+  "corroded_pixels": 7196676,
+  "background_pixels": 20328444,
+  "overall_corrosion_pixel_pct": 26.1458,
+  "per_image_corrosion_pct_stats": {
+    "mean": 26.1458,
+    "median": 17.1253,
+    "min": 0.0,
+    "max": 100.0
+  },
+  "raw_mask_inspection": {
+    "modes": [
+      "RGB"
+    ],
+    "channels": [
+      3
+    ],
+    "binarization_rules": [
+      "nonzero"
+    ],
+    "unique_values_sample": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        61,
+        245,
+        61
+      ]
+    ],
+    "shape_mismatch_count": 0,
+    "shape_mismatch_warnings": []
+  },
+  "samples": [
+    {
+      "id": "ostrava_0001",
+      "source_stem": "01",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/01.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/01.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0001.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0001.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 31771,
+      "corrosion_pct": 12.1197,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0002",
+      "source_stem": "02",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/02.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/02.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0002.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0002.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 187230,
+      "corrosion_pct": 71.4226,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0003",
+      "source_stem": "03",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/03.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/03.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0003.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0003.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 102194,
+      "corrosion_pct": 38.9839,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0004",
+      "source_stem": "04",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/04.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/04.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0004.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0004.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 167802,
+      "corrosion_pct": 64.0114,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0005",
+      "source_stem": "05",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/05.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/05.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0005.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0005.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 24296,
+      "corrosion_pct": 9.2682,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0006",
+      "source_stem": "06",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/06.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/06.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0006.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0006.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 48887,
+      "corrosion_pct": 18.6489,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0007",
+      "source_stem": "07",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/07.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/07.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0007.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0007.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 21183,
+      "corrosion_pct": 8.0807,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0008",
+      "source_stem": "08",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/08.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/08.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0008.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0008.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 57647,
+      "corrosion_pct": 21.9906,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0009",
+      "source_stem": "09",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/09.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/09.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0009.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0009.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 26714,
+      "corrosion_pct": 10.1906,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0010",
+      "source_stem": "10",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/10.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/10.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0010.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0010.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 28141,
+      "corrosion_pct": 10.7349,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0011",
+      "source_stem": "11",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/11.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/11.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0011.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0011.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 33281,
+      "corrosion_pct": 12.6957,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0012",
+      "source_stem": "12",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/12.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/12.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0012.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0012.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 36320,
+      "corrosion_pct": 13.855,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0013",
+      "source_stem": "13",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/13.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/13.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0013.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0013.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 19635,
+      "corrosion_pct": 7.4902,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0014",
+      "source_stem": "14",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/14.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/14.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0014.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0014.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 5684,
+      "corrosion_pct": 2.1683,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0015",
+      "source_stem": "15",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/images/15.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/test/masks/15.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0015.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0015.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 36098,
+      "corrosion_pct": 13.7703,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0016",
+      "source_stem": "01",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/01.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/01.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0016.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0016.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 10721,
+      "corrosion_pct": 4.0897,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0017",
+      "source_stem": "02",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/02.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/02.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0017.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0017.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 87532,
+      "corrosion_pct": 33.3908,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0018",
+      "source_stem": "03",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/03.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/03.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0018.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0018.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 46276,
+      "corrosion_pct": 17.6529,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0019",
+      "source_stem": "04",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/04.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/04.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0019.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0019.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 262144,
+      "corrosion_pct": 100.0,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0020",
+      "source_stem": "05",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/05.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/05.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0020.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0020.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 48848,
+      "corrosion_pct": 18.634,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0021",
+      "source_stem": "06",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/06.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/06.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0021.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0021.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 59298,
+      "corrosion_pct": 22.6204,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0022",
+      "source_stem": "07",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/07.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/07.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0022.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0022.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 260077,
+      "corrosion_pct": 99.2115,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0023",
+      "source_stem": "08",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/08.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/08.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0023.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0023.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 117109,
+      "corrosion_pct": 44.6735,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0024",
+      "source_stem": "09",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/09.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/09.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0024.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0024.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 101099,
+      "corrosion_pct": 38.5662,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0025",
+      "source_stem": "10",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/10.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/10.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0025.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0025.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 164037,
+      "corrosion_pct": 62.5751,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0026",
+      "source_stem": "11",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/11.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/11.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0026.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0026.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 68604,
+      "corrosion_pct": 26.1703,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0027",
+      "source_stem": "12",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/12.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/12.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0027.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0027.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 61482,
+      "corrosion_pct": 23.4535,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0028",
+      "source_stem": "13",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/13.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/13.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0028.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0028.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 94267,
+      "corrosion_pct": 35.96,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0029",
+      "source_stem": "14",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/14.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/14.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0029.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0029.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 57140,
+      "corrosion_pct": 21.7972,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0030",
+      "source_stem": "15",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/15.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/15.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0030.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0030.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 63764,
+      "corrosion_pct": 24.324,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0031",
+      "source_stem": "16",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/16.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/16.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0031.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0031.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 105260,
+      "corrosion_pct": 40.1535,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0032",
+      "source_stem": "17",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/17.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/17.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0032.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0032.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 65334,
+      "corrosion_pct": 24.9229,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0033",
+      "source_stem": "18",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/18.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/18.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0033.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0033.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 6530,
+      "corrosion_pct": 2.491,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0034",
+      "source_stem": "19",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/19.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/19.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0034.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0034.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 60072,
+      "corrosion_pct": 22.9156,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0035",
+      "source_stem": "20",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/20.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/20.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0035.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0035.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 77046,
+      "corrosion_pct": 29.3907,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0036",
+      "source_stem": "21",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/21.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/21.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0036.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0036.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 32866,
+      "corrosion_pct": 12.5374,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0037",
+      "source_stem": "22",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/22.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/22.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0037.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0037.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 89672,
+      "corrosion_pct": 34.2072,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0038",
+      "source_stem": "23",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/23.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/23.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0038.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0038.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 80151,
+      "corrosion_pct": 30.5752,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0039",
+      "source_stem": "24",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/24.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/24.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0039.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0039.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 82329,
+      "corrosion_pct": 31.406,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0040",
+      "source_stem": "25",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/25.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/25.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0040.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0040.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 192142,
+      "corrosion_pct": 73.2964,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0041",
+      "source_stem": "26",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/26.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/26.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0041.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0041.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 242951,
+      "corrosion_pct": 92.6785,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0042",
+      "source_stem": "27",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/27.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/27.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0042.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0042.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 39903,
+      "corrosion_pct": 15.2218,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0043",
+      "source_stem": "28",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/28.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/28.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0043.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0043.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 59704,
+      "corrosion_pct": 22.7753,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0044",
+      "source_stem": "29",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/29.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/29.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0044.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0044.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 59060,
+      "corrosion_pct": 22.5296,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0045",
+      "source_stem": "30",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/30.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/30.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0045.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0045.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 234234,
+      "corrosion_pct": 89.3532,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0046",
+      "source_stem": "31",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/31.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/31.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0046.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0046.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 44893,
+      "corrosion_pct": 17.1253,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0047",
+      "source_stem": "32",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/32.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/32.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0047.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0047.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 34393,
+      "corrosion_pct": 13.1199,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0048",
+      "source_stem": "33",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/33.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/33.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0048.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0048.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 2734,
+      "corrosion_pct": 1.0429,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0049",
+      "source_stem": "34",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/34.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/34.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0049.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0049.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 56346,
+      "corrosion_pct": 21.4943,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0050",
+      "source_stem": "35",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/35.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/35.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0050.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0050.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 26348,
+      "corrosion_pct": 10.051,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0051",
+      "source_stem": "36",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/36.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/36.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0051.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0051.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 62384,
+      "corrosion_pct": 23.7976,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0052",
+      "source_stem": "37",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/37.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/37.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0052.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0052.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 93686,
+      "corrosion_pct": 35.7384,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0053",
+      "source_stem": "38",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/38.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/38.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0053.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0053.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 138556,
+      "corrosion_pct": 52.8549,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0054",
+      "source_stem": "39",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/39.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/39.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0054.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0054.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 13879,
+      "corrosion_pct": 5.2944,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0055",
+      "source_stem": "40",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/40.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/40.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0055.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0055.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 1737,
+      "corrosion_pct": 0.6626,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0056",
+      "source_stem": "41",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/41.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/41.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0056.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0056.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 11461,
+      "corrosion_pct": 4.372,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0057",
+      "source_stem": "42",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/42.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/42.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0057.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0057.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 18758,
+      "corrosion_pct": 7.1556,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0058",
+      "source_stem": "43",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/43.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/43.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0058.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0058.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 154964,
+      "corrosion_pct": 59.1141,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0059",
+      "source_stem": "44",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/44.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/44.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0059.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0059.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 216251,
+      "corrosion_pct": 82.4932,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0060",
+      "source_stem": "45",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/45.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/45.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0060.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0060.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 6854,
+      "corrosion_pct": 2.6146,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0061",
+      "source_stem": "46",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/46.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/46.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0061.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0061.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 151330,
+      "corrosion_pct": 57.7278,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0062",
+      "source_stem": "47",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/47.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/47.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0062.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0062.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 164250,
+      "corrosion_pct": 62.6564,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0063",
+      "source_stem": "48",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/48.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/48.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0063.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0063.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 15449,
+      "corrosion_pct": 5.8933,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0064",
+      "source_stem": "49",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/49.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/49.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0064.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0064.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 14536,
+      "corrosion_pct": 5.545,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0065",
+      "source_stem": "50",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/50.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/50.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0065.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0065.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 5166,
+      "corrosion_pct": 1.9707,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0066",
+      "source_stem": "51",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/51.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/51.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0066.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0066.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 14383,
+      "corrosion_pct": 5.4867,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0067",
+      "source_stem": "52",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/52.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/52.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0067.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0067.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 42178,
+      "corrosion_pct": 16.0896,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0068",
+      "source_stem": "53",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/53.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/53.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0068.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0068.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 8504,
+      "corrosion_pct": 3.244,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0069",
+      "source_stem": "54",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/54.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/54.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0069.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0069.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 18963,
+      "corrosion_pct": 7.2338,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0070",
+      "source_stem": "55",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/55.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/55.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0070.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0070.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 15533,
+      "corrosion_pct": 5.9254,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0071",
+      "source_stem": "56",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/56.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/56.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0071.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0071.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 9582,
+      "corrosion_pct": 3.6552,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0072",
+      "source_stem": "57",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/57.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/57.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0072.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0072.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 3213,
+      "corrosion_pct": 1.2257,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0073",
+      "source_stem": "58",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/58.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/58.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0073.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0073.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 9468,
+      "corrosion_pct": 3.6118,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0074",
+      "source_stem": "59",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/59.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/59.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0074.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0074.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 80259,
+      "corrosion_pct": 30.6164,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0075",
+      "source_stem": "60",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/60.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/60.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0075.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0075.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 194528,
+      "corrosion_pct": 74.2065,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0076",
+      "source_stem": "61",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/61.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/61.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0076.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0076.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 16327,
+      "corrosion_pct": 6.2283,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0077",
+      "source_stem": "62",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/62.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/62.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0077.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0077.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 21776,
+      "corrosion_pct": 8.3069,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0078",
+      "source_stem": "63",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/63.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/63.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0078.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0078.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 10504,
+      "corrosion_pct": 4.007,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0079",
+      "source_stem": "64",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/64.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/64.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0079.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0079.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 33077,
+      "corrosion_pct": 12.6179,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0080",
+      "source_stem": "65",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/65.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/65.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0080.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0080.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 1831,
+      "corrosion_pct": 0.6985,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0081",
+      "source_stem": "66",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/66.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/66.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0081.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0081.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 259320,
+      "corrosion_pct": 98.9227,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0082",
+      "source_stem": "67",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/67.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/67.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0082.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0082.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 182253,
+      "corrosion_pct": 69.524,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0083",
+      "source_stem": "68",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/68.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/68.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0083.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0083.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 12428,
+      "corrosion_pct": 4.7409,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0084",
+      "source_stem": "69",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/69.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/69.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0084.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0084.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 163470,
+      "corrosion_pct": 62.3589,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0085",
+      "source_stem": "70",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/70.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/70.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0085.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0085.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 1146,
+      "corrosion_pct": 0.4372,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0086",
+      "source_stem": "71",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/71.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/71.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0086.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0086.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 74423,
+      "corrosion_pct": 28.3901,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0087",
+      "source_stem": "72",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/72.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/72.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0087.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0087.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 48525,
+      "corrosion_pct": 18.5108,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0088",
+      "source_stem": "73",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/73.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/73.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0088.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0088.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 0,
+      "corrosion_pct": 0.0,
+      "has_corrosion": false
+    },
+    {
+      "id": "ostrava_0089",
+      "source_stem": "74",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/74.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/74.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0089.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0089.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 0,
+      "corrosion_pct": 0.0,
+      "has_corrosion": false
+    },
+    {
+      "id": "ostrava_0090",
+      "source_stem": "75",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/images/75.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/train/masks/75.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0090.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0090.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 0,
+      "corrosion_pct": 0.0,
+      "has_corrosion": false
+    },
+    {
+      "id": "ostrava_0091",
+      "source_stem": "01",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/01.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/01.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0091.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0091.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 5532,
+      "corrosion_pct": 2.1103,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0092",
+      "source_stem": "02",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/02.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/02.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0092.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0092.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 8621,
+      "corrosion_pct": 3.2887,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0093",
+      "source_stem": "03",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/03.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/03.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0093.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0093.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 262144,
+      "corrosion_pct": 100.0,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0094",
+      "source_stem": "04",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/04.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/04.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0094.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0094.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 91538,
+      "corrosion_pct": 34.919,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0095",
+      "source_stem": "05",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/05.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/05.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0095.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0095.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 17153,
+      "corrosion_pct": 6.5434,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0096",
+      "source_stem": "06",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/06.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/06.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0096.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0096.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 26276,
+      "corrosion_pct": 10.0235,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0097",
+      "source_stem": "07",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/07.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/07.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0097.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0097.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 19076,
+      "corrosion_pct": 7.2769,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0098",
+      "source_stem": "08",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/08.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/08.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0098.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0098.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 129102,
+      "corrosion_pct": 49.2485,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0099",
+      "source_stem": "09",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/09.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/09.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0099.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0099.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 64862,
+      "corrosion_pct": 24.7429,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0100",
+      "source_stem": "10",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/10.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/10.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0100.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0100.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 110250,
+      "corrosion_pct": 42.057,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0101",
+      "source_stem": "11",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/11.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/11.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0101.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0101.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 112595,
+      "corrosion_pct": 42.9516,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0102",
+      "source_stem": "12",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/12.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/12.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0102.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0102.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 39984,
+      "corrosion_pct": 15.2527,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0103",
+      "source_stem": "13",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/13.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/13.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0103.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0103.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 28134,
+      "corrosion_pct": 10.7323,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0104",
+      "source_stem": "14",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/14.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/14.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0104.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0104.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 41213,
+      "corrosion_pct": 15.7215,
+      "has_corrosion": true
+    },
+    {
+      "id": "ostrava_0105",
+      "source_stem": "15",
+      "source_image": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/images/15.jpg",
+      "source_mask": "data/external_ostrava/extracted/corrosion-in-industrial-complexes-in-ostrava/validation/masks/15.png",
+      "orig_image_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_shape": [
+        2048,
+        2048,
+        3
+      ],
+      "orig_mask_mode": "RGB",
+      "orig_mask_channels": 3,
+      "orig_mask_unique_values": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          61,
+          245,
+          61
+        ]
+      ],
+      "binarization_rule": "nonzero",
+      "image": "data/external_ostrava/processed/images/ostrava_0105.png",
+      "mask": "data/external_ostrava/processed/masks/ostrava_0105.png",
+      "total_pixels": 262144,
+      "corrosion_pixels": 27995,
+      "corrosion_pct": 10.6792,
+      "has_corrosion": true
+    }
+  ]
+}
