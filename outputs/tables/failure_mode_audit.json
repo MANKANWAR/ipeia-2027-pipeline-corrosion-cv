@@ -1,0 +1,52 @@
+{
+  "model": "mit_b1_segformer",
+  "val_temperature": 1.8405,
+  "vt_error_uncertainty_pearson_r": 0.6125,
+  "ostrava_error_uncertainty_pearson_r": 0.2147,
+  "worst_cases": [
+    {
+      "domain": "VT Held-Out Test",
+      "id": "vt_train_238",
+      "binary_dice": 0.3513,
+      "gt_area_pct": 13.52,
+      "pred_area_pct": 30.23,
+      "boundary_uncertainty": 0.7066,
+      "mean_entropy": 0.5399,
+      "uncertainty_percentile_in_domain": 84.8,
+      "flagged_for_human_review": true
+    },
+    {
+      "domain": "VT Held-Out Test",
+      "id": "vt_train_229",
+      "binary_dice": 0.59,
+      "gt_area_pct": 7.84,
+      "pred_area_pct": 13.33,
+      "boundary_uncertainty": 0.6167,
+      "mean_entropy": 0.2729,
+      "uncertainty_percentile_in_domain": 65.2,
+      "flagged_for_human_review": false
+    },
+    {
+      "domain": "Ostrava Zero-Shot",
+      "id": "ostrava_0007",
+      "binary_dice": 0.2695,
+      "gt_area_pct": 8.08,
+      "pred_area_pct": 51.2,
+      "boundary_uncertainty": 0.8437,
+      "mean_entropy": 0.7719,
+      "uncertainty_percentile_in_domain": 98.1,
+      "flagged_for_human_review": true
+    },
+    {
+      "domain": "Ostrava Zero-Shot",
+      "id": "ostrava_0066",
+      "binary_dice": 0.3039,
+      "gt_area_pct": 5.49,
+      "pred_area_pct": 29.06,
+      "boundary_uncertainty": 0.5973,
+      "mean_entropy": 0.447,
+      "uncertainty_percentile_in_domain": 56.2,
+      "flagged_for_human_review": false
+    }
+  ]
+}
