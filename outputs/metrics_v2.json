@@ -72,7 +72,10 @@
     "dl_only_val_miou": 0.6680550726182698,
     "hybrid_val_miou": 0.6506911165182135
   },
+  "focal_model_key": "corrfusion_net",
   "corrfusion_temperature": 1.533264,
+  "corrfusion_former_temperature": 1.839368,
+  "focal_temperature": 1.533264,
   "in_domain": {
     "classical_cv": {
       "miou": 0.3655376063872606,
@@ -128,8 +131,8 @@
       ],
       "label": "Classical CV Baseline",
       "params_m": 0.0,
-      "inference_time_ms_per_image": 11.24598041430793,
-      "inference_time_std_ms": 6.16491843405445,
+      "inference_time_ms_per_image": 11.399032879677234,
+      "inference_time_std_ms": 6.039112634372442,
       "per_image_miou_ci": {
         "mean": 0.3252517485060188,
         "std": 0.011298654082257532,
@@ -210,8 +213,8 @@
       ],
       "label": "MobileNetV2 U-Net",
       "params_m": 6.63,
-      "inference_time_ms_per_image": 41.85326253487305,
-      "inference_time_std_ms": 4.0522538525603125,
+      "inference_time_ms_per_image": 42.365198242336966,
+      "inference_time_std_ms": 5.460493324685053,
       "per_image_miou_ci": {
         "mean": 0.5888481273493025,
         "std": 0.014141737433146073,
@@ -292,8 +295,8 @@
       ],
       "label": "SegFormer (MiT-B1)",
       "params_m": 13.68,
-      "inference_time_ms_per_image": 49.3965959070589,
-      "inference_time_std_ms": 1.8130012304538472,
+      "inference_time_ms_per_image": 50.88975120716813,
+      "inference_time_std_ms": 2.282366217499163,
       "per_image_miou_ci": {
         "mean": 0.6119488704166536,
         "std": 0.015598637443846685,
@@ -374,8 +377,8 @@
       ],
       "label": "DeepLabV3+ (ResNet34)",
       "params_m": 22.44,
-      "inference_time_ms_per_image": 51.31836297964169,
-      "inference_time_std_ms": 1.9900503945450094,
+      "inference_time_ms_per_image": 50.91409155548635,
+      "inference_time_std_ms": 2.6619918986555153,
       "per_image_miou_ci": {
         "mean": 0.5982207757714902,
         "std": 0.014915796700861007,
@@ -456,8 +459,8 @@
       ],
       "label": "ResNet34 U-Net (Raw RGB)",
       "params_m": 24.44,
-      "inference_time_ms_per_image": 44.233559359175466,
-      "inference_time_std_ms": 1.8378353478036318,
+      "inference_time_ms_per_image": 45.09667041499845,
+      "inference_time_std_ms": 6.797823010558925,
       "per_image_miou_ci": {
         "mean": 0.6059803107816522,
         "std": 0.01446545405539714,
@@ -538,8 +541,8 @@
       ],
       "label": "Hybrid (Uncond. Preproc + U-Net)",
       "params_m": 24.44,
-      "inference_time_ms_per_image": 64.55833714977472,
-      "inference_time_std_ms": 7.2333518144067295,
+      "inference_time_ms_per_image": 67.73065846893147,
+      "inference_time_std_ms": 15.479581789211924,
       "per_image_miou_ci": {
         "mean": 0.6043163268114602,
         "std": 0.015088487659719917,
@@ -620,8 +623,8 @@
       ],
       "label": "Quality-Gated Adaptive Hybrid",
       "params_m": 24.44,
-      "inference_time_ms_per_image": 52.455760122305065,
-      "inference_time_std_ms": 20.998400595080724,
+      "inference_time_ms_per_image": 51.38633012150725,
+      "inference_time_std_ms": 20.570299271322575,
       "per_image_miou_ci": {
         "mean": 0.6065238515519022,
         "std": 0.014439458743691408,
@@ -700,10 +703,10 @@
           1804639
         ]
       ],
-      "label": "CorrFusion-Net (Physics 6-Ch)",
+      "label": "CorrFusion-Net (R34 6-Ch)",
       "params_m": 24.44,
-      "inference_time_ms_per_image": 61.76037057373447,
-      "inference_time_std_ms": 6.706451208009996,
+      "inference_time_ms_per_image": 62.10662319085024,
+      "inference_time_std_ms": 10.153393188064483,
       "per_image_miou_ci": {
         "mean": 0.6184671652591566,
         "std": 0.014508823093465972,
@@ -729,6 +732,88 @@
       "area_rmse_pct": 4.511450439645811,
       "ut_exact_pct": 87.88,
       "ut_non_undercall_pct": 95.45
+    },
+    "corrfusion_former": {
+      "miou": 0.6946705049878417,
+      "macro_dice": 0.8091832093907253,
+      "macro_precision": 0.8023436185781705,
+      "macro_recall": 0.8173564823177046,
+      "pixel_accuracy": 0.8948471184932825,
+      "binary_corrosion": {
+        "iou": 0.7413371436762045,
+        "dice": 0.8514573371026116,
+        "precision": 0.83326328573161,
+        "recall": 0.8704636470924786
+      },
+      "per_class": {
+        "Intact Coating": {
+          "iou": 0.9015789607458053,
+          "dice": 0.9482424651902998,
+          "precision": 0.9555119843570916,
+          "recall": 0.9410827235975949,
+          "support_pixels": 12928415
+        },
+        "Coating Degradation": {
+          "iou": 0.5080096520426125,
+          "dice": 0.6737485418007887,
+          "precision": 0.6398229065702136,
+          "recall": 0.7114733317073811,
+          "support_pixels": 2054181
+        },
+        "Active Surface Corrosion": {
+          "iou": 0.6744229021751071,
+          "dice": 0.8055586211810876,
+          "precision": 0.8116959648072066,
+          "recall": 0.7995133916481378,
+          "support_pixels": 2318908
+        }
+      },
+      "confusion_matrix": [
+        [
+          12166708,
+          532985,
+          228722
+        ],
+        [
+          391302,
+          1461495,
+          201384
+        ],
+        [
+          175172,
+          289738,
+          1853998
+        ]
+      ],
+      "label": "CorrFusion-Former (MiT-B1 6-Ch)",
+      "params_m": 13.69,
+      "inference_time_ms_per_image": 66.57897152190068,
+      "inference_time_std_ms": 6.503324481189134,
+      "per_image_miou_ci": {
+        "mean": 0.6229263898550865,
+        "std": 0.014625995282756996,
+        "sample_std": 0.11607485669475998,
+        "ci_low": 0.5927175296413204,
+        "ci_high": 0.6501818642797699,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "per_image_binary_dice_ci": {
+        "mean": 0.778375017586753,
+        "std": 0.01890582294966927,
+        "sample_std": 0.1549019271687437,
+        "ci_low": 0.7390936357142586,
+        "ci_high": 0.8128339666792557,
+        "ci_level": 0.95,
+        "n_samples": 66,
+        "n_resamples": 1000
+      },
+      "area_r2": 0.933335157471852,
+      "area_mae_pct": 3.555257392652107,
+      "area_rmse_pct": 4.971919190810609,
+      "ut_exact_pct": 90.91,
+      "ut_non_undercall_pct": 96.97
     }
   },
   "corrfusion_tta_in_domain": {
@@ -899,6 +984,186 @@
         "p_value": 0.6295927518674087,
         "mean_diff": -0.0007771861771610346,
         "median_diff": -0.0001354039886888314,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      }
+    },
+    "corrfusion_net_vs_corrfusion_former": {
+      "miou": {
+        "statistic": 1055.0,
+        "p_value": 0.7469996304983728,
+        "mean_diff": -0.004459224595929883,
+        "median_diff": 0.006391640444573077,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      },
+      "binary_dice": {
+        "statistic": 1004.0,
+        "p_value": 0.5167325769209283,
+        "mean_diff": 0.0042153696423161925,
+        "median_diff": 0.0013582363118104235,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      }
+    },
+    "corrfusion_former_vs_classical_cv": {
+      "miou": {
+        "statistic": 0.0,
+        "p_value": 1.640948467627227e-12,
+        "mean_diff": 0.29767464134906774,
+        "median_diff": 0.30722210907168157,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": true
+      },
+      "binary_dice": {
+        "statistic": 10.0,
+        "p_value": 2.593772721511237e-12,
+        "mean_diff": 0.30664372961517355,
+        "median_diff": 0.3148194712144211,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": true
+      }
+    },
+    "corrfusion_former_vs_mobilenetv2_unet": {
+      "miou": {
+        "statistic": 699.0,
+        "p_value": 0.009410901521871348,
+        "mean_diff": 0.03407826250578404,
+        "median_diff": 0.025875565182609417,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": true
+      },
+      "binary_dice": {
+        "statistic": 698.0,
+        "p_value": 0.009237338618418044,
+        "mean_diff": 0.038739220041346514,
+        "median_diff": 0.014935583436369193,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": true
+      }
+    },
+    "corrfusion_former_vs_mit_b1_segformer": {
+      "miou": {
+        "statistic": 904.0,
+        "p_value": 0.19802515464793569,
+        "mean_diff": 0.010977519438432821,
+        "median_diff": 0.008078819223167055,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      },
+      "binary_dice": {
+        "statistic": 909.0,
+        "p_value": 0.20938512909569007,
+        "mean_diff": 0.0034081592672218263,
+        "median_diff": -0.0027278218329891413,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      }
+    },
+    "corrfusion_former_vs_resnet34_deeplabv3plus": {
+      "miou": {
+        "statistic": 708.0,
+        "p_value": 0.011108650428472672,
+        "mean_diff": 0.02470561408359628,
+        "median_diff": 0.014146958599207782,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": true
+      },
+      "binary_dice": {
+        "statistic": 978.0,
+        "p_value": 0.4153698193816381,
+        "mean_diff": 0.011992977619289118,
+        "median_diff": 0.0067001569568785335,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      }
+    },
+    "corrfusion_former_vs_dl_only": {
+      "miou": {
+        "statistic": 914.0,
+        "p_value": 0.2212097775506272,
+        "mean_diff": 0.016946079073434286,
+        "median_diff": 0.0025593963462495484,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      },
+      "binary_dice": {
+        "statistic": 1043.0,
+        "p_value": 0.6897052634743841,
+        "mean_diff": -0.0073908453514780845,
+        "median_diff": -3.8602163621948016e-05,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      }
+    },
+    "corrfusion_former_vs_hybrid": {
+      "miou": {
+        "statistic": 880.0,
+        "p_value": 0.14972250649831786,
+        "mean_diff": 0.018610063043626206,
+        "median_diff": 0.010293379151335436,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      },
+      "binary_dice": {
+        "statistic": 838.0,
+        "p_value": 0.08748582843840724,
+        "mean_diff": 0.02158076858966573,
+        "median_diff": 0.007217313576757478,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      }
+    },
+    "corrfusion_former_vs_adaptive_hybrid": {
+      "miou": {
+        "statistic": 916.0,
+        "p_value": 0.2260712159973831,
+        "mean_diff": 0.016402538303184243,
+        "median_diff": 0.0025593963462495484,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      },
+      "binary_dice": {
+        "statistic": 1079.0,
+        "p_value": 0.8655731400766513,
+        "mean_diff": -0.004992555819477226,
+        "median_diff": 0.00017769484739160735,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      }
+    },
+    "corrfusion_former_vs_corrfusion_net": {
+      "miou": {
+        "statistic": 1055.0,
+        "p_value": 0.7469996304983728,
+        "mean_diff": 0.004459224595929883,
+        "median_diff": -0.006391640444573077,
+        "n_pairs": 66,
+        "n_nonzero_diffs": 66,
+        "significant_05": false
+      },
+      "binary_dice": {
+        "statistic": 1004.0,
+        "p_value": 0.5167325769209283,
+        "mean_diff": -0.0042153696423161925,
+        "median_diff": -0.0013582363118104235,
         "n_pairs": 66,
         "n_nonzero_diffs": 66,
         "significant_05": false
@@ -1201,6 +1466,43 @@
         "binary_dice": 0.7522,
         "miou_retention_pct": 84.27
       }
+    },
+    "corrfusion_former": {
+      "clean": {
+        "miou": 0.6947,
+        "macro_dice": 0.8092,
+        "active_recall": 0.7995,
+        "binary_dice": 0.8515,
+        "miou_retention_pct": 100.0
+      },
+      "glare": {
+        "miou": 0.6543,
+        "macro_dice": 0.7782,
+        "active_recall": 0.6945,
+        "binary_dice": 0.8122,
+        "miou_retention_pct": 94.19
+      },
+      "shadow": {
+        "miou": 0.6681,
+        "macro_dice": 0.7888,
+        "active_recall": 0.7398,
+        "binary_dice": 0.8284,
+        "miou_retention_pct": 96.17
+      },
+      "low_lux": {
+        "miou": 0.613,
+        "macro_dice": 0.7421,
+        "active_recall": 0.792,
+        "binary_dice": 0.7874,
+        "miou_retention_pct": 88.25
+      },
+      "combined": {
+        "miou": 0.6393,
+        "macro_dice": 0.7664,
+        "active_recall": 0.6754,
+        "binary_dice": 0.8053,
+        "miou_retention_pct": 92.02
+      }
     }
   },
   "cross_domain_ostrava": {
@@ -1442,10 +1744,41 @@
         "n_samples": 105,
         "n_resamples": 1000
       },
-      "label": "CorrFusion-Net (Physics 6-Ch)"
+      "label": "CorrFusion-Net (R34 6-Ch)"
+    },
+    "corrfusion_former": {
+      "binary_iou": 0.6725635816475221,
+      "binary_dice": 0.80423080955168,
+      "precision": 0.7090117016176062,
+      "recall": 0.9289930517922441,
+      "pixel_accuracy": 0.8817479088192894,
+      "area_r2": 0.6246754699388126,
+      "area_mae_pct": 10.368830362955729,
+      "per_image_iou_ci": {
+        "mean": 0.6317927821497608,
+        "std": 0.027241011970417586,
+        "sample_std": 0.27850675921080137,
+        "ci_low": 0.578609983433609,
+        "ci_high": 0.6830892798721286,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "per_image_dice_ci": {
+        "mean": 0.7317849325166674,
+        "std": 0.024955948060576667,
+        "sample_std": 0.25622593895880463,
+        "ci_low": 0.6807931973593436,
+        "ci_high": 0.7785430086751176,
+        "ci_level": 0.95,
+        "n_samples": 105,
+        "n_resamples": 1000
+      },
+      "label": "CorrFusion-Former (MiT-B1 6-Ch)"
     }
   },
   "calibration": {
+    "focal_model": "corrfusion_net",
     "temperature": 1.533264,
     "ece_before": 0.038039,
     "ece_after": 0.011323,
@@ -1620,5 +1953,180 @@
     "aruco_demo_sample_id": "vt_train_199",
     "aruco_detected_mm_per_px": 0.3906,
     "aruco_true_mm_per_px": 0.3906
+  },
+  "corrfusion_former_calibration_tta": {
+    "temperature": 1.839368,
+    "ece_before": 0.051708,
+    "ece_after": 0.01182,
+    "mce_before": 0.184324,
+    "mce_after": 0.026338,
+    "tta_miou": 0.697534,
+    "tta_macro_dice": 0.811272,
+    "tta_pixel_accuracy": 0.896677,
+    "tta_active_iou": 0.677498,
+    "tta_active_recall": 0.799445,
+    "tta_ut_exact_pct": 87.88,
+    "tta_ut_non_undercall_pct": 95.45,
+    "risk_coverage": {
+      "num_images": 66,
+      "deferred_action": "MANUAL INSPECTOR REVIEW",
+      "points": [
+        {
+          "target_abstention_pct": 0.0,
+          "abstention_rate_pct": 0.0,
+          "coverage_pct": 100.0,
+          "retained_count": 66,
+          "deferred_count": 0,
+          "deferred_action": "MANUAL INSPECTOR REVIEW",
+          "uncertainty_threshold": 0.9748743827849918,
+          "retained_exact_ut_agreement_pct": 87.8788,
+          "retained_non_undercall_safety_pct": 95.4545,
+          "retained_undercall_risk_pct": 4.5455,
+          "retained_mean_miou": 0.626634
+        },
+        {
+          "target_abstention_pct": 5.0,
+          "abstention_rate_pct": 4.5455,
+          "coverage_pct": 95.4545,
+          "retained_count": 63,
+          "deferred_count": 3,
+          "deferred_action": "MANUAL INSPECTOR REVIEW",
+          "uncertainty_threshold": 0.7803759453164866,
+          "retained_exact_ut_agreement_pct": 90.4762,
+          "retained_non_undercall_safety_pct": 98.4127,
+          "retained_undercall_risk_pct": 1.5873,
+          "retained_mean_miou": 0.635485
+        },
+        {
+          "target_abstention_pct": 10.0,
+          "abstention_rate_pct": 10.6061,
+          "coverage_pct": 89.3939,
+          "retained_count": 59,
+          "deferred_count": 7,
+          "deferred_action": "MANUAL INSPECTOR REVIEW",
+          "uncertainty_threshold": 0.7123527774854277,
+          "retained_exact_ut_agreement_pct": 89.8305,
+          "retained_non_undercall_safety_pct": 98.3051,
+          "retained_undercall_risk_pct": 1.6949,
+          "retained_mean_miou": 0.641344
+        },
+        {
+          "target_abstention_pct": 15.0,
+          "abstention_rate_pct": 15.1515,
+          "coverage_pct": 84.8485,
+          "retained_count": 56,
+          "deferred_count": 10,
+          "deferred_action": "MANUAL INSPECTOR REVIEW",
+          "uncertainty_threshold": 0.6939023643744896,
+          "retained_exact_ut_agreement_pct": 89.2857,
+          "retained_non_undercall_safety_pct": 98.2143,
+          "retained_undercall_risk_pct": 1.7857,
+          "retained_mean_miou": 0.641793
+        },
+        {
+          "target_abstention_pct": 20.0,
+          "abstention_rate_pct": 19.697,
+          "coverage_pct": 80.303,
+          "retained_count": 53,
+          "deferred_count": 13,
+          "deferred_action": "MANUAL INSPECTOR REVIEW",
+          "uncertainty_threshold": 0.6865931346477244,
+          "retained_exact_ut_agreement_pct": 90.566,
+          "retained_non_undercall_safety_pct": 100.0,
+          "retained_undercall_risk_pct": 0.0,
+          "retained_mean_miou": 0.644452
+        },
+        {
+          "target_abstention_pct": 25.0,
+          "abstention_rate_pct": 24.2424,
+          "coverage_pct": 75.7576,
+          "retained_count": 50,
+          "deferred_count": 16,
+          "deferred_action": "MANUAL INSPECTOR REVIEW",
+          "uncertainty_threshold": 0.6727867137022148,
+          "retained_exact_ut_agreement_pct": 90.0,
+          "retained_non_undercall_safety_pct": 100.0,
+          "retained_undercall_risk_pct": 0.0,
+          "retained_mean_miou": 0.640597
+        },
+        {
+          "target_abstention_pct": 30.0,
+          "abstention_rate_pct": 30.303,
+          "coverage_pct": 69.697,
+          "retained_count": 46,
+          "deferred_count": 20,
+          "deferred_action": "MANUAL INSPECTOR REVIEW",
+          "uncertainty_threshold": 0.6423508250085606,
+          "retained_exact_ut_agreement_pct": 95.6522,
+          "retained_non_undercall_safety_pct": 100.0,
+          "retained_undercall_risk_pct": 0.0,
+          "retained_mean_miou": 0.648845
+        }
+      ],
+      "coverage_pct": [
+        100.0,
+        95.4545,
+        89.3939,
+        84.8485,
+        80.303,
+        75.7576,
+        69.697
+      ],
+      "retained_count": [
+        66,
+        63,
+        59,
+        56,
+        53,
+        50,
+        46
+      ],
+      "deferred_count": [
+        0,
+        3,
+        7,
+        10,
+        13,
+        16,
+        20
+      ],
+      "retained_exact_ut_agreement_pct": [
+        87.8788,
+        90.4762,
+        89.8305,
+        89.2857,
+        90.566,
+        90.0,
+        95.6522
+      ],
+      "retained_non_undercall_safety_pct": [
+        95.4545,
+        98.4127,
+        98.3051,
+        98.2143,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "retained_undercall_risk_pct": [
+        4.5455,
+        1.5873,
+        1.6949,
+        1.7857,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "retained_mean_miou": [
+        0.626634,
+        0.635485,
+        0.641344,
+        0.641793,
+        0.644452,
+        0.640597,
+        0.648845
+      ],
+      "aurc_undercall_pct": 1.1832
+    }
   }
 }

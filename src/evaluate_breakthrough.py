@@ -237,7 +237,19 @@ def plot_fig5_pareto_and_ablation(in_domain: dict[str, Any], out_path: Path) -> 
 
     # Panel (b): Grouped bar comparison across key models
     bar_keys = [k for k, *_ in order if k in in_domain]
-    short_labels = [lbl.replace(" (R34)", "\n(R34)").replace(" (Raw)", "\n(Raw)").replace(" (Uncond. CLAHE)", "\n(Uncond.)").replace(" (MiT-B1)", "\n(MiT-B1)").replace(" (6-Ch)", "\n(6-Ch)").replace(" U-Net", "\nU-Net").replace(" Hybrid", "\nHybrid") for k, lbl, *_ in order if k in in_domain]
+    short_labels = [
+        lbl.replace("CorrFusion-Former (MiT-B1)", "CorrFusion-\nFormer")
+        .replace("CorrFusion-Net (R34)", "CorrFusion-\nNet (R34)")
+        .replace(" (R34)", "\n(R34)")
+        .replace(" (Raw)", "\n(Raw)")
+        .replace(" (Uncond. CLAHE)", "\n(Uncond.)")
+        .replace(" (MiT-B1)", "\n(MiT-B1)")
+        .replace(" (6-Ch)", "\n(6-Ch)")
+        .replace(" U-Net", "\nU-Net")
+        .replace(" Hybrid", "\nHybrid")
+        for k, lbl, *_ in order
+        if k in in_domain
+    ]
     x = np.arange(len(bar_keys))
     w = 0.25
 
@@ -263,7 +275,7 @@ def plot_fig5_pareto_and_ablation(in_domain: dict[str, Any], out_path: Path) -> 
     ax2.legend(loc="upper left", fontsize=8.5, frameon=True)
 
     fig.suptitle(
-        "Multi-Architecture Pareto Benchmark & Physics-Informed CorrFusion-Net Ablation",
+        "Multi-Architecture Pareto Benchmark & Physics-Informed CorrFusion Ablation",
         fontsize=13.5,
         fontweight="bold",
         y=0.98,
@@ -279,6 +291,7 @@ def plot_fig6_stress_and_crossdomain(
     ostrava_results: dict[str, Any],
     ostrava_samples: list[dict[str, Any]],
     out_path: Path,
+    focal_short_name: str = "CorrFusion",
 ) -> None:
     """Fig 6: Top = Lighting Stress-Test + Zero-Shot Ostrava bar chart; Bottom = 3 Ostrava visual demos."""
     fig = plt.figure(figsize=(16.8, 10.0), dpi=300)
@@ -318,7 +331,20 @@ def plot_fig6_stress_and_crossdomain(
     # Top-right: Zero-Shot Ostrava Industrial Complexes (n = 105)
     ax_os = fig.add_subplot(gs_top[0, 1])
     os_keys = [k for k, *_ in plot_models if k in ostrava_results]
-    os_labels = [lbl.replace(" (Raw)", "\n(Raw)").replace(" (Uncond.)", "\n(Uncond.)").replace(" (6-Ch)", "\n(6-Ch)").replace(" U-Net", "\nU-Net").replace(" MiT-B1", "\nMiT-B1").replace(" Hybrid", "\nHybrid") for k, lbl, *_ in plot_models if k in ostrava_results]
+    os_labels = [
+        lbl.replace("CorrFusion-Former (MiT-B1)", "CorrFusion-\nFormer")
+        .replace("CorrFusion-Net (R34)", "CorrFusion-\nNet (R34)")
+        .replace(" (Raw)", "\n(Raw)")
+        .replace(" (Uncond.)", "\n(Uncond.)")
+        .replace(" (R34)", "\n(R34)")
+        .replace(" (MiT-B1)", "\n(MiT-B1)")
+        .replace(" (6-Ch)", "\n(6-Ch)")
+        .replace(" U-Net", "\nU-Net")
+        .replace(" MiT-B1", "\nMiT-B1")
+        .replace(" Hybrid", "\nHybrid")
+        for k, lbl, *_ in plot_models
+        if k in ostrava_results
+    ]
     ox = np.arange(len(os_keys))
     w = 0.34
     dices = [ostrava_results[k]["binary_dice"] * 100.0 for k in os_keys]
@@ -359,7 +385,7 @@ def plot_fig6_stress_and_crossdomain(
         ax_orig.axis("off")
 
         ax_pred.imshow(pred_vis)
-        ax_pred.set_title(f"Zero-Shot CorrFusion\nDice: {sample['dice']*100:.1f}% | Pred: {sample['pred_pct']:.1f}%", fontsize=9.0, fontweight="bold")
+        ax_pred.set_title(f"Zero-Shot {focal_short_name}\nDice: {sample['dice']*100:.1f}% | Pred: {sample['pred_pct']:.1f}%", fontsize=9.0, fontweight="bold")
         ax_pred.axis("off")
 
     fig.suptitle(
@@ -380,6 +406,7 @@ def plot_fig7_uncertainty_and_risk_coverage(
     rc_curve: dict[str, Any],
     example_unc: dict[str, Any],
     out_path: Path,
+    focal_name: str = "CorrFusion-Net",
 ) -> None:
     """Fig 7: (a) Reliability Diagram, (b) Fail-Safe Risk-Coverage Curve, (c) Uncertainty Heatmap."""
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(16.5, 5.4), dpi=300)
@@ -443,7 +470,7 @@ def plot_fig7_uncertainty_and_risk_coverage(
     )
 
     fig.suptitle(
-        "Calibrated Uncertainty Quantification & Fail-Safe Human-in-the-Loop NDE Triage (CorrFusion-Net)",
+        f"Calibrated Uncertainty Quantification & Fail-Safe Human-in-the-Loop NDE Triage ({focal_name})",
         fontsize=13.2,
         fontweight="bold",
         y=0.98,
@@ -875,7 +902,8 @@ def main() -> None:
         "lighting_stress_test": _clean_json(stress_results),
         "cross_domain_ostrava": _clean_json(ostrava_results),
         "calibration": {
-            "temperature": round(cf_temp, 6),
+            "focal_model": focal_key,
+            "temperature": round(focal_temp, 6),
             "ece_before": round(float(ece_before["ece"]), 6),
             "ece_after": round(float(ece_after["ece"]), 6),
             "mce_before": round(float(ece_before["mce"]), 6),
@@ -959,9 +987,24 @@ def main() -> None:
             ])
 
     # Generate 300 DPI Breakthrough Figures 5..7 (Fig 8 already generated above!)
+    focal_short = "CorrFusion-Former" if focal_key == "corrfusion_former" else "CorrFusion-Net"
     plot_fig5_pareto_and_ablation(in_domain_results, Path("outputs/figures/fig5_architecture_pareto_and_ablation.png"))
-    plot_fig6_stress_and_crossdomain(stress_results, ostrava_results, ostrava_visual_samples, Path("outputs/figures/fig6_lighting_stress_and_crossdomain.png"))
-    plot_fig7_uncertainty_and_risk_coverage(ece_before, ece_after, focal_temp, rc_curve, example_unc, Path("outputs/figures/fig7_uncertainty_and_risk_coverage.png"))
+    plot_fig6_stress_and_crossdomain(
+        stress_results,
+        ostrava_results,
+        ostrava_visual_samples,
+        Path("outputs/figures/fig6_lighting_stress_and_crossdomain.png"),
+        focal_short_name=focal_short,
+    )
+    plot_fig7_uncertainty_and_risk_coverage(
+        ece_before,
+        ece_after,
+        focal_temp,
+        rc_curve,
+        example_unc,
+        Path("outputs/figures/fig7_uncertainty_and_risk_coverage.png"),
+        focal_name=focal_short,
+    )
 
     print("\n[DONE] Breakthrough evaluation complete! Saved metrics_v2.json, 4 CSV tables, and 300 DPI fig5..fig8.")
 

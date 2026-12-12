@@ -1,0 +1,1020 @@
+{
+  "metadata": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_count": 10,
+    "num_threads": 8,
+    "torch_version": "2.15.0",
+    "onnx_version": "1.23.2",
+    "onnxruntime_version": "1.32.0",
+    "ort_execution_provider": "CPUExecutionProvider",
+    "opset_version": 18,
+    "image_size": 512,
+    "num_test_images": 66,
+    "latency_samples": 20,
+    "warmup_runs": 3,
+    "size_unit": "MiB (1024^2 bytes)"
+  },
+  "summary": {
+    "num_models_benchmarked": 6,
+    "all_fp32_miou_parity_pass_lt_1e3": true,
+    "fastest_onnx_fp32_model": "mobilenetv2_unet",
+    "fastest_onnx_fp32_ms": 88.926,
+    "highest_speedup_model": "mit_b1_segformer",
+    "highest_speedup_vs_pytorch": 5.913,
+    "smallest_fp32_model": "mobilenetv2_unet",
+    "smallest_fp32_size_mb": 25.275
+  },
+  "models": {
+    "mobilenetv2_unet": {
+      "key": "mobilenetv2_unet",
+      "label": "MobileNetV2 U-Net (3-Ch)",
+      "short_label": "MobileNetV2\nU-Net (3-Ch)",
+      "family": "CNN",
+      "checkpoint_path": "outputs/checkpoints/mobilenetv2_unet.pt",
+      "checkpoint_size_mb": 25.557,
+      "in_channels": 3,
+      "use_physics_6ch": false,
+      "params": 6629235,
+      "params_m": 6.63,
+      "opset_version": 18,
+      "fp32": {
+        "path": "outputs/edge_onnx/mobilenetv2_unet_fp32.onnx",
+        "status": "ok",
+        "size_bytes": 26502364,
+        "size_mb": 25.275,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "fp16": {
+        "path": "outputs/edge_onnx/mobilenetv2_unet_fp16.onnx",
+        "status": "ok",
+        "size_bytes": 13299767,
+        "size_mb": 12.684,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "int8": {
+        "path": "outputs/edge_onnx/mobilenetv2_unet_int8.onnx",
+        "status": "ok",
+        "quantized_ops": "all_supported",
+        "size_bytes": 6842129,
+        "size_mb": 6.525,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "compression_ratio_fp16_vs_fp32": 1.99,
+      "compression_ratio_int8_vs_fp32": 3.87,
+      "latency": {
+        "preprocessing_cpu": {
+          "n_samples": 20,
+          "mean_ms": 4.254,
+          "std_ms": 0.103,
+          "median_ms": 4.237,
+          "p95_ms": 4.475,
+          "fps": 235.084
+        },
+        "pytorch_cpu": {
+          "n_samples": 20,
+          "mean_ms": 204.847,
+          "std_ms": 8.011,
+          "median_ms": 202.542,
+          "p95_ms": 216.261,
+          "fps": 4.882
+        },
+        "onnx_fp32_cpu": {
+          "n_samples": 20,
+          "mean_ms": 88.926,
+          "std_ms": 15.305,
+          "median_ms": 82.923,
+          "p95_ms": 116.547,
+          "fps": 11.245
+        },
+        "onnx_fp16_cpu": {
+          "n_samples": 20,
+          "mean_ms": 104.499,
+          "std_ms": 27.535,
+          "median_ms": 100.597,
+          "p95_ms": 153.455,
+          "fps": 9.569
+        },
+        "onnx_int8_cpu": {
+          "n_samples": 20,
+          "mean_ms": 179.681,
+          "std_ms": 53.078,
+          "median_ms": 165.438,
+          "p95_ms": 298.387,
+          "fps": 5.565
+        },
+        "speedup_onnx_fp32_vs_pytorch": 2.304,
+        "speedup_onnx_int8_vs_pytorch": 1.14,
+        "end_to_end_onnx_fp32_ms": 93.18,
+        "end_to_end_onnx_fp32_fps": 10.732,
+        "end_to_end_onnx_int8_ms": 183.935,
+        "end_to_end_onnx_int8_fps": 5.437
+      },
+      "memory_mb": {
+        "pytorch_rss_before_mb": 1691.97,
+        "pytorch_rss_after_mb": 1704.75,
+        "pytorch_rss_delta_mb": 12.78,
+        "onnx_fp32_rss_before_mb": 1704.75,
+        "onnx_fp32_rss_after_mb": 1702.52,
+        "onnx_fp32_rss_delta_mb": 0.0,
+        "process_peak_maxrss_mb": 2361.58
+      },
+      "accuracy_and_parity": {
+        "num_eval_images": 66,
+        "pytorch_cpu": {
+          "miou": 0.680798,
+          "macro_dice": 0.798989,
+          "pixel_accuracy": 0.89159,
+          "binary_corrosion_iou": 0.711711,
+          "binary_corrosion_dice": 0.831578,
+          "degradation_iou": 0.498688,
+          "active_corrosion_iou": 0.648422,
+          "active_corrosion_recall": 0.766111
+        },
+        "onnx_fp32": {
+          "miou": 0.680798,
+          "macro_dice": 0.798989,
+          "pixel_accuracy": 0.89159,
+          "binary_corrosion_iou": 0.711711,
+          "binary_corrosion_dice": 0.831578,
+          "degradation_iou": 0.498688,
+          "active_corrosion_iou": 0.648422,
+          "active_corrosion_recall": 0.766111,
+          "max_abs_logit_diff": 9.799003601074219e-05,
+          "mean_abs_logit_diff": 1.9700321651974018e-06,
+          "mask_agreement_pct": 100.0,
+          "miou_abs_diff_vs_torch": 0.0,
+          "parity_pass_lt_1e3": true
+        },
+        "onnx_fp16": {
+          "miou": 0.681035,
+          "macro_dice": 0.799163,
+          "pixel_accuracy": 0.891689,
+          "binary_corrosion_iou": 0.711931,
+          "binary_corrosion_dice": 0.831729,
+          "degradation_iou": 0.498759,
+          "active_corrosion_iou": 0.648989,
+          "active_corrosion_recall": 0.767092,
+          "max_abs_logit_diff": 0.21686315536499023,
+          "mean_abs_logit_diff": 0.006089825726424654,
+          "mask_agreement_pct": 99.9445,
+          "miou_abs_diff_vs_torch": 0.000237
+        },
+        "onnx_int8": {
+          "miou": 0.653872,
+          "macro_dice": 0.777267,
+          "pixel_accuracy": 0.88148,
+          "binary_corrosion_iou": 0.683626,
+          "binary_corrosion_dice": 0.812088,
+          "degradation_iou": 0.460245,
+          "active_corrosion_iou": 0.615295,
+          "active_corrosion_recall": 0.739418,
+          "max_abs_logit_diff": 5.504295349121094,
+          "mean_abs_logit_diff": 0.46813891421664844,
+          "mask_agreement_pct": 95.1211,
+          "miou_abs_diff_vs_torch": 0.026926
+        }
+      }
+    },
+    "mit_b1_segformer": {
+      "key": "mit_b1_segformer",
+      "label": "SegFormer MiT-B1 (3-Ch)",
+      "short_label": "SegFormer\nMiT-B1 (3-Ch)",
+      "family": "Transformer",
+      "checkpoint_path": "outputs/checkpoints/mit_b1_segformer.pt",
+      "checkpoint_size_mb": 52.25,
+      "in_channels": 3,
+      "use_physics_6ch": false,
+      "params": 13678019,
+      "params_m": 13.68,
+      "opset_version": 18,
+      "fp32": {
+        "path": "outputs/edge_onnx/mit_b1_segformer_fp32.onnx",
+        "status": "ok",
+        "size_bytes": 54975731,
+        "size_mb": 52.429,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "fp16": {
+        "path": "outputs/edge_onnx/mit_b1_segformer_fp16.onnx",
+        "status": "ok",
+        "size_bytes": 27725620,
+        "size_mb": 26.441,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "int8": {
+        "path": "outputs/edge_onnx/mit_b1_segformer_int8.onnx",
+        "status": "ok",
+        "quantized_ops": "all_supported",
+        "size_bytes": 14171603,
+        "size_mb": 13.515,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "compression_ratio_fp16_vs_fp32": 1.98,
+      "compression_ratio_int8_vs_fp32": 3.88,
+      "latency": {
+        "preprocessing_cpu": {
+          "n_samples": 20,
+          "mean_ms": 4.554,
+          "std_ms": 0.206,
+          "median_ms": 4.602,
+          "p95_ms": 4.872,
+          "fps": 219.564
+        },
+        "pytorch_cpu": {
+          "n_samples": 20,
+          "mean_ms": 539.523,
+          "std_ms": 82.006,
+          "median_ms": 533.248,
+          "p95_ms": 643.437,
+          "fps": 1.853
+        },
+        "onnx_fp32_cpu": {
+          "n_samples": 20,
+          "mean_ms": 91.24,
+          "std_ms": 4.36,
+          "median_ms": 91.304,
+          "p95_ms": 100.001,
+          "fps": 10.96
+        },
+        "onnx_fp16_cpu": {
+          "n_samples": 20,
+          "mean_ms": 110.542,
+          "std_ms": 3.052,
+          "median_ms": 110.506,
+          "p95_ms": 114.891,
+          "fps": 9.046
+        },
+        "onnx_int8_cpu": {
+          "n_samples": 20,
+          "mean_ms": 112.256,
+          "std_ms": 4.427,
+          "median_ms": 112.957,
+          "p95_ms": 118.413,
+          "fps": 8.908
+        },
+        "speedup_onnx_fp32_vs_pytorch": 5.913,
+        "speedup_onnx_int8_vs_pytorch": 4.806,
+        "end_to_end_onnx_fp32_ms": 95.794,
+        "end_to_end_onnx_fp32_fps": 10.439,
+        "end_to_end_onnx_int8_ms": 116.81,
+        "end_to_end_onnx_int8_fps": 8.561
+      },
+      "memory_mb": {
+        "pytorch_rss_before_mb": 1374.86,
+        "pytorch_rss_after_mb": 1487.02,
+        "pytorch_rss_delta_mb": 112.16,
+        "onnx_fp32_rss_before_mb": 1487.02,
+        "onnx_fp32_rss_after_mb": 1635.61,
+        "onnx_fp32_rss_delta_mb": 148.59,
+        "process_peak_maxrss_mb": 2397.48
+      },
+      "accuracy_and_parity": {
+        "num_eval_images": 66,
+        "pytorch_cpu": {
+          "miou": 0.690821,
+          "macro_dice": 0.806216,
+          "pixel_accuracy": 0.89178,
+          "binary_corrosion_iou": 0.744032,
+          "binary_corrosion_dice": 0.853232,
+          "degradation_iou": 0.502232,
+          "active_corrosion_iou": 0.670667,
+          "active_corrosion_recall": 0.821422
+        },
+        "onnx_fp32": {
+          "miou": 0.690821,
+          "macro_dice": 0.806216,
+          "pixel_accuracy": 0.89178,
+          "binary_corrosion_iou": 0.744032,
+          "binary_corrosion_dice": 0.853232,
+          "degradation_iou": 0.502232,
+          "active_corrosion_iou": 0.670667,
+          "active_corrosion_recall": 0.821422,
+          "max_abs_logit_diff": 5.370378494262695e-05,
+          "mean_abs_logit_diff": 1.9530685180639424e-06,
+          "mask_agreement_pct": 100.0,
+          "miou_abs_diff_vs_torch": 0.0,
+          "parity_pass_lt_1e3": true
+        },
+        "onnx_fp16": {
+          "miou": 0.690832,
+          "macro_dice": 0.806224,
+          "pixel_accuracy": 0.891782,
+          "binary_corrosion_iou": 0.744031,
+          "binary_corrosion_dice": 0.853231,
+          "degradation_iou": 0.502236,
+          "active_corrosion_iou": 0.670699,
+          "active_corrosion_recall": 0.821485,
+          "max_abs_logit_diff": 0.0376436710357666,
+          "mean_abs_logit_diff": 0.001081704373725436,
+          "mask_agreement_pct": 99.9919,
+          "miou_abs_diff_vs_torch": 1.1e-05
+        },
+        "onnx_int8": {
+          "miou": 0.690517,
+          "macro_dice": 0.806099,
+          "pixel_accuracy": 0.891331,
+          "binary_corrosion_iou": 0.742512,
+          "binary_corrosion_dice": 0.852232,
+          "degradation_iou": 0.503225,
+          "active_corrosion_iou": 0.669589,
+          "active_corrosion_recall": 0.819772,
+          "max_abs_logit_diff": 1.7376677989959717,
+          "mean_abs_logit_diff": 0.15575880579876178,
+          "mask_agreement_pct": 98.9136,
+          "miou_abs_diff_vs_torch": 0.000304
+        }
+      }
+    },
+    "corrfusion_former": {
+      "key": "corrfusion_former",
+      "label": "CorrFusion-Former (6-Ch)",
+      "short_label": "CorrFusion-Former\n(MiT-B1 6-Ch)",
+      "family": "Physics-Transformer",
+      "checkpoint_path": "outputs/checkpoints/corrfusion_former.pt",
+      "checkpoint_size_mb": 52.29,
+      "in_channels": 6,
+      "use_physics_6ch": true,
+      "params": 13685307,
+      "params_m": 13.69,
+      "opset_version": 18,
+      "fp32": {
+        "path": "outputs/edge_onnx/corrfusion_former_fp32.onnx",
+        "status": "ok",
+        "size_bytes": 55051145,
+        "size_mb": 52.501,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "fp16": {
+        "path": "outputs/edge_onnx/corrfusion_former_fp16.onnx",
+        "status": "ok",
+        "size_bytes": 27800445,
+        "size_mb": 26.513,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "int8": {
+        "path": "outputs/edge_onnx/corrfusion_former_int8.onnx",
+        "status": "ok",
+        "quantized_ops": "all_supported",
+        "size_bytes": 14247928,
+        "size_mb": 13.588,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "compression_ratio_fp16_vs_fp32": 1.98,
+      "compression_ratio_int8_vs_fp32": 3.86,
+      "latency": {
+        "preprocessing_cpu": {
+          "n_samples": 20,
+          "mean_ms": 15.798,
+          "std_ms": 7.846,
+          "median_ms": 12.628,
+          "p95_ms": 29.656,
+          "fps": 63.299
+        },
+        "pytorch_cpu": {
+          "n_samples": 20,
+          "mean_ms": 580.594,
+          "std_ms": 91.045,
+          "median_ms": 563.305,
+          "p95_ms": 688.914,
+          "fps": 1.722
+        },
+        "onnx_fp32_cpu": {
+          "n_samples": 20,
+          "mean_ms": 103.506,
+          "std_ms": 3.517,
+          "median_ms": 102.49,
+          "p95_ms": 109.999,
+          "fps": 9.661
+        },
+        "onnx_fp16_cpu": {
+          "n_samples": 20,
+          "mean_ms": 123.109,
+          "std_ms": 4.611,
+          "median_ms": 122.738,
+          "p95_ms": 130.109,
+          "fps": 8.123
+        },
+        "onnx_int8_cpu": {
+          "n_samples": 20,
+          "mean_ms": 131.951,
+          "std_ms": 5.066,
+          "median_ms": 133.152,
+          "p95_ms": 138.313,
+          "fps": 7.579
+        },
+        "speedup_onnx_fp32_vs_pytorch": 5.609,
+        "speedup_onnx_int8_vs_pytorch": 4.4,
+        "end_to_end_onnx_fp32_ms": 119.304,
+        "end_to_end_onnx_fp32_fps": 8.382,
+        "end_to_end_onnx_int8_ms": 147.749,
+        "end_to_end_onnx_int8_fps": 6.768
+      },
+      "memory_mb": {
+        "pytorch_rss_before_mb": 2035.45,
+        "pytorch_rss_after_mb": 2059.28,
+        "pytorch_rss_delta_mb": 23.83,
+        "onnx_fp32_rss_before_mb": 2059.28,
+        "onnx_fp32_rss_after_mb": 2199.09,
+        "onnx_fp32_rss_delta_mb": 139.81,
+        "process_peak_maxrss_mb": 2562.64
+      },
+      "accuracy_and_parity": {
+        "num_eval_images": 66,
+        "pytorch_cpu": {
+          "miou": 0.694671,
+          "macro_dice": 0.809183,
+          "pixel_accuracy": 0.894847,
+          "binary_corrosion_iou": 0.741337,
+          "binary_corrosion_dice": 0.851457,
+          "degradation_iou": 0.50801,
+          "active_corrosion_iou": 0.674423,
+          "active_corrosion_recall": 0.799513
+        },
+        "onnx_fp32": {
+          "miou": 0.69467,
+          "macro_dice": 0.809183,
+          "pixel_accuracy": 0.894847,
+          "binary_corrosion_iou": 0.741337,
+          "binary_corrosion_dice": 0.851457,
+          "degradation_iou": 0.50801,
+          "active_corrosion_iou": 0.674423,
+          "active_corrosion_recall": 0.799513,
+          "max_abs_logit_diff": 5.1975250244140625e-05,
+          "mean_abs_logit_diff": 1.7291582914615653e-06,
+          "mask_agreement_pct": 100.0,
+          "miou_abs_diff_vs_torch": 1e-06,
+          "parity_pass_lt_1e3": true
+        },
+        "onnx_fp16": {
+          "miou": 0.694676,
+          "macro_dice": 0.809187,
+          "pixel_accuracy": 0.894846,
+          "binary_corrosion_iou": 0.741343,
+          "binary_corrosion_dice": 0.851461,
+          "degradation_iou": 0.508017,
+          "active_corrosion_iou": 0.674434,
+          "active_corrosion_recall": 0.799556,
+          "max_abs_logit_diff": 0.033799946308135986,
+          "mean_abs_logit_diff": 0.0014794698306077132,
+          "mask_agreement_pct": 99.9894,
+          "miou_abs_diff_vs_torch": 5e-06
+        },
+        "onnx_int8": {
+          "miou": 0.691351,
+          "macro_dice": 0.806655,
+          "pixel_accuracy": 0.893316,
+          "binary_corrosion_iou": 0.737859,
+          "binary_corrosion_dice": 0.849159,
+          "degradation_iou": 0.503784,
+          "active_corrosion_iou": 0.67018,
+          "active_corrosion_recall": 0.795428,
+          "max_abs_logit_diff": 1.9164440631866455,
+          "mean_abs_logit_diff": 0.1540165923987374,
+          "mask_agreement_pct": 98.9473,
+          "miou_abs_diff_vs_torch": 0.00332
+        }
+      }
+    },
+    "resnet34_deeplabv3plus": {
+      "key": "resnet34_deeplabv3plus",
+      "label": "DeepLabV3+ R34 (3-Ch)",
+      "short_label": "DeepLabV3+\n(R34 3-Ch)",
+      "family": "CNN",
+      "checkpoint_path": "outputs/checkpoints/resnet34_deeplabv3plus.pt",
+      "checkpoint_size_mb": 85.771,
+      "in_channels": 3,
+      "use_physics_6ch": false,
+      "params": 22437971,
+      "params_m": 22.44,
+      "opset_version": 18,
+      "fp32": {
+        "path": "outputs/edge_onnx/resnet34_deeplabv3plus_fp32.onnx",
+        "status": "ok",
+        "size_bytes": 89739988,
+        "size_mb": 85.583,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "fp16": {
+        "path": "outputs/edge_onnx/resnet34_deeplabv3plus_fp16.onnx",
+        "status": "ok",
+        "size_bytes": 44896263,
+        "size_mb": 42.816,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "int8": {
+        "path": "outputs/edge_onnx/resnet34_deeplabv3plus_int8.onnx",
+        "status": "ok",
+        "quantized_ops": "all_supported",
+        "size_bytes": 22583401,
+        "size_mb": 21.537,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "compression_ratio_fp16_vs_fp32": 2.0,
+      "compression_ratio_int8_vs_fp32": 3.97,
+      "latency": {
+        "preprocessing_cpu": {
+          "n_samples": 20,
+          "mean_ms": 4.609,
+          "std_ms": 0.193,
+          "median_ms": 4.63,
+          "p95_ms": 4.901,
+          "fps": 216.98
+        },
+        "pytorch_cpu": {
+          "n_samples": 20,
+          "mean_ms": 202.225,
+          "std_ms": 12.157,
+          "median_ms": 198.174,
+          "p95_ms": 217.751,
+          "fps": 4.945
+        },
+        "onnx_fp32_cpu": {
+          "n_samples": 20,
+          "mean_ms": 119.634,
+          "std_ms": 5.859,
+          "median_ms": 117.361,
+          "p95_ms": 127.986,
+          "fps": 8.359
+        },
+        "onnx_fp16_cpu": {
+          "n_samples": 20,
+          "mean_ms": 121.608,
+          "std_ms": 10.961,
+          "median_ms": 117.539,
+          "p95_ms": 151.571,
+          "fps": 8.223
+        },
+        "onnx_int8_cpu": {
+          "n_samples": 20,
+          "mean_ms": 106.945,
+          "std_ms": 2.213,
+          "median_ms": 106.858,
+          "p95_ms": 110.829,
+          "fps": 9.351
+        },
+        "speedup_onnx_fp32_vs_pytorch": 1.69,
+        "speedup_onnx_int8_vs_pytorch": 1.891,
+        "end_to_end_onnx_fp32_ms": 124.243,
+        "end_to_end_onnx_fp32_fps": 8.049,
+        "end_to_end_onnx_int8_ms": 111.554,
+        "end_to_end_onnx_int8_fps": 8.964
+      },
+      "memory_mb": {
+        "pytorch_rss_before_mb": 1385.05,
+        "pytorch_rss_after_mb": 1411.95,
+        "pytorch_rss_delta_mb": 26.91,
+        "onnx_fp32_rss_before_mb": 1411.95,
+        "onnx_fp32_rss_after_mb": 1421.56,
+        "onnx_fp32_rss_delta_mb": 9.61,
+        "process_peak_maxrss_mb": 2562.64
+      },
+      "accuracy_and_parity": {
+        "num_eval_images": 66,
+        "pytorch_cpu": {
+          "miou": 0.679359,
+          "macro_dice": 0.797353,
+          "pixel_accuracy": 0.890607,
+          "binary_corrosion_iou": 0.738308,
+          "binary_corrosion_dice": 0.849456,
+          "degradation_iou": 0.495283,
+          "active_corrosion_iou": 0.641035,
+          "active_corrosion_recall": 0.750756
+        },
+        "onnx_fp32": {
+          "miou": 0.679359,
+          "macro_dice": 0.797353,
+          "pixel_accuracy": 0.890607,
+          "binary_corrosion_iou": 0.738308,
+          "binary_corrosion_dice": 0.849456,
+          "degradation_iou": 0.495283,
+          "active_corrosion_iou": 0.641036,
+          "active_corrosion_recall": 0.750756,
+          "max_abs_logit_diff": 5.0067901611328125e-05,
+          "mean_abs_logit_diff": 1.4614951513783925e-06,
+          "mask_agreement_pct": 100.0,
+          "miou_abs_diff_vs_torch": 0.0,
+          "parity_pass_lt_1e3": true
+        },
+        "onnx_fp16": {
+          "miou": 0.679381,
+          "macro_dice": 0.797373,
+          "pixel_accuracy": 0.890609,
+          "binary_corrosion_iou": 0.738336,
+          "binary_corrosion_dice": 0.849475,
+          "degradation_iou": 0.49534,
+          "active_corrosion_iou": 0.641044,
+          "active_corrosion_recall": 0.75083,
+          "max_abs_logit_diff": 0.017351984977722168,
+          "mean_abs_logit_diff": 0.0010829819445709952,
+          "mask_agreement_pct": 99.9907,
+          "miou_abs_diff_vs_torch": 2.2e-05
+        },
+        "onnx_int8": {
+          "miou": 0.679431,
+          "macro_dice": 0.797423,
+          "pixel_accuracy": 0.890271,
+          "binary_corrosion_iou": 0.738216,
+          "binary_corrosion_dice": 0.849395,
+          "degradation_iou": 0.495086,
+          "active_corrosion_iou": 0.641864,
+          "active_corrosion_recall": 0.751337,
+          "max_abs_logit_diff": 1.311091661453247,
+          "mean_abs_logit_diff": 0.0907515851837216,
+          "mask_agreement_pct": 99.2405,
+          "miou_abs_diff_vs_torch": 7.2e-05
+        }
+      }
+    },
+    "dl_only": {
+      "key": "dl_only",
+      "label": "ResNet34 U-Net (3-Ch)",
+      "short_label": "ResNet34 U-Net\n(Raw 3-Ch)",
+      "family": "CNN",
+      "checkpoint_path": "outputs/checkpoints/unet_resnet34_dl_only.pt",
+      "checkpoint_size_mb": 93.388,
+      "in_channels": 3,
+      "use_physics_6ch": false,
+      "params": 24436659,
+      "params_m": 24.44,
+      "opset_version": 18,
+      "fp32": {
+        "path": "outputs/edge_onnx/dl_only_fp32.onnx",
+        "status": "ok",
+        "size_bytes": 97745493,
+        "size_mb": 93.217,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "fp16": {
+        "path": "outputs/edge_onnx/dl_only_fp16.onnx",
+        "status": "ok",
+        "size_bytes": 48904569,
+        "size_mb": 46.639,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "int8": {
+        "path": "outputs/edge_onnx/dl_only_int8.onnx",
+        "status": "ok",
+        "quantized_ops": "all_supported",
+        "size_bytes": 24580583,
+        "size_mb": 23.442,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "compression_ratio_fp16_vs_fp32": 2.0,
+      "compression_ratio_int8_vs_fp32": 3.98,
+      "latency": {
+        "preprocessing_cpu": {
+          "n_samples": 20,
+          "mean_ms": 4.264,
+          "std_ms": 0.208,
+          "median_ms": 4.174,
+          "p95_ms": 4.676,
+          "fps": 234.513
+        },
+        "pytorch_cpu": {
+          "n_samples": 20,
+          "mean_ms": 220.489,
+          "std_ms": 4.381,
+          "median_ms": 220.189,
+          "p95_ms": 227.744,
+          "fps": 4.535
+        },
+        "onnx_fp32_cpu": {
+          "n_samples": 20,
+          "mean_ms": 135.567,
+          "std_ms": 8.951,
+          "median_ms": 135.199,
+          "p95_ms": 154.815,
+          "fps": 7.376
+        },
+        "onnx_fp16_cpu": {
+          "n_samples": 20,
+          "mean_ms": 130.907,
+          "std_ms": 10.261,
+          "median_ms": 129.101,
+          "p95_ms": 155.503,
+          "fps": 7.639
+        },
+        "onnx_int8_cpu": {
+          "n_samples": 20,
+          "mean_ms": 124.49,
+          "std_ms": 4.362,
+          "median_ms": 122.704,
+          "p95_ms": 133.37,
+          "fps": 8.033
+        },
+        "speedup_onnx_fp32_vs_pytorch": 1.626,
+        "speedup_onnx_int8_vs_pytorch": 1.771,
+        "end_to_end_onnx_fp32_ms": 139.831,
+        "end_to_end_onnx_fp32_fps": 7.151,
+        "end_to_end_onnx_int8_ms": 128.754,
+        "end_to_end_onnx_int8_fps": 7.767
+      },
+      "memory_mb": {
+        "pytorch_rss_before_mb": 1454.89,
+        "pytorch_rss_after_mb": 1950.61,
+        "pytorch_rss_delta_mb": 495.72,
+        "onnx_fp32_rss_before_mb": 1950.61,
+        "onnx_fp32_rss_after_mb": 1951.16,
+        "onnx_fp32_rss_delta_mb": 0.55,
+        "process_peak_maxrss_mb": 2562.64
+      },
+      "accuracy_and_parity": {
+        "num_eval_images": 66,
+        "pytorch_cpu": {
+          "miou": 0.689567,
+          "macro_dice": 0.805068,
+          "pixel_accuracy": 0.896412,
+          "binary_corrosion_iou": 0.746247,
+          "binary_corrosion_dice": 0.854687,
+          "degradation_iou": 0.505363,
+          "active_corrosion_iou": 0.656551,
+          "active_corrosion_recall": 0.766011
+        },
+        "onnx_fp32": {
+          "miou": 0.689567,
+          "macro_dice": 0.805068,
+          "pixel_accuracy": 0.896412,
+          "binary_corrosion_iou": 0.746248,
+          "binary_corrosion_dice": 0.854687,
+          "degradation_iou": 0.505363,
+          "active_corrosion_iou": 0.656551,
+          "active_corrosion_recall": 0.766011,
+          "max_abs_logit_diff": 4.410743713378906e-05,
+          "mean_abs_logit_diff": 9.14981300046279e-07,
+          "mask_agreement_pct": 100.0,
+          "miou_abs_diff_vs_torch": 0.0,
+          "parity_pass_lt_1e3": true
+        },
+        "onnx_fp16": {
+          "miou": 0.689592,
+          "macro_dice": 0.805087,
+          "pixel_accuracy": 0.896417,
+          "binary_corrosion_iou": 0.746269,
+          "binary_corrosion_dice": 0.854701,
+          "degradation_iou": 0.505372,
+          "active_corrosion_iou": 0.65662,
+          "active_corrosion_recall": 0.766281,
+          "max_abs_logit_diff": 0.06314453482627869,
+          "mean_abs_logit_diff": 0.0011784640056165781,
+          "mask_agreement_pct": 99.9853,
+          "miou_abs_diff_vs_torch": 2.5e-05
+        },
+        "onnx_int8": {
+          "miou": 0.687117,
+          "macro_dice": 0.80315,
+          "pixel_accuracy": 0.895428,
+          "binary_corrosion_iou": 0.744058,
+          "binary_corrosion_dice": 0.853249,
+          "degradation_iou": 0.501913,
+          "active_corrosion_iou": 0.653462,
+          "active_corrosion_recall": 0.762634,
+          "max_abs_logit_diff": 3.5806381702423096,
+          "mean_abs_logit_diff": 0.09134635696131171,
+          "mask_agreement_pct": 99.1012,
+          "miou_abs_diff_vs_torch": 0.00245
+        }
+      }
+    },
+    "corrfusion_net": {
+      "key": "corrfusion_net",
+      "label": "CorrFusion-Net (6-Ch)",
+      "short_label": "CorrFusion-Net\n(R34 6-Ch)",
+      "family": "Physics-CNN",
+      "checkpoint_path": "outputs/checkpoints/corrfusion_net.pt",
+      "checkpoint_size_mb": 93.424,
+      "in_channels": 6,
+      "use_physics_6ch": true,
+      "params": 24443947,
+      "params_m": 24.44,
+      "opset_version": 18,
+      "fp32": {
+        "path": "outputs/edge_onnx/corrfusion_net_fp32.onnx",
+        "status": "ok",
+        "size_bytes": 97784411,
+        "size_mb": 93.254,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "fp16": {
+        "path": "outputs/edge_onnx/corrfusion_net_fp16.onnx",
+        "status": "ok",
+        "size_bytes": 48932304,
+        "size_mb": 46.665,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "int8": {
+        "path": "outputs/edge_onnx/corrfusion_net_int8.onnx",
+        "status": "ok",
+        "quantized_ops": "all_supported",
+        "size_bytes": 24618483,
+        "size_mb": 23.478,
+        "output_shape": [
+          1,
+          3,
+          512,
+          512
+        ]
+      },
+      "compression_ratio_fp16_vs_fp32": 2.0,
+      "compression_ratio_int8_vs_fp32": 3.97,
+      "latency": {
+        "preprocessing_cpu": {
+          "n_samples": 20,
+          "mean_ms": 16.378,
+          "std_ms": 8.136,
+          "median_ms": 12.8,
+          "p95_ms": 30.118,
+          "fps": 61.058
+        },
+        "pytorch_cpu": {
+          "n_samples": 20,
+          "mean_ms": 286.02,
+          "std_ms": 68.224,
+          "median_ms": 263.63,
+          "p95_ms": 396.624,
+          "fps": 3.496
+        },
+        "onnx_fp32_cpu": {
+          "n_samples": 20,
+          "mean_ms": 173.583,
+          "std_ms": 69.315,
+          "median_ms": 149.868,
+          "p95_ms": 352.805,
+          "fps": 5.761
+        },
+        "onnx_fp16_cpu": {
+          "n_samples": 20,
+          "mean_ms": 187.634,
+          "std_ms": 85.341,
+          "median_ms": 167.127,
+          "p95_ms": 263.839,
+          "fps": 5.33
+        },
+        "onnx_int8_cpu": {
+          "n_samples": 20,
+          "mean_ms": 195.538,
+          "std_ms": 50.105,
+          "median_ms": 179.728,
+          "p95_ms": 283.785,
+          "fps": 5.114
+        },
+        "speedup_onnx_fp32_vs_pytorch": 1.648,
+        "speedup_onnx_int8_vs_pytorch": 1.463,
+        "end_to_end_onnx_fp32_ms": 189.961,
+        "end_to_end_onnx_fp32_fps": 5.264,
+        "end_to_end_onnx_int8_ms": 211.916,
+        "end_to_end_onnx_int8_fps": 4.719
+      },
+      "memory_mb": {
+        "pytorch_rss_before_mb": 1535.61,
+        "pytorch_rss_after_mb": 1358.62,
+        "pytorch_rss_delta_mb": 0.0,
+        "onnx_fp32_rss_before_mb": 1561.0,
+        "onnx_fp32_rss_after_mb": 1588.91,
+        "onnx_fp32_rss_delta_mb": 27.91,
+        "process_peak_maxrss_mb": 2562.64
+      },
+      "accuracy_and_parity": {
+        "num_eval_images": 66,
+        "pytorch_cpu": {
+          "miou": 0.699535,
+          "macro_dice": 0.813135,
+          "pixel_accuracy": 0.899734,
+          "binary_corrosion_iou": 0.746188,
+          "binary_corrosion_dice": 0.854648,
+          "degradation_iou": 0.522859,
+          "active_corrosion_iou": 0.668722,
+          "active_corrosion_recall": 0.778228
+        },
+        "onnx_fp32": {
+          "miou": 0.699535,
+          "macro_dice": 0.813135,
+          "pixel_accuracy": 0.899734,
+          "binary_corrosion_iou": 0.746188,
+          "binary_corrosion_dice": 0.854648,
+          "degradation_iou": 0.522859,
+          "active_corrosion_iou": 0.668722,
+          "active_corrosion_recall": 0.778228,
+          "max_abs_logit_diff": 3.719329833984375e-05,
+          "mean_abs_logit_diff": 1.0181014715726633e-06,
+          "mask_agreement_pct": 100.0,
+          "miou_abs_diff_vs_torch": 0.0,
+          "parity_pass_lt_1e3": true
+        },
+        "onnx_fp16": {
+          "miou": 0.699512,
+          "macro_dice": 0.813116,
+          "pixel_accuracy": 0.899734,
+          "binary_corrosion_iou": 0.746181,
+          "binary_corrosion_dice": 0.854644,
+          "degradation_iou": 0.522819,
+          "active_corrosion_iou": 0.668685,
+          "active_corrosion_recall": 0.778177,
+          "max_abs_logit_diff": 0.10235309600830078,
+          "mean_abs_logit_diff": 0.0016890657522405188,
+          "mask_agreement_pct": 99.9863,
+          "miou_abs_diff_vs_torch": 2.3e-05
+        },
+        "onnx_int8": {
+          "miou": 0.697313,
+          "macro_dice": 0.811421,
+          "pixel_accuracy": 0.898941,
+          "binary_corrosion_iou": 0.743309,
+          "binary_corrosion_dice": 0.852756,
+          "degradation_iou": 0.519607,
+          "active_corrosion_iou": 0.66604,
+          "active_corrosion_recall": 0.76932,
+          "max_abs_logit_diff": 2.031914234161377,
+          "mean_abs_logit_diff": 0.0861953165043484,
+          "mask_agreement_pct": 99.1234,
+          "miou_abs_diff_vs_torch": 0.002222
+        }
+      }
+    }
+  }
+}

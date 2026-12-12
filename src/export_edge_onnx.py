@@ -1126,12 +1126,12 @@ def plot_fig9_edge_onnx_deployment(benchmark_payload: dict[str, Any], out_path: 
     )
 
     label_offsets: dict[str, tuple[float, float, str]] = {
-        "mobilenetv2_unet": (6.0, -18.0, "left"),
-        "mit_b1_segformer": (8.0, -16.0, "left"),
-        "corrfusion_former": (8.0, 10.0, "left"),
-        "resnet34_deeplabv3plus": (-6.0, -20.0, "right"),
-        "dl_only": (-6.0, 10.0, "right"),
-        "corrfusion_net": (-6.0, -18.0, "right"),
+        "mobilenetv2_unet": (6.0, -20.0, "left"),
+        "mit_b1_segformer": (8.0, -18.0, "left"),
+        "corrfusion_former": (8.0, 18.0, "left"),
+        "resnet34_deeplabv3plus": (-8.0, -22.0, "right"),
+        "dl_only": (-8.0, -16.0, "right"),
+        "corrfusion_net": (-8.0, 18.0, "right"),
     }
 
     for k in ordered_keys:

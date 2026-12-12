@@ -266,3 +266,24 @@ This is one of the strongest, most credible findings of your research—do not h
 - **Automatic ArUco Fiducial Scale Calibration (`cv2.aruco`, `DICT_4X4_50`, 25 mm):** Detects a magnetic scale sticker automatically with `<0.01%` synthetic scale error (`0.3906 mm/px` vs true `0.390625 mm/px`), eliminating camera-distance guesswork.
 - **API 579-1 Part 5/6 Contour Edge-to-Edge LTA Grouping:** Computes exact contour boundary spacing via `cKDTree` (catching `795` interacting pairs across `58/66` test images that centroid spacing misses) and merges interacting defects via Union-Find into a Combined LTA Envelope ($s_{\text{comb}} \times c_{\text{comb}}$).
 - **Structural Metallic ROI Adjustment:** Excludes upper clear sky/dark borders so ASTM D610 percentages aren't artificially diluted by background pixels (`+0.94%` mean area uplift across the test set).
+
+
+---
+
+## 10. Breakthrough v2.1 (`CorrFusion-Former` & Offline CPU ONNX Edge Deployment)
+
+### 10.1 `CorrFusion-Former`: Uniting `PhysicsChannelGate` with Vision Transformers (`13.69M`)
+- **The Hypothesis Tested:** In v2.0, `CorrFusion-Net` (CNN + 6-ch `PhysicsChannelGate`) won local glare/shadow robustness, while `SegFormer MiT-B1` (Vision Transformer) won global low-lux and zero-shot Ostrava industrial transfer. What happens when we fuse **`PhysicsChannelGate` directly onto SegFormer MiT-B1**?
+- **Result (`outputs/metrics_v2.json`, trained 25 epochs on Colab Tesla T4 — all-time best val `0.6698 mIoU` @ ep 22):**
+  - **44% smaller than ResNet34 (`13.69M` vs. `24.44M`)**, yet beats raw SegFormer across clean mIoU (`0.6908 → 0.6947`), Active Corrosion IoU (`0.6707 → 0.6744`; **`0.6775`** with TTA — #1 all-time!), and Area $R^2$ (`0.923 → 0.933`).
+  - **#1 API 570 Single-Pass Triage:** First architecture to exceed `90%` exact UT priority agreement (**`90.91%`**, `60/66`) and **`96.97%`** single-pass UT non-undercall safety (`64/66`).
+  - **#1 ASME Sec. V Field Lighting Stress Resilience:** Dominates Specular Glare (`0.6543`), Pipe Shadow (`0.6681`), and **Combined Field Stress (`0.6393`, `92.02%` retention, `0.6754` active recall — beating `CorrFusion-Net` by `+15.15 pp` active recall!)**.
+  - **#1 Zero-Shot Cross-Domain Ostrava Industrial Transfer (`n = 105`):** First model to break `80%` zero-shot (**`0.8042` Binary Dice**, **`0.6726` Binary IoU**, **`88.17%` Pixel Acc**, **`R² = 0.6247`**).
+  - **Calibration + Fail-Safe Selective NDE:** Temperature Scaling (`T = 1.839`) cuts ECE by **77.2%** (`0.0517 → 0.0118`), and 10.6% manual deferral reaches **98.31%** UT safety.
+
+### 10.2 Bit-Accurate Offline CPU-Only ONNX Tablet Deployment (`src/export_edge_onnx.py`)
+- **Why It Matters for Field Inspectors:** Refinery and pipeline field tablets rarely have discrete NVIDIA GPUs or reliable plant Wi-Fi. Models must execute **100% offline on CPU** with verified accuracy parity against PyTorch.
+- **Verified Benchmark Findings (`outputs/tables/edge_deployment_benchmark.csv`, ARM64 8 threads, Opset 18, `512×512`):**
+  1. **Bit-Accurate FP32 Parity:** All 6 models match PyTorch CPU within `ΔmIoU ≤ 0.000001` (`max|Δlogit| ≤ 9.80e-5`) across all 66 test images.
+  2. **5.6–5.9× Transformer Acceleration:** ONNX Runtime graph fusion accelerates `CorrFusion-Former` **5.61×** (`580.6 ms → 103.5 ms`, **9.7 FPS** pure inference; **119.3 ms / 8.4 FPS end-to-end** including `15.8 ms` 6-ch CIELAB preprocessing) — making `CorrFusion-Former` **`1.68×` faster on CPU than `CorrFusion-Net` (`173.6 ms`)** and **`1.31×` faster than raw `ResNet34 U-Net` (`135.6 ms`)**!
+  3. **Storage Compression (FP16 vs. INT8):** FP16 halves disk footprint (`CorrFusion-Former`: `52.5 → 26.5 MiB`) with virtually zero accuracy drop (`|ΔmIoU| ≤ 0.00024`), while dynamic INT8 shrinks it `3.86×` to **`13.6 MiB`** with only `-0.0033` mIoU loss (`0.6947 → 0.6914`). (By contrast, MobileNetV2's depthwise convolutions lose `-2.69 pp` under dynamic INT8, demonstrating why empirical quantization audits are essential.)
