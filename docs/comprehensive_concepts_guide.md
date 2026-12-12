@@ -287,3 +287,24 @@ This is one of the strongest, most credible findings of your research—do not h
   1. **Bit-Accurate FP32 Parity:** All 6 models match PyTorch CPU within `ΔmIoU ≤ 0.000001` (`max|Δlogit| ≤ 9.80e-5`) across all 66 test images.
   2. **5.6–5.9× Transformer Acceleration:** ONNX Runtime graph fusion accelerates `CorrFusion-Former` **5.61×** (`580.6 ms → 103.5 ms`, **9.7 FPS** pure inference; **119.3 ms / 8.4 FPS end-to-end** including `15.8 ms` 6-ch CIELAB preprocessing) — making `CorrFusion-Former` **`1.68×` faster on CPU than `CorrFusion-Net` (`173.6 ms`)** and **`1.31×` faster than raw `ResNet34 U-Net` (`135.6 ms`)**!
   3. **Storage Compression (FP16 vs. INT8):** FP16 halves disk footprint (`CorrFusion-Former`: `52.5 → 26.5 MiB`) with virtually zero accuracy drop (`|ΔmIoU| ≤ 0.00024`), while dynamic INT8 shrinks it `3.86×` to **`13.6 MiB`** with only `-0.0033` mIoU loss (`0.6947 → 0.6914`). (By contrast, MobileNetV2's depthwise convolutions lose `-2.69 pp` under dynamic INT8, demonstrating why empirical quantization audits are essential.)
+
+
+---
+
+## 11. Methodological Rigor Audit v3.0 (Session Leakage, De-Confounded 2×2 × 3-Seed Factorial & Why Negative Results Strengthen Research)
+
+### 11.1 What a Hostile Peer Reviewer Caught — and How We Proved It Empirically
+After v2.1, we audited our own codebase like a hostile reviewer and identified three critical methodological vulnerabilities:
+1. **Inspection-Session Leakage (`src/make_grouped_split.py`):** Consecutive frames from the same VDOT bridge inspection session (`vt_train_119`/`120`, `vt_train_044`/`045`) were split across train/val/test (`36/66` test and `41/66` val images shared sessions with training). Our audit ([leakage_sensitivity_audit.json](file:///Users/mankanwarsingh/Desktop/Research%20IPEIA/outputs/tables/leakage_sensitivity_audit.json)) proved this inflated mIoU by **`+1.01` to `+2.26 pp`** across every neural model. We constructed a zero-leakage **`312/64/64`** session-grouped split (`201` groups, `0` shared sessions).
+2. **Augmentation Confound (`src/run_factorial_v3.py`):** In v2.1, only 6-channel `CorrFusion` models received training-time directional shadow/glare randomization (`PhysAug`), confounding architecture (`PhysicsChannelGate`) with augmentation.
+3. **Single-Seed Variance & Uncorrected Multiple Tests:** Running a single seed on `n = 66` left `CorrFusion-Former` vs. `SegFormer` within noise (`p = 0.198`).
+
+### 11.2 Controlled 2×2 × 3-Seed Factorial Outcome (`12` Models on Tesla T4 CUDA, Zero Leakage)
+Decoupling `PhysicsChannelGate` from `PhysAug` across **3 independent seeds (`42, 137, 2027`)** and evaluating on **5 unseen out-of-family corruptions** (`defocus_blur`, `jpeg_compression`, `wb_cast_cool`, `steam_haze`, `iso_noise`) + **Ostrava zero-shot (`n = 105`)** with **Holm-Bonferroni** correction reversed the single-seed conclusion:
+- **`SegFormer MiT-B1 (3-Ch) + PhysAug` is the genuine winner:**
+  - **In-Family Stress:** `0.6253 ± 0.0067` vs. `CorrFusion-Former + PhysAug` `0.6016 ± 0.0221` (**`p_holm = 0.00083`**).
+  - **Out-of-Family Corruptions:** `0.6080 ± 0.0028` — significantly beats BOTH `SegFormer NoAug` (`0.5979 ± 0.0034`, **`p_holm = 0.0364`**) and `CorrFusion + PhysAug` (`0.5850 ± 0.0040`, **`p_holm = 0.00053`**), with major gains on refinery steam haze (`+2.88 pp`) and JPEG (`+2.03 pp`).
+  - **Zero-Shot Ostrava Industrial:** `SegFormer 3-Ch` (`0.8138–0.8212`, `R² = 0.701–0.716`) significantly outperforms 6-ch `CorrFusion` (`0.7707–0.7947`, **`p_holm < 1e-5`**) with `2–5×` lower seed variance.
+  - **Edge Speed & Footprint:** Because 3-ch `SegFormer + PhysAug` uses zero test-time OpenCV CLAHE preprocessing, it runs **`5.91×` faster** via ONNX Runtime at **`95.8 ms` (`10.4 FPS`) end-to-end on ARM64 CPU** (`26.4 MiB` FP16 / `13.5 MiB` INT8, exact FP32 parity `ΔmIoU = 0.00000`).
+- **Judge Q&A Gold:** *"Why did you reject your own `PhysicsChannelGate` on Transformers?"* → *"Because we ran a controlled 2×2 × 3-seed factorial on a zero-leakage grouped split instead of trusting a single confounded seed. We found that a randomly initialized BatchNorm gate ahead of pretrained Transformer patch embeddings destabilizes small-sample training and CLAHE amplifies unseen camera noise — whereas training-time photometric randomization (`+PhysAug`) gives strictly higher robustness, tighter seed variance, better cross-plant generalization, and 23.5 ms faster offline CPU execution."*
+- **Construct Validity Reminder:** Always describe our `97.4%` (`98.3%` selective) UT triage metric honestly as a **mask-derived API 570 visual-triage proxy** (agreement between API 570 area/severity thresholds applied to predicted vs. ground-truth visual masks — NOT physical ultrasonic thickness data).

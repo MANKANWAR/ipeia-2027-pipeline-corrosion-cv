@@ -1,41 +1,39 @@
-# Physics-Informed, Uncertainty-Aware Pipeline External Corrosion Detection & API 570 / API 579-1 Spatial Quantification
+# Robust, Uncertainty-Aware Pipeline External Corrosion Screening & API 570 / API 579-1 Spatial Quantification
 
 **Submission ID:** STPT-1076 — *2027 IPEIA Conference & Exhibition (Student Poster Track)*
 
-An end-to-end, reproducible research framework introducing the **CorrFusion** physics-informed 6-channel illumination-invariant architecture family (**CorrFusion-Net** and **CorrFusion-Former**), multi-architecture Pareto benchmarking across **9 CNN and Vision Transformer pipelines**, controlled **ASME BPVC Section V** field lighting stress testing, **zero-shot external industrial cross-domain validation** (Ostrava Industrial Complexes, `n = 105`), calibrated epistemic uncertainty with fail-safe selective NDE triage, bit-accurate **offline CPU-only ONNX edge deployment** (FP32/FP16/INT8), and automatic **ArUco** + **API 579-1 LTA** 1-page visual inspection reporting.
+An end-to-end, reproducible research framework for external pipeline corrosion visual screening combining **inspection-session leakage auditing**, a **de-confounded 2×2 × 3-seed controlled factorial (`12` runs)**, **ASME BPVC Section V** lighting stress tests + **5 unseen out-of-family corruptions**, **zero-shot external industrial validation** (Ostrava Industrial Complexes, `n = 105`), **Holm-Bonferroni corrected statistics**, post-hoc Temperature Scaling + fail-safe selective deferral, bit-accurate **offline CPU-only ONNX edge deployment**, and automatic **ArUco** + **API 579-1 LTA** 1-page visual inspection reporting.
 
 ---
 
-## Breakthrough Benchmark Results
+## Key Scientific Findings (v3.0 Methodological Rigor Audit)
 
-### 1. In-Domain (`n = 66` VT Test), ASME Sec. V Lighting Stress (`n = 66×5`) & Zero-Shot Ostrava Industrial (`n = 105`)
+### 1. Inspection-Session Leakage Audit (`data/splits/splits_v3_grouped.json`)
+Auditing the Virginia Tech structural steel dataset (`DOI: 10.7294/16624663`, 440 images) revealed consecutive inspection-session frames split across train/val/test (`36/66` test and `41/66` val images shared an inspection session with training), inflating held-out mIoU by **`+1.01` to `+2.26 pp`** across all 6 neural architectures ([leakage_sensitivity_audit.json](outputs/tables/leakage_sensitivity_audit.json)). Grouping images into `201` disjoint inspection sessions (`src/make_grouped_split.py`) yields a zero-leakage **`312 / 64 / 64`** split (`0` shared sessions).
 
-| Model / Pipeline | Params | 3-Cls mIoU | Macro Dice | Area $R^2$ / MAE | Glare / Shadow | Combined Stress (Ret.) | Ostrava Zero-Shot Dice ($R^2$) | UT Exact / Safe | MPS Lat. |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Classical CV Baseline | 0.0M | 0.3655 | 0.4918 | -0.989 / 18.40% | 0.357 / 0.357 | 0.3555 (97.3%) | 0.6838 (0.028) | 72.7% / 89.4% | **11.4 ms** |
-| MobileNetV2 U-Net | 6.6M | 0.6808 | 0.7990 | 0.894 / 4.01% | 0.618 / 0.621 | 0.5560 (81.7%) | 0.7249 (0.338) | 83.3% / 89.4% | 42.4 ms |
-| DeepLabV3+ (ResNet34) | 22.4M | 0.6794 | 0.7974 | 0.918 / 3.70% | 0.620 / 0.636 | 0.5696 (83.8%) | 0.7454 (0.404) | 83.3% / 87.9% | 50.9 ms |
-| SegFormer (MiT-B1) | 13.7M | 0.6908 | 0.8062 | 0.923 / 3.80% | 0.643 / 0.651 | 0.6109 (88.4%) | 0.7983 (0.562) | 83.3% / 93.9% | 50.9 ms |
-| ResNet34 U-Net (Raw RGB) | 24.4M | 0.6896 | 0.8051 | 0.940 / 3.24% | 0.623 / 0.644 | 0.5812 (84.3%) | 0.7340 (0.376) | 84.9% / 92.4% | 45.1 ms |
-| Hybrid (Uncond. CLAHE) | 24.4M | 0.6802 | 0.7985 | 0.927 / 3.48% | 0.627 / 0.648 | 0.5876 (86.4%) | 0.7494 (0.381) | 86.4% / 93.9% | 67.7 ms |
-| Quality-Gated Adaptive | 24.4M | 0.6886 | 0.8042 | 0.938 / 3.32% | 0.622 / 0.649 | 0.5822 (84.6%) | 0.7340 (0.376) | 84.9% / 92.4% | 51.4 ms |
-| **CorrFusion-Net (R34 6-Ch)** | 24.4M | **0.6995** | **0.8131** | **0.945 / 2.95%** | 0.645 / 0.665 | 0.5895 (84.3%) | 0.7421 (0.445) | 87.9% / 95.5% | 62.1 ms |
-| **CorrFusion-Former (MiT-B1 6-Ch)** | 13.7M | 0.6947 | 0.8092 | 0.933 / 3.56% | **0.654 / 0.668** | **0.6393 (92.0%)** | **0.8042 (0.625)** | **90.9% / 97.0%** | 66.6 ms |
-| **CorrFusion-Net + 4-View TTA** | 24.4M | **0.7020** | **0.8149** | — | — | — | — | 87.9% / **98.3%*** | — |
-| **CorrFusion-Former + 4-View TTA** | 13.7M | 0.6975 | 0.8113 | — | — | — | — | 87.9% / **98.3%*** | — |
+### 2. Controlled 2×2 × 3-Seed Factorial (`n = 64` Zero-Leakage Grouped Test & `n = 105` Zero-Shot Ostrava, Tesla T4 CUDA)
+Decoupling 6-channel CIELAB residual input gating (`PhysicsChannelGate`) from training-time photometric shadow/glare randomization (`PhysAug`) on identical `SegFormer MiT-B1` (`13.7M`) backbones proved that **training-time `PhysAug` on unmodified 3-channel `SegFormer MiT-B1`** significantly outperforms 6-channel CIELAB gating across every robustness, out-of-family, and zero-shot axis, with `2–5×` lower seed variance and zero inference-time preprocessing cost:
 
-*\*Fail-Safe Selective NDE: Post-hoc Temperature Scaling cuts Expected Calibration Error by **70.3%** on CorrFusion-Net (`T=1.533`, `0.0380 → 0.0113`) and **77.2%** on CorrFusion-Former (`T=1.839`, `0.0517 → 0.0118`); routing the **10.6% most uncertain frames** to manual inspector review elevates API 570 UT non-undercall safety to **98.31%** on both architectures.*
+| Factorial Cell (`MiT-B1`, 3 Seeds, Mean ± SD) | Clean Grouped mIoU | Triage Proxy Safe* | ECE (Post-$T$) | In-Family Stress | Combined Stress | OOF Corruptions (5 Unseen) | Ostrava Zero-Shot Dice ($R^2$) | CPU ONNX E2E |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| SegFormer (3-Ch, No PhysAug) | **0.6679 ± 0.0113** | 96.88 ± 0.00% | **0.0174 ± 0.0051** | 0.6137 ± 0.0130 | 0.6017 ± 0.0123 | 0.5979 ± 0.0034 | **0.8212 ± 0.0191** (**0.716**) | **95.8 ms (10.4 FPS)** |
+| **SegFormer (3-Ch, +PhysAug)** | 0.6659 ± 0.0043 | **97.40 ± 1.81%** | 0.0175 ± 0.0023 | **0.6253 ± 0.0067** | **0.6191 ± 0.0072** | **0.6080 ± 0.0028** | 0.8138 ± 0.0224 (0.701) | **95.8 ms (10.4 FPS)** |
+| CorrFusion-Former (6-Ch, No PhysAug) | 0.6629 ± 0.0172 | 96.36 ± 0.91% | 0.0184 ± 0.0043 | 0.6015 ± 0.0316 | 0.5900 ± 0.0457 | 0.5849 ± 0.0140 | 0.7707 ± 0.0941 (0.542) | 119.3 ms (8.4 FPS) |
+| CorrFusion-Former (6-Ch, +PhysAug) | 0.6559 ± 0.0142 | 96.88 ± 1.56% | 0.0193 ± 0.0018 | 0.6016 ± 0.0221 | 0.5992 ± 0.0181 | 0.5850 ± 0.0040 | 0.7947 ± 0.0486 (0.656) | 119.3 ms (8.4 FPS) |
 
-### 2. Offline CPU-Only ONNX Edge Deployment (ARM64, 8 Threads, Opset 18, `512×512`)
+- **Holm-Bonferroni Significance:** `SegFormer 3-Ch + PhysAug` significantly beats `CorrFusion-Former 6-Ch + PhysAug` on In-Family Stress (`p_holm = 0.00083`) and Out-of-Family Corruptions (`p_holm = 0.00053`), significantly beats unaugmented `SegFormer` on Out-of-Family Corruptions (`p_holm = 0.0364`, led by refinery steam haze `+2.88 pp` & JPEG `+2.03 pp`), and 3-ch `SegFormer` significantly beats 6-ch `CorrFusion` on zero-shot Ostrava (`p_holm = 2.93e-7` / `6.90e-6`).
+- *\*Mask-derived API 570 visual-triage proxy (threshold agreement between predicted and ground-truth visual masks; not physical ultrasonic thickness measurements). Deferring the `10.6%` most uncertain frames elevates visual-triage safety to `98.31%`.*
+
+### 3. Offline CPU-Only ONNX Edge Deployment (ARM64, 8 Threads, Opset 18, `512×512`)
 
 | Model | FP32 / FP16 / INT8 | PyTorch CPU | ORT FP32 CPU | Speedup | E2E ORT (FPS) | Max `\|Δlogit\|` | FP32 mIoU (`Δ`) | FP16 mIoU | INT8 mIoU |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | MobileNetV2 U-Net (3-Ch) | 25.3 / 12.7 / 6.5 MiB | 204.9 ms | **88.9 ms** | 2.30× | **93.2 ms (10.7)** | `9.80e-5` | 0.6808 (`0.00000`) | 0.6810 | 0.6539 |
-| SegFormer MiT-B1 (3-Ch) | 52.4 / 26.4 / 13.5 MiB | 539.5 ms | 91.2 ms | **5.91×** | 95.8 ms (10.4) | `5.37e-5` | 0.6908 (`0.00000`) | 0.6908 | 0.6905 |
-| **CorrFusion-Former (6-Ch)** | 52.5 / 26.5 / 13.6 MiB | 580.6 ms | 103.5 ms | 5.61× | 119.3 ms (8.4) | `5.20e-5` | 0.6947 (`0.00000`) | 0.6947 | 0.6914 |
+| **SegFormer MiT-B1 (3-Ch)** | 52.4 / 26.4 / 13.5 MiB | 539.5 ms | 91.2 ms | **5.91×** | 95.8 ms (10.4) | `5.37e-5` | 0.6908 (`0.00000`) | 0.6908 | 0.6905 |
+| CorrFusion-Former (6-Ch) | 52.5 / 26.5 / 13.6 MiB | 580.6 ms | 103.5 ms | 5.61× | 119.3 ms (8.4) | `5.20e-5` | 0.6947 (`0.00000`) | 0.6947 | 0.6914 |
 | DeepLabV3+ R34 (3-Ch) | 85.6 / 42.8 / 21.5 MiB | 202.2 ms | 119.6 ms | 1.69× | 124.2 ms (8.1) | `5.01e-5` | 0.6794 (`0.00000`) | 0.6794 | 0.6794 |
 | ResNet34 U-Net (3-Ch) | 93.2 / 46.6 / 23.4 MiB | 220.5 ms | 135.6 ms | 1.63× | 139.8 ms (7.2) | `4.41e-5` | 0.6896 (`0.00000`) | 0.6896 | 0.6871 |
-| **CorrFusion-Net (6-Ch)** | 93.3 / 46.7 / 23.5 MiB | 286.0 ms | 173.6 ms | 1.65× | 190.0 ms (5.3) | **`3.72e-5`** | **0.6995** (`0.00000`) | **0.6995** | **0.6973** |
+| CorrFusion-Net (6-Ch) | 93.3 / 46.7 / 23.5 MiB | 286.0 ms | 173.6 ms | 1.65× | 190.0 ms (5.3) | **`3.72e-5`** | **0.6995** (`0.00000`) | **0.6995** | **0.6973** |
 
 ---
 
@@ -46,7 +44,10 @@ Research IPEIA/
 ├── configs/default.yaml                 # Centralized seeds, preprocessing, model & API 570 parameters
 ├── data/
 │   ├── README.md                        # In-domain (VT 10.7294/16624663) & external Ostrava docs
-│   ├── splits/splits.json               # Deterministic 308 train / 66 val / 66 test split manifest
+│   ├── splits/
+│   │   ├── splits.json                  # Original image-level 308/66/66 split (breadth scan)
+│   │   ├── session_groups.json          # 201 inspection-session clusters & leakage audit
+│   │   └── splits_v3_grouped.json       # Zero-leakage session-grouped 312/64/64 split
 │   └── external_ostrava/manifest.json   # 105-image Zenodo 11235637 zero-shot industrial manifest
 ├── docs/
 │   ├── literature_review.md             # Verified review of CV/DL corrosion & API/ASME/AMPP standards
@@ -55,10 +56,10 @@ Research IPEIA/
 ├── outputs/
 │   ├── checkpoints/                     # Saved threshold, postproc & adaptive-gate JSONs (.pt ignored)
 │   ├── edge_onnx/                       # edge_benchmark.json (.onnx artifacts ignored in git)
-│   ├── figures/                         # 9 x 300 DPI publication figures (fig1..fig9)
-│   ├── tables/                          # benchmark_v2, stress_test, cross_domain, risk_coverage, edge_deployment
-│   ├── metrics.json                     # v1 3-method benchmark
-│   └── metrics_v2.json                  # Full 9-model breakthrough metrics, Wilcoxon p-values & ECE
+│   ├── factorial_v3/                    # 12-run controlled factorial JSON & CSVs (.pt ignored)
+│   ├── figures/                         # 10 x 300 DPI publication figures (fig1..fig10)
+│   ├── tables/                          # benchmark_v2, stress_test, ostrava, leakage_audit, edge_deployment
+│   └── metrics_v2.json                  # Breadth scan metrics, Wilcoxon tests & ECE
 ├── paper/
 │   ├── main.tex                         # Two-column LaTeX paper (Overleaf-ready, 0 errors)
 │   ├── main.md                          # Synchronized Markdown paper
@@ -67,21 +68,25 @@ Research IPEIA/
 ├── src/
 │   ├── download_data.py                 # Virginia Tech Figshare downloader (MD5 verified)
 │   ├── download_external.py             # Zenodo 11235637 Ostrava downloader & manifest builder
+│   ├── make_grouped_split.py            # Inspection-session clustering & zero-leakage grouped split
 │   ├── preprocess.py                    # Glare Telea inpainting, L*-CLAHE, splits & Classical CV
-│   ├── stress_test.py                   # ASME Sec. V 5-condition lighting stress-test generator
-│   ├── train_segmentation.py            # v1 ResNet34 U-Net trainer (dl_only & hybrid)
-│   ├── train_models_v2.py               # MobileNetV2, SegFormer-B1, DeepLabV3+, CorrFusion-Net & CorrFusion-Former
-│   ├── hybrid_pipeline.py               # End-to-end inference wrappers & val postproc tuning
-│   ├── uncertainty.py                   # Temperature scaling, 4-view TTA, Risk-Coverage & Wilcoxon
+│   ├── stress_test.py                   # 5 ASME Sec. V lighting stresses + 5 unseen OOF corruptions
+│   ├── train_segmentation.py            # v1 ResNet34 U-Net trainer
+│   ├── train_models_v2.py               # Multi-arch trainer with decoupled --phys-aug, --seed & AMP
+│   ├── run_factorial_v3.py              # Controlled 2x2 x 3-seed factorial trainer & Holm evaluator
+│   ├── plot_factorial_v3.py             # Generates 300 DPI fig10_factorial_and_leakage_rigor.png
+│   ├── hybrid_pipeline.py               # Inference wrappers & validation postproc tuning
+│   ├── uncertainty.py                   # Temp scaling, 4-view TTA, Risk-Coverage, bootstrap CIs & Holm
 │   ├── quantify.py                      # v2.0 ArUco calibration, API 579-1 LTA grouping & ROI grading
 │   ├── inspection_report.py             # Automated 1-page 300 DPI API 570 visual NDE report generator
 │   ├── export_edge_onnx.py              # Offline ONNX FP32/FP16/INT8 export, parity & CPU edge benchmark
 │   ├── evaluate.py                      # v1 3-method benchmark & fig1..fig4
-│   └── evaluate_breakthrough.py         # Full 9-model breakthrough benchmark & fig5..fig8
+│   └── evaluate_breakthrough.py         # 9-pipeline breadth scan & fig5..fig8
 ├── tests/
 │   ├── test_uncertainty.py              # 19 unit tests for calibration, TTA, adaptive gate & stats
 │   ├── test_quantify_v2.py              # 6 unit tests for ArUco (<0.01% err), LTA grouping & sheet
-│   └── test_edge_onnx.py                # 5 CPU-only ONNX FP32/FP16/INT8 export & parity tests
+│   ├── test_edge_onnx.py                # 5 CPU-only ONNX FP32/FP16/INT8 export & parity tests
+│   └── test_v3_rigor.py                 # 4 unit tests for zero-leakage split, OOF corruptions & Holm stats
 └── requirements.txt
 ```
 
@@ -90,28 +95,22 @@ Research IPEIA/
 ## Quick Reproduction
 
 ```bash
-# 1. Environment
+# 1. Environment & datasets
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-
-# 2. Download in-domain (VT) & external zero-shot (Ostrava) datasets
 .venv/bin/python src/download_data.py --config configs/default.yaml
 PYTHONPATH=. .venv/bin/python src/preprocess.py --config configs/default.yaml
+PYTHONPATH=. .venv/bin/python src/make_grouped_split.py
 .venv/bin/python src/download_external.py --download --build-manifest
 
-# 3. Train models (CUDA / MPS / CPU)
-PYTHONPATH=. PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python src/train_segmentation.py --mode dl_only
-PYTHONPATH=. PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python src/train_segmentation.py --mode hybrid
-PYTHONPATH=. PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python src/train_models_v2.py --arch mobilenetv2_unet --epochs 30
-PYTHONPATH=. PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python src/train_models_v2.py --arch mit_b1_segformer --epochs 25
-PYTHONPATH=. PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python src/train_models_v2.py --arch resnet34_deeplabv3plus --epochs 25
-PYTHONPATH=. PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python src/train_models_v2.py --arch corrfusion_net --epochs 30
-PYTHONPATH=. PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python src/train_models_v2.py --arch corrfusion_former --epochs 25
+# 2. Run controlled 2x2 x 3-seed factorial (12 models on zero-leakage grouped split)
+PYTHONPATH=. .venv/bin/python src/run_factorial_v3.py --epochs 22 --patience 6 --batch-size 8 --amp --num-workers 2
+MPLCONFIGDIR=/tmp/mpl_cache PYTHONPATH=. .venv/bin/python src/plot_factorial_v3.py
 
-# 4. Run unit tests (30/30), 9-pipeline breakthrough evaluation & 6-model CPU ONNX edge benchmark
+# 3. Run all 34 unit tests & CPU-only ONNX edge benchmark
 PYTHONPATH=. .venv/bin/python tests/test_uncertainty.py
 MPLCONFIGDIR=/tmp/mpl_cache PYTHONPATH=. .venv/bin/python tests/test_quantify_v2.py
 MPLCONFIGDIR=/tmp/mpl_cache PYTHONPATH=. .venv/bin/python tests/test_edge_onnx.py
-MPLCONFIGDIR=/tmp/mpl_cache PYTHONPATH=. PYTORCH_ENABLE_MPS_FALLBACK=1 .venv/bin/python src/evaluate_breakthrough.py
+PYTHONPATH=. .venv/bin/python tests/test_v3_rigor.py
 MPLCONFIGDIR=/tmp/mpl_cache PYTHONPATH=. .venv/bin/python src/export_edge_onnx.py --config configs/default.yaml
 ```

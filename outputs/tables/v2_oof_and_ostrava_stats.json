@@ -1,0 +1,231 @@
+{
+  "oof_corruptions": {
+    "mobilenetv2_unet": {
+      "defocus_blur": 0.5552,
+      "jpeg_compression": 0.5632,
+      "wb_cast_cool": 0.5878,
+      "steam_haze": 0.559,
+      "iso_noise": 0.4321,
+      "mean_oof_miou": 0.5395
+    },
+    "mit_b1_segformer": {
+      "defocus_blur": 0.6196,
+      "jpeg_compression": 0.5944,
+      "wb_cast_cool": 0.6608,
+      "steam_haze": 0.6529,
+      "iso_noise": 0.6241,
+      "mean_oof_miou": 0.6304
+    },
+    "resnet34_deeplabv3plus": {
+      "defocus_blur": 0.5513,
+      "jpeg_compression": 0.5907,
+      "wb_cast_cool": 0.616,
+      "steam_haze": 0.5913,
+      "iso_noise": 0.4809,
+      "mean_oof_miou": 0.566
+    },
+    "dl_only": {
+      "defocus_blur": 0.5839,
+      "jpeg_compression": 0.5732,
+      "wb_cast_cool": 0.63,
+      "steam_haze": 0.5858,
+      "iso_noise": 0.3698,
+      "mean_oof_miou": 0.5485
+    },
+    "corrfusion_net": {
+      "defocus_blur": 0.5311,
+      "jpeg_compression": 0.5737,
+      "wb_cast_cool": 0.6421,
+      "steam_haze": 0.5883,
+      "iso_noise": 0.5207,
+      "mean_oof_miou": 0.5712
+    },
+    "corrfusion_former": {
+      "defocus_blur": 0.6236,
+      "jpeg_compression": 0.5923,
+      "wb_cast_cool": 0.6593,
+      "steam_haze": 0.6414,
+      "iso_noise": 0.608,
+      "mean_oof_miou": 0.6249
+    }
+  },
+  "ostrava_lighting_stratified": {
+    "mobilenetv2_unet": {
+      "all_dice": 0.7249,
+      "dark_tertile_dice": 0.7279,
+      "nominal_twothirds_dice": 0.7218
+    },
+    "mit_b1_segformer": {
+      "all_dice": 0.7983,
+      "dark_tertile_dice": 0.8279,
+      "nominal_twothirds_dice": 0.7655
+    },
+    "resnet34_deeplabv3plus": {
+      "all_dice": 0.7454,
+      "dark_tertile_dice": 0.7435,
+      "nominal_twothirds_dice": 0.7473
+    },
+    "dl_only": {
+      "all_dice": 0.734,
+      "dark_tertile_dice": 0.7173,
+      "nominal_twothirds_dice": 0.7511
+    },
+    "corrfusion_net": {
+      "all_dice": 0.7421,
+      "dark_tertile_dice": 0.7455,
+      "nominal_twothirds_dice": 0.7386
+    },
+    "corrfusion_former": {
+      "all_dice": 0.8042,
+      "dark_tertile_dice": 0.8229,
+      "nominal_twothirds_dice": 0.7834
+    }
+  },
+  "ostrava_paired_holm": {
+    "corrfusion_former_vs_mobilenetv2_unet": {
+      "wilcoxon": {
+        "statistic": 1827.0,
+        "p_value": 0.007610545259365708,
+        "mean_diff": 0.05954309525438524,
+        "median_diff": 0.016265478960192037,
+        "n_pairs": 105,
+        "n_nonzero_diffs": 102,
+        "significant_05": true
+      },
+      "diff_ci": {
+        "mean_diff": 0.05954309525438524,
+        "median_diff": 0.016265478960192037,
+        "ci_low": 0.020054461272306097,
+        "ci_high": 0.09808792805054946,
+        "ci_level": 0.95,
+        "prob_a_gt_b": 1.0,
+        "excludes_zero": true,
+        "n_pairs": 105,
+        "n_resamples": 2000
+      },
+      "holm": {
+        "p_raw": 0.007610545259365708,
+        "p_holm": 0.03805272629682854,
+        "significant_holm": true,
+        "rank": 1,
+        "n_tests": 5
+      }
+    },
+    "corrfusion_former_vs_resnet34_deeplabv3plus": {
+      "wilcoxon": {
+        "statistic": 2040.0,
+        "p_value": 0.03581971006751885,
+        "mean_diff": 0.059550041262748495,
+        "median_diff": 0.0030124507688660263,
+        "n_pairs": 105,
+        "n_nonzero_diffs": 103,
+        "significant_05": true
+      },
+      "diff_ci": {
+        "mean_diff": 0.059550041262748495,
+        "median_diff": 0.0030124507688660263,
+        "ci_low": 0.01937388473566341,
+        "ci_high": 0.10516653937888366,
+        "ci_level": 0.95,
+        "prob_a_gt_b": 0.9975,
+        "excludes_zero": true,
+        "n_pairs": 105,
+        "n_resamples": 2000
+      },
+      "holm": {
+        "p_raw": 0.03581971006751885,
+        "p_holm": 0.10745913020255654,
+        "significant_holm": false,
+        "rank": 3,
+        "n_tests": 5
+      }
+    },
+    "corrfusion_former_vs_dl_only": {
+      "wilcoxon": {
+        "statistic": 2330.0,
+        "p_value": 0.19458858612646623,
+        "mean_diff": 0.038772655932459966,
+        "median_diff": 0.00694893447545375,
+        "n_pairs": 105,
+        "n_nonzero_diffs": 104,
+        "significant_05": false
+      },
+      "diff_ci": {
+        "mean_diff": 0.038772655932459966,
+        "median_diff": 0.00694893447545375,
+        "ci_low": -0.01195414692410117,
+        "ci_high": 0.09553962826318473,
+        "ci_level": 0.95,
+        "prob_a_gt_b": 0.9235,
+        "excludes_zero": false,
+        "n_pairs": 105,
+        "n_resamples": 2000
+      },
+      "holm": {
+        "p_raw": 0.19458858612646623,
+        "p_holm": 0.38917717225293247,
+        "significant_holm": false,
+        "rank": 4,
+        "n_tests": 5
+      }
+    },
+    "corrfusion_former_vs_corrfusion_net": {
+      "wilcoxon": {
+        "statistic": 2703.0,
+        "p_value": 0.9302296875963713,
+        "mean_diff": 0.007956290912137573,
+        "median_diff": -0.0021908968945509866,
+        "n_pairs": 105,
+        "n_nonzero_diffs": 104,
+        "significant_05": false
+      },
+      "diff_ci": {
+        "mean_diff": 0.007956290912137573,
+        "median_diff": -0.0021908968945509866,
+        "ci_low": -0.03750649352613322,
+        "ci_high": 0.055483922382663,
+        "ci_level": 0.95,
+        "prob_a_gt_b": 0.648,
+        "excludes_zero": false,
+        "n_pairs": 105,
+        "n_resamples": 2000
+      },
+      "holm": {
+        "p_raw": 0.9302296875963713,
+        "p_holm": 0.9302296875963713,
+        "significant_holm": false,
+        "rank": 5,
+        "n_tests": 5
+      }
+    },
+    "corrfusion_former_vs_mit_b1_segformer": {
+      "wilcoxon": {
+        "statistic": 1860.0,
+        "p_value": 0.010505941211459745,
+        "mean_diff": 0.009011987452917541,
+        "median_diff": 0.0077441528276835925,
+        "n_pairs": 105,
+        "n_nonzero_diffs": 102,
+        "significant_05": true
+      },
+      "diff_ci": {
+        "mean_diff": 0.009011987452917541,
+        "median_diff": 0.0077441528276835925,
+        "ci_low": -0.003966205833062322,
+        "ci_high": 0.023114003052308568,
+        "ci_level": 0.95,
+        "prob_a_gt_b": 0.92,
+        "excludes_zero": false,
+        "n_pairs": 105,
+        "n_resamples": 2000
+      },
+      "holm": {
+        "p_raw": 0.010505941211459745,
+        "p_holm": 0.04202376484583898,
+        "significant_holm": true,
+        "rank": 2,
+        "n_tests": 5
+      }
+    }
+  }
+}
