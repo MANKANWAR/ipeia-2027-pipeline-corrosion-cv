@@ -667,10 +667,17 @@ def main() -> None:
             f"R2={m['area_r2']:.4f} | UT_Safe={m['ut_non_undercall_pct']:.1f}% | {m['inference_time_ms_per_image']:.1f}ms"
         )
 
-    # Paired Wilcoxon tests comparing both corrfusion_net and corrfusion_former vs every baseline
+    # Validation-based focal model selection (zero test-set selection leakage!)
+    def _val_miou_of(arch_key: str) -> float:
+        p = Path(f"outputs/checkpoints/{arch_key}.pt")
+        if not p.exists():
+            return -1.0
+        ck = torch.load(p, map_location="cpu", weights_only=False)
+        return float(ck.get("best_val_miou", -1.0))
+
     focal_key = "corrfusion_former" if (
         "corrfusion_former" in in_domain_results
-        and in_domain_results["corrfusion_former"]["miou"] >= in_domain_results.get("corrfusion_net", {}).get("miou", -1.0)
+        and _val_miou_of("corrfusion_former") >= _val_miou_of("corrfusion_net")
     ) else ("corrfusion_net" if "corrfusion_net" in per_image_miou_map else "dl_only")
 
     wilcoxon_tests: dict[str, Any] = {}

@@ -221,19 +221,48 @@ def get_optimizer_param_groups(model: nn.Module, arch: str, base_lr: float) -> l
     ]
 
 
+def apply_photometric_domain_rand(img_rgb: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """Apply mild directional shadow ramp or localized specular spot to uint8 RGB.
+
+    Shared identically across 3-channel and 6-channel architectures when `phys_aug=True`
+    so the 2x2 factorial cleanly isolates `PhysicsChannelGate` from photometric augmentation.
+    """
+    h, w = img_rgb.shape[:2]
+    img_f = img_rgb.astype(np.float32)
+    if rng.random() < 0.6:
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        ang = float(rng.uniform(0.0, 2.0 * np.pi))
+        proj = (xx / w - 0.5) * np.cos(ang) + (yy / h - 0.5) * np.sin(ang)
+        low_gain = float(rng.uniform(0.38, 0.62))
+        ramp = low_gain + (1.0 - low_gain) / (1.0 + np.exp(-6.0 * proj))
+        img_f = img_f * ramp[:, :, None]
+    else:
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        cx = float(rng.uniform(0.2 * w, 0.8 * w))
+        cy = float(rng.uniform(0.2 * h, 0.8 * h))
+        sx = float(rng.uniform(14.0, 38.0))
+        sy = float(rng.uniform(14.0, 38.0))
+        blob = np.exp(-0.5 * (((xx - cx) / sx) ** 2 + ((yy - cy) / sy) ** 2))
+        img_f = img_f * (1.0 - 0.75 * blob[:, :, None]) + 250.0 * (0.75 * blob[:, :, None])
+    return np.clip(img_f, 0, 255).astype(np.uint8)
+
+
 class MultiArchCorrosionDataset(Dataset):
-    """RAM-cached dataset supporting both 3-channel RGB and 6-channel Physics-Fusion inputs."""
+    """RAM-cached dataset supporting 3-ch RGB and 6-ch Physics-Fusion with decoupled `phys_aug`."""
 
     def __init__(
         self,
         records: list[dict[str, Any]],
         cfg: dict[str, Any],
         use_physics_6ch: bool = False,
+        phys_aug: bool | None = None,
         train: bool = False,
         seed: int = 42,
     ) -> None:
         self.cfg = cfg
-        self.use_physics_6ch = use_physics_6ch
+        self.use_physics_6ch = bool(use_physics_6ch)
+        # Backward-compatible default when phys_aug is omitted; explicit bool overrides for factorial runs.
+        self.phys_aug = bool(self.use_physics_6ch) if phys_aug is None else bool(phys_aug)
         self.train = train
         self.rng = np.random.default_rng(seed)
 
@@ -251,8 +280,7 @@ class MultiArchCorrosionDataset(Dataset):
             self.images.append(rgb)
             self.masks.append(msk)
             self.ids.append(rec["id"])
-            if use_physics_6ch:
-                # Precompute glare-suppressed L*-CLAHE + CIELAB (a*, b*) once in RAM
+            if self.use_physics_6ch:
                 self.phys_channels.append(extract_physics_channels_from_rgb(rgb, cfg))
 
     def __len__(self) -> int:
@@ -261,29 +289,25 @@ class MultiArchCorrosionDataset(Dataset):
     def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor]:
         img = self.images[idx]
         msk = self.masks[idx]
+        phys = self.phys_channels[idx] if self.use_physics_6ch else None
 
-        if not self.use_physics_6ch:
-            if self.train:
-                img, msk = augment_pair(img, msk, self.rng)
-            return normalize_rgb(img), torch.from_numpy(msk.astype(np.int64))
-
-        # For 6-channel CorrFusion: apply identical geometric transforms to both RGB and physics channels,
-        # and mild photometric jitter on RGB (recomputing L*_CLAHE/a*/b* cleanly when jittered)
-        phys = self.phys_channels[idx]
         if self.train:
             if self.rng.random() < 0.5:
                 img = np.fliplr(img)
-                phys = np.fliplr(phys)
                 msk = np.fliplr(msk)
+                if phys is not None:
+                    phys = np.fliplr(phys)
             if self.rng.random() < 0.5:
                 img = np.flipud(img)
-                phys = np.flipud(phys)
                 msk = np.flipud(msk)
+                if phys is not None:
+                    phys = np.flipud(phys)
             if self.rng.random() < 0.5:
                 k = int(self.rng.integers(1, 4))
                 img = np.rot90(img, k)
-                phys = np.rot90(phys, k)
                 msk = np.rot90(msk, k)
+                if phys is not None:
+                    phys = np.rot90(phys, k)
             if self.rng.random() < 0.5:
                 h, w = img.shape[:2]
                 angle = float(self.rng.uniform(-15.0, 15.0))
@@ -294,41 +318,30 @@ class MultiArchCorrosionDataset(Dataset):
                 mat[0, 2] += tx
                 mat[1, 2] += ty
                 img = cv2.warpAffine(img, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
-                phys = cv2.warpAffine(phys, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
                 msk = cv2.warpAffine(msk, mat, (w, h), flags=cv2.INTER_NEAREST, borderMode=cv2.BORDER_REFLECT_101)
+                if phys is not None:
+                    phys = cv2.warpAffine(phys, mat, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+
+            photometric_changed = False
             if self.rng.random() < 0.5:
                 alpha = float(self.rng.uniform(0.88, 1.12))
                 beta = float(self.rng.uniform(-16.0, 16.0))
                 img = np.clip(img.astype(np.float32) * alpha + beta, 0, 255).astype(np.uint8)
-                phys = extract_physics_channels_from_rgb(img, self.cfg)
-            elif self.rng.random() < 0.30:
-                # Physics-guided photometric domain randomization (mild shading or local specular spot)
-                # teaches PhysicsChannelGate when to inject L*_CLAHE and CIELAB (a*, b*) cues
-                h, w = img.shape[:2]
-                img_f = img.astype(np.float32)
-                if self.rng.random() < 0.6:
-                    # Mild directional shadow ramp (gain 0.40..1.0)
-                    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-                    ang = float(self.rng.uniform(0, 2.0 * np.pi))
-                    proj = (xx / w - 0.5) * np.cos(ang) + (yy / h - 0.5) * np.sin(ang)
-                    low_gain = float(self.rng.uniform(0.38, 0.62))
-                    ramp = low_gain + (1.0 - low_gain) / (1.0 + np.exp(-6.0 * proj))
-                    img_f = img_f * ramp[:, :, None]
-                else:
-                    # Mild localized specular spot
-                    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-                    cx = float(self.rng.uniform(0.2 * w, 0.8 * w))
-                    cy = float(self.rng.uniform(0.2 * h, 0.8 * h))
-                    sx = float(self.rng.uniform(14.0, 38.0))
-                    sy = float(self.rng.uniform(14.0, 38.0))
-                    blob = np.exp(-0.5 * (((xx - cx) / sx) ** 2 + ((yy - cy) / sy) ** 2))
-                    img_f = img_f * (1.0 - 0.75 * blob[:, :, None]) + 250.0 * (0.75 * blob[:, :, None])
-                img = np.clip(img_f, 0, 255).astype(np.uint8)
+                photometric_changed = True
+            elif self.phys_aug and self.rng.random() < 0.30:
+                img = apply_photometric_domain_rand(img, self.rng)
+                photometric_changed = True
+
+            if self.use_physics_6ch and photometric_changed:
                 phys = extract_physics_channels_from_rgb(img, self.cfg)
 
             img = np.ascontiguousarray(img)
-            phys = np.ascontiguousarray(phys)
             msk = np.ascontiguousarray(msk)
+            if phys is not None:
+                phys = np.ascontiguousarray(phys)
+
+        if not self.use_physics_6ch:
+            return normalize_rgb(img), torch.from_numpy(msk.astype(np.int64))
 
         x6 = build_physics_6ch_tensor(img, phys_3ch=phys, cfg=self.cfg)
         return x6, torch.from_numpy(msk.astype(np.int64))
@@ -373,16 +386,40 @@ def train_architecture(
     patience: int = 8,
     batch_size_override: int | None = None,
     accum_steps: int = 1,
+    phys_aug: bool | None = None,
+    splits_path: Path | None = None,
+    seed_override: int | None = None,
+    run_name: str | None = None,
+    ckpt_dir: Path | None = None,
+    hist_dir: Path | None = None,
+    use_amp: bool = False,
+    num_workers: int = 0,
 ) -> dict[str, Any]:
-    seed = int(cfg["seed"])
+    seed = int(seed_override if seed_override is not None else cfg["seed"])
     set_seed(seed)
     device = select_device()
     use_physics_6ch = arch in ("corrfusion_net", "corrfusion_former")
+    effective_phys_aug = bool(use_physics_6ch) if phys_aug is None else bool(phys_aug)
     class_names = [cfg["classes"][i]["name"] for i in range(3)]
 
-    splits = json.loads(Path(cfg["dataset"]["splits_path"]).read_text(encoding="utf-8"))
-    train_ds = MultiArchCorrosionDataset(splits["splits"]["train"], cfg, use_physics_6ch=use_physics_6ch, train=True, seed=seed)
-    val_ds = MultiArchCorrosionDataset(splits["splits"]["val"], cfg, use_physics_6ch=use_physics_6ch, train=False, seed=seed)
+    sp_path = Path(splits_path) if splits_path is not None else Path(cfg["dataset"]["splits_path"])
+    splits = json.loads(sp_path.read_text(encoding="utf-8"))
+    train_ds = MultiArchCorrosionDataset(
+        splits["splits"]["train"],
+        cfg,
+        use_physics_6ch=use_physics_6ch,
+        phys_aug=effective_phys_aug,
+        train=True,
+        seed=seed,
+    )
+    val_ds = MultiArchCorrosionDataset(
+        splits["splits"]["val"],
+        cfg,
+        use_physics_6ch=use_physics_6ch,
+        phys_aug=False,
+        train=False,
+        seed=seed,
+    )
 
     batch_size = int(batch_size_override or cfg["deep_learning"]["batch_size"])
     accum_steps = max(1, int(accum_steps))
@@ -390,8 +427,25 @@ def train_architecture(
     weight_decay = float(cfg["deep_learning"]["weight_decay"])
 
     gen = torch.Generator().manual_seed(seed)
-    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, num_workers=0, generator=gen)
-    val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, num_workers=0)
+    nw = max(0, int(num_workers))
+
+    def _seed_worker(worker_id: int) -> None:
+        w_seed = seed + worker_id * 1009
+        np.random.seed(w_seed)
+        if hasattr(train_ds, "rng"):
+            train_ds.rng = np.random.default_rng(w_seed)
+
+    pin = device.type == "cuda"
+    train_loader = DataLoader(
+        train_ds,
+        batch_size=batch_size,
+        shuffle=True,
+        num_workers=nw,
+        pin_memory=pin,
+        worker_init_fn=_seed_worker if nw > 0 else None,
+        generator=gen,
+    )
+    val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, num_workers=nw, pin_memory=pin)
 
     model = build_arch_model(arch, encoder_weights="imagenet").to(device)
     n_params = sum(p.numel() for p in model.parameters())
@@ -403,14 +457,20 @@ def train_architecture(
     )
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=max_epochs, eta_min=1e-5)
 
-    ckpt_path = Path(f"outputs/checkpoints/{arch}.pt")
-    hist_path = Path(f"outputs/tables/train_history_{arch}.json")
+    amp_enabled = bool(use_amp and device.type == "cuda")
+    scaler = torch.amp.GradScaler("cuda", enabled=amp_enabled) if device.type == "cuda" else None
+
+    tag = run_name or arch
+    ckpt_path = (ckpt_dir or Path("outputs/checkpoints")) / f"{tag}.pt"
+    hist_path = (hist_dir or Path("outputs/tables")) / f"train_history_{tag}.json"
     ckpt_path.parent.mkdir(parents=True, exist_ok=True)
     hist_path.parent.mkdir(parents=True, exist_ok=True)
 
     print(
-        f"[train-v2] arch={arch} | params={n_params/1e6:.2f}M | physics_6ch={use_physics_6ch} | "
-        f"device={device} | epochs={max_epochs}"
+        f"[train-v2] run={tag} | arch={arch} | params={n_params/1e6:.2f}M | "
+        f"physics_6ch={use_physics_6ch} | phys_aug={effective_phys_aug} | seed={seed} | "
+        f"split={sp_path.name} | device={device} | amp={amp_enabled} | epochs={max_epochs}",
+        flush=True,
     )
 
     best_val_miou = -1.0
@@ -427,15 +487,27 @@ def train_architecture(
 
         optimizer.zero_grad(set_to_none=True)
         for step_idx, (x, y) in enumerate(train_loader, start=1):
-            x = x.to(device)
-            y = y.to(device)
-            logits = model(x)
-            loss = criterion(logits, y)
-            (loss / accum_steps).backward()
-            if step_idx % accum_steps == 0 or step_idx == len(train_loader):
-                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=2.0)
-                optimizer.step()
-                optimizer.zero_grad(set_to_none=True)
+            x = x.to(device, non_blocking=pin)
+            y = y.to(device, non_blocking=pin)
+            if amp_enabled and scaler is not None:
+                with torch.amp.autocast("cuda", dtype=torch.float16):
+                    logits = model(x)
+                    loss = criterion(logits, y)
+                scaler.scale(loss / accum_steps).backward()
+                if step_idx % accum_steps == 0 or step_idx == len(train_loader):
+                    scaler.unscale_(optimizer)
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=2.0)
+                    scaler.step(optimizer)
+                    scaler.update()
+                    optimizer.zero_grad(set_to_none=True)
+            else:
+                logits = model(x)
+                loss = criterion(logits, y)
+                (loss / accum_steps).backward()
+                if step_idx % accum_steps == 0 or step_idx == len(train_loader):
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=2.0)
+                    optimizer.step()
+                    optimizer.zero_grad(set_to_none=True)
             tr_loss_sum += float(loss.item())
             n_batches += 1
 
@@ -474,9 +546,13 @@ def train_architecture(
             no_improve = 0
             torch.save(
                 {
+                    "run_name": tag,
                     "arch": arch,
                     "params": n_params,
                     "use_physics_6ch": use_physics_6ch,
+                    "phys_aug": effective_phys_aug,
+                    "seed": seed,
+                    "splits_path": str(sp_path),
                     "best_epoch": best_epoch,
                     "best_val_miou": best_val_miou,
                     "best_val_metrics": val_m,
@@ -488,26 +564,32 @@ def train_architecture(
         else:
             no_improve += 1
             if no_improve >= patience:
-                print(f"[early-stop] {arch} stopped @ epoch {epoch} (best={best_val_miou:.4f} @ ep {best_epoch})")
+                print(f"[early-stop] {tag} stopped @ epoch {epoch} (best={best_val_miou:.4f} @ ep {best_epoch})")
                 break
 
     total_sec = time.perf_counter() - t_start
     summary = {
+        "run_name": tag,
         "arch": arch,
         "params": n_params,
+        "use_physics_6ch": use_physics_6ch,
+        "phys_aug": effective_phys_aug,
+        "seed": seed,
+        "splits_path": str(sp_path),
         "device": str(device),
+        "amp": amp_enabled,
         "best_epoch": best_epoch,
         "best_val_miou": round(best_val_miou, 6),
         "total_train_sec": round(total_sec, 2),
         "history": history,
     }
     hist_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(f"[done] {arch} | best_val_mIoU={best_val_miou:.4f} @ ep {best_epoch} | {total_sec:.1f}s -> {ckpt_path}")
+    print(f"[done] {tag} | best_val_mIoU={best_val_miou:.4f} @ ep {best_epoch} | {total_sec:.1f}s -> {ckpt_path}")
     return summary
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train multi-architecture and CorrFusion-Net corrosion models.")
+    parser = argparse.ArgumentParser(description="Train multi-architecture and CorrFusion corrosion models.")
     parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     parser.add_argument(
         "--arch",
@@ -518,6 +600,14 @@ def main() -> None:
     parser.add_argument("--patience", type=int, default=8)
     parser.add_argument("--batch-size", type=int, default=None)
     parser.add_argument("--accum-steps", type=int, default=1)
+    parser.add_argument("--phys-aug", action=argparse.BooleanOptionalAction, default=None)
+    parser.add_argument("--splits-path", type=Path, default=None)
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--run-name", type=str, default=None)
+    parser.add_argument("--ckpt-dir", type=Path, default=None)
+    parser.add_argument("--hist-dir", type=Path, default=None)
+    parser.add_argument("--amp", action="store_true")
+    parser.add_argument("--num-workers", type=int, default=0)
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
@@ -528,6 +618,14 @@ def main() -> None:
         patience=args.patience,
         batch_size_override=args.batch_size,
         accum_steps=args.accum_steps,
+        phys_aug=args.phys_aug,
+        splits_path=args.splits_path,
+        seed_override=args.seed,
+        run_name=args.run_name,
+        ckpt_dir=args.ckpt_dir,
+        hist_dir=args.hist_dir,
+        use_amp=args.amp,
+        num_workers=args.num_workers,
     )
 
 

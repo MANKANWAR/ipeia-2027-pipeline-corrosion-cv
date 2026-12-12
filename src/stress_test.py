@@ -31,14 +31,33 @@ import cv2
 import numpy as np
 
 
-StressCondition = Literal["clean", "glare", "shadow", "low_lux", "combined"]
-STRESS_CONDITIONS: tuple[StressCondition, ...] = (
+StressCondition = Literal[
+    "clean",
+    "glare",
+    "shadow",
+    "low_lux",
+    "combined",
+    "defocus_blur",
+    "jpeg_compression",
+    "wb_cast_cool",
+    "steam_haze",
+    "iso_noise",
+]
+STRESS_CONDITIONS: tuple[str, ...] = (
     "clean",
     "glare",
     "shadow",
     "low_lux",
     "combined",
 )
+OOF_CORRUPTIONS: tuple[str, ...] = (
+    "defocus_blur",
+    "jpeg_compression",
+    "wb_cast_cool",
+    "steam_haze",
+    "iso_noise",
+)
+ALL_STRESS_CONDITIONS: tuple[str, ...] = STRESS_CONDITIONS + OOF_CORRUPTIONS
 
 # Glare and CIELAB shadow diagnostic thresholds (aligned with src/preprocess.py).
 GLARE_V_MIN: int = 235
@@ -277,26 +296,97 @@ def apply_combined_field_stress(
     return blurred.astype(np.uint8)
 
 
+def apply_defocus_blur(bgr: np.ndarray, seed: int, radius: int = 4) -> np.ndarray:
+    """Out-of-family optical defocus (circular disk bokeh PSF, radius 3-5 px)."""
+    _validate_bgr_image(bgr)
+    rng = np.random.default_rng(int(seed))
+    r = int(radius) if radius is not None else int(rng.integers(3, 6))
+    k = 2 * r + 1
+    yy, xx = np.ogrid[-r : r + 1, -r : r + 1]
+    disk = ((xx * xx + yy * yy) <= r * r).astype(np.float32)
+    disk /= float(disk.sum())
+    blurred = cv2.filter2D(bgr, ddepth=-1, kernel=disk, borderType=cv2.BORDER_REFLECT_101)
+    return blurred.astype(np.uint8)
+
+
+def apply_jpeg_compression(bgr: np.ndarray, seed: int, quality: int = 18) -> np.ndarray:
+    """Out-of-family heavy JPEG compression simulating mobile/IDMS upload degradation."""
+    _validate_bgr_image(bgr)
+    _ = seed  # deterministic for fixed quality
+    ok, buf = cv2.imencode(".jpg", bgr, [int(cv2.IMWRITE_JPEG_QUALITY), int(quality)])
+    if not ok:
+        raise RuntimeError("JPEG encoding failed during stress test.")
+    decoded = cv2.imdecode(buf, cv2.IMREAD_COLOR)
+    if decoded is None:
+        raise RuntimeError("JPEG decoding failed during stress test.")
+    return decoded.astype(np.uint8)
+
+
+def apply_wb_cast_cool(bgr: np.ndarray, seed: int) -> np.ndarray:
+    """Out-of-family cool industrial LED/fluorescent blue-cyan white-balance cast."""
+    _validate_bgr_image(bgr)
+    rng = np.random.default_rng(int(seed))
+    img_f = bgr.astype(np.float32) / 255.0
+    gamma = float(rng.uniform(1.08, 1.22))
+    img_f = np.power(np.clip(img_f, 0.0, 1.0), gamma)
+    # BGR gains: boost blue, suppress red (shifts iron-oxide chromaticity away from warm amber)
+    gains = np.array(
+        [
+            float(rng.uniform(1.20, 1.32)),
+            float(rng.uniform(1.00, 1.06)),
+            float(rng.uniform(0.74, 0.84)),
+        ],
+        dtype=np.float32,
+    )
+    shifted = np.clip(img_f * gains[None, None, :], 0.0, 1.0)
+    return np.rint(shifted * 255.0).astype(np.uint8)
+
+
+def apply_steam_haze(bgr: np.ndarray, seed: int) -> np.ndarray:
+    """Out-of-family refinery steam / atmospheric fog veil (Koschmieder scattering model)."""
+    h, w = _validate_bgr_image(bgr)
+    rng = np.random.default_rng(int(seed))
+    # Smooth low-frequency spatially varying transmission map t(x, y) in [0.48, 0.78]
+    grid = rng.uniform(0.45, 0.80, size=(8, 8)).astype(np.float32)
+    t_map = cv2.resize(grid, (w, h), interpolation=cv2.INTER_CUBIC)
+    t_map = np.clip(t_map, 0.48, 0.78)[:, :, None]
+    airlight = np.array([228.0, 224.0, 220.0], dtype=np.float32)[None, None, :]
+    hazy = bgr.astype(np.float32) * t_map + airlight * (1.0 - t_map)
+    return np.clip(np.rint(hazy), 0, 255).astype(np.uint8)
+
+
+def apply_iso_noise(bgr: np.ndarray, seed: int, sigma: float = 18.0) -> np.ndarray:
+    """Out-of-family high-ISO Poisson-Gaussian sensor noise (low-light handheld capture)."""
+    _validate_bgr_image(bgr)
+    rng = np.random.default_rng(int(seed))
+    img_f = bgr.astype(np.float32)
+    # Signal-dependent shot noise + additive Gaussian read noise
+    shot_std = np.sqrt(np.maximum(img_f, 1.0)) * 0.9
+    noise = rng.normal(0.0, 1.0, size=img_f.shape).astype(np.float32) * np.sqrt(shot_std**2 + float(sigma) ** 2)
+    noisy = np.clip(np.rint(img_f + noise), 0, 255).astype(np.uint8)
+    return noisy
+
+
 def generate_stress_variant(
     bgr: np.ndarray,
     condition: str,
     sample_id: str | int,
 ) -> np.ndarray:
-    """Generate a deterministic field-illumination stress variant for a given sample_id.
+    """Generate a deterministic field-illumination or out-of-family stress variant.
 
     Args:
         bgr: Input 3-channel uint8 BGR image (e.g., 512x512).
-        condition: One of `("clean", "glare", "shadow", "low_lux", "combined")`.
+        condition: One of `ALL_STRESS_CONDITIONS` (5 ASME Sec. V + 5 OOF corruptions).
         sample_id: Stable sample identifier (str or int) used to derive the RNG seed.
 
     Returns:
         New uint8 BGR image of the same shape as `bgr`.
     """
     _validate_bgr_image(bgr)
-    if condition not in STRESS_CONDITIONS:
+    if condition not in ALL_STRESS_CONDITIONS:
         raise ValueError(
             f"Unsupported stress condition {condition!r}. "
-            f"Expected one of {STRESS_CONDITIONS}."
+            f"Expected one of {ALL_STRESS_CONDITIONS}."
         )
 
     if condition == "clean":
@@ -311,6 +401,16 @@ def generate_stress_variant(
         return apply_low_lux_color_shift(bgr, seed)
     if condition == "combined":
         return apply_combined_field_stress(bgr, seed)
+    if condition == "defocus_blur":
+        return apply_defocus_blur(bgr, seed)
+    if condition == "jpeg_compression":
+        return apply_jpeg_compression(bgr, seed)
+    if condition == "wb_cast_cool":
+        return apply_wb_cast_cool(bgr, seed)
+    if condition == "steam_haze":
+        return apply_steam_haze(bgr, seed)
+    if condition == "iso_noise":
+        return apply_iso_noise(bgr, seed)
 
     raise AssertionError(f"Unhandled stress condition: {condition!r}")
 

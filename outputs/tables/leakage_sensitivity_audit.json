@@ -1,0 +1,55 @@
+{
+  "n_total": 66,
+  "n_shared": 36,
+  "n_disjoint": 30,
+  "models": {
+    "mobilenetv2_unet": {
+      "all_miou": 0.6808,
+      "shared_session_miou": 0.6885,
+      "disjoint_session_miou": 0.6718,
+      "leakage_gap_pp": 1.67,
+      "shared_active_iou": 0.6507,
+      "disjoint_active_iou": 0.6464
+    },
+    "mit_b1_segformer": {
+      "all_miou": 0.6908,
+      "shared_session_miou": 0.6965,
+      "disjoint_session_miou": 0.6831,
+      "leakage_gap_pp": 1.35,
+      "shared_active_iou": 0.6601,
+      "disjoint_active_iou": 0.6804
+    },
+    "resnet34_deeplabv3plus": {
+      "all_miou": 0.6794,
+      "shared_session_miou": 0.6832,
+      "disjoint_session_miou": 0.6731,
+      "leakage_gap_pp": 1.01,
+      "shared_active_iou": 0.6233,
+      "disjoint_active_iou": 0.6577
+    },
+    "dl_only": {
+      "all_miou": 0.6896,
+      "shared_session_miou": 0.6997,
+      "disjoint_session_miou": 0.6771,
+      "leakage_gap_pp": 2.26,
+      "shared_active_iou": 0.654,
+      "disjoint_active_iou": 0.6588
+    },
+    "corrfusion_net": {
+      "all_miou": 0.6995,
+      "shared_session_miou": 0.7081,
+      "disjoint_session_miou": 0.6897,
+      "leakage_gap_pp": 1.84,
+      "shared_active_iou": 0.6721,
+      "disjoint_active_iou": 0.6657
+    },
+    "corrfusion_former": {
+      "all_miou": 0.6947,
+      "shared_session_miou": 0.7038,
+      "disjoint_session_miou": 0.684,
+      "leakage_gap_pp": 1.97,
+      "shared_active_iou": 0.6777,
+      "disjoint_active_iou": 0.6715
+    }
+  }
+}

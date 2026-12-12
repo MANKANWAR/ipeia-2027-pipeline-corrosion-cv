@@ -1259,3 +1259,77 @@ def paired_wilcoxon_test(
         "n_nonzero_diffs": nonzero_count,
         "significant_05": bool(pval < 0.05),
     }
+
+
+def paired_bootstrap_diff_ci(
+    scores_a: Sequence[float] | np.ndarray,
+    scores_b: Sequence[float] | np.ndarray,
+    n_resamples: int = 2000,
+    ci: float = 0.95,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Paired non-parametric bootstrap CI for mean difference `mean(scores_a - scores_b)`."""
+    a = np.asarray(scores_a, dtype=np.float64).ravel()
+    b = np.asarray(scores_b, dtype=np.float64).ravel()
+    if a.size == 0 or a.shape != b.shape:
+        raise ValueError(f"scores_a and scores_b must match and be non-empty (got {a.shape} vs {b.shape}).")
+    if not (np.all(np.isfinite(a)) and np.all(np.isfinite(b))):
+        raise ValueError("scores_a and scores_b must contain only finite numbers.")
+
+    diff = a - b
+    obs_mean = float(np.mean(diff))
+    obs_median = float(np.median(diff))
+    n = int(diff.size)
+    if n == 1 or np.all(diff == diff[0]):
+        return {
+            "mean_diff": obs_mean,
+            "median_diff": obs_median,
+            "ci_low": obs_mean,
+            "ci_high": obs_mean,
+            "ci_level": float(ci),
+            "prob_a_gt_b": float(1.0 if obs_mean > 0 else (0.0 if obs_mean < 0 else 0.5)),
+            "excludes_zero": bool(obs_mean != 0.0),
+            "n_pairs": n,
+            "n_resamples": int(n_resamples),
+        }
+
+    rng = np.random.default_rng(int(seed))
+    idx = rng.integers(0, n, size=(int(n_resamples), n))
+    boot_diffs = np.mean(diff[idx], axis=1)
+    alpha = 1.0 - float(ci)
+    lo, hi = np.percentile(boot_diffs, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)])
+    return {
+        "mean_diff": obs_mean,
+        "median_diff": obs_median,
+        "ci_low": float(lo),
+        "ci_high": float(hi),
+        "ci_level": float(ci),
+        "prob_a_gt_b": float(np.mean(boot_diffs > 0.0)),
+        "excludes_zero": bool((lo > 0.0) or (hi < 0.0)),
+        "n_pairs": n,
+        "n_resamples": int(n_resamples),
+    }
+
+
+def holm_bonferroni_correct(
+    p_values: dict[str, float],
+    alpha: float = 0.05,
+) -> dict[str, dict[str, Any]]:
+    """Apply Holm-Bonferroni step-down family-wise error correction to a mapping of p-values."""
+    if not p_values:
+        return {}
+    items = sorted(((str(k), float(v)) for k, v in p_values.items()), key=lambda kv: kv[1])
+    m = len(items)
+    out: dict[str, dict[str, Any]] = {}
+    running_max = 0.0
+    for rank, (key, p_raw) in enumerate(items):
+        adj = min(1.0, max(running_max, p_raw * float(m - rank)))
+        running_max = adj
+        out[key] = {
+            "p_raw": p_raw,
+            "p_holm": float(adj),
+            "significant_holm": bool(adj < float(alpha)),
+            "rank": rank + 1,
+            "n_tests": m,
+        }
+    return out
