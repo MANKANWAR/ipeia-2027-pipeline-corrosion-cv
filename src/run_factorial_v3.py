@@ -60,12 +60,21 @@ from src.uncertainty import (
 )
 
 
-FACTORIAL_CELLS: tuple[dict[str, Any], ...] = (
-    {"cell": "segformer_noaug", "label": "SegFormer (3-Ch, No PhysAug)", "arch": "mit_b1_segformer", "gate": 0, "phys_aug": False},
-    {"cell": "segformer_physaug", "label": "SegFormer (3-Ch, +PhysAug)", "arch": "mit_b1_segformer", "gate": 0, "phys_aug": True},
-    {"cell": "corrfusion_noaug", "label": "CorrFusion-Former (6-Ch, No PhysAug)", "arch": "corrfusion_former", "gate": 1, "phys_aug": False},
-    {"cell": "corrfusion_physaug", "label": "CorrFusion-Former (6-Ch, +PhysAug)", "arch": "corrfusion_former", "gate": 1, "phys_aug": True},
-)
+FACTORIAL_CELLS_BY_FAMILY: dict[str, tuple[dict[str, Any], ...]] = {
+    "transformer": (
+        {"cell": "segformer_noaug", "label": "SegFormer (3-Ch, No PhysAug)", "arch": "mit_b1_segformer", "gate": 0, "phys_aug": False},
+        {"cell": "segformer_physaug", "label": "SegFormer (3-Ch, +PhysAug)", "arch": "mit_b1_segformer", "gate": 0, "phys_aug": True},
+        {"cell": "corrfusion_noaug", "label": "CorrFusion-Former (6-Ch, No PhysAug)", "arch": "corrfusion_former", "gate": 1, "phys_aug": False},
+        {"cell": "corrfusion_physaug", "label": "CorrFusion-Former (6-Ch, +PhysAug)", "arch": "corrfusion_former", "gate": 1, "phys_aug": True},
+    ),
+    "cnn": (
+        {"cell": "resnet34_noaug", "label": "ResNet34 U-Net (3-Ch, No PhysAug)", "arch": "dl_only", "gate": 0, "phys_aug": False},
+        {"cell": "resnet34_physaug", "label": "ResNet34 U-Net (3-Ch, +PhysAug)", "arch": "dl_only", "gate": 0, "phys_aug": True},
+        {"cell": "corrfusion_net_noaug", "label": "CorrFusion-Net (6-Ch, No PhysAug)", "arch": "corrfusion_net", "gate": 1, "phys_aug": False},
+        {"cell": "corrfusion_net_physaug", "label": "CorrFusion-Net (6-Ch, +PhysAug)", "arch": "corrfusion_net", "gate": 1, "phys_aug": True},
+    ),
+}
+FACTORIAL_CELLS = FACTORIAL_CELLS_BY_FAMILY["transformer"]
 
 DEFAULT_SEEDS: tuple[int, ...] = (42, 137, 2027)
 
@@ -217,6 +226,7 @@ def _evaluate_single_checkpoint(
 def _aggregate_factorial(
     run_results: dict[str, dict[str, Any]],
     seeds: tuple[int, ...],
+    cells: tuple[dict[str, Any], ...] = FACTORIAL_CELLS,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Aggregate seed-level mean +- SD, 2x2 main/interaction effects, and Holm-corrected paired tests."""
     cell_summary: dict[str, Any] = {}
@@ -230,7 +240,7 @@ def _aggregate_factorial(
             "values": [round(float(v), 4) for v in arr],
         }
 
-    for spec in FACTORIAL_CELLS:
+    for spec in cells:
         cname = spec["cell"]
         runs = [run_results[f"{cname}_s{s}"] for s in seeds if f"{cname}_s{s}" in run_results]
         if not runs:
@@ -285,8 +295,12 @@ def _aggregate_factorial(
             )
 
     # 2x2 Factorial Main Effects & Interaction Decomposition
+    c_noaug = cells[0]["cell"]
+    c_physaug = cells[1]["cell"]
+    c_gate_noaug = cells[2]["cell"]
+    c_gate_physaug = cells[3]["cell"]
     effects: dict[str, Any] = {}
-    if all(k in cell_summary for k in ("segformer_noaug", "segformer_physaug", "corrfusion_noaug", "corrfusion_physaug")):
+    if all(k in cell_summary for k in (c_noaug, c_physaug, c_gate_noaug, c_gate_physaug)):
         for metric in (
             "clean_miou",
             "in_fam_mean_miou",
@@ -295,12 +309,12 @@ def _aggregate_factorial(
             "ostrava_bin_dice",
             "ostrava_dark_dice",
         ):
-            if metric not in cell_summary["segformer_noaug"]:
+            if metric not in cell_summary[c_noaug]:
                 continue
-            a = cell_summary["segformer_noaug"][metric]["mean"]
-            b = cell_summary["segformer_physaug"][metric]["mean"]
-            c = cell_summary["corrfusion_noaug"][metric]["mean"]
-            d = cell_summary["corrfusion_physaug"][metric]["mean"]
+            a = cell_summary[c_noaug][metric]["mean"]
+            b = cell_summary[c_physaug][metric]["mean"]
+            c = cell_summary[c_gate_noaug][metric]["mean"]
+            d = cell_summary[c_gate_physaug][metric]["mean"]
             effects[metric] = {
                 "gate_main_effect": round(0.5 * ((c - a) + (d - b)), 4),
                 "phys_aug_main_effect": round(0.5 * ((b - a) + (d - c)), 4),
@@ -313,11 +327,11 @@ def _aggregate_factorial(
 
     # Planned pairwise comparisons + Holm-Bonferroni correction across the family of tests
     contrasts = [
-        ("gate_only_vs_base", "corrfusion_noaug", "segformer_noaug"),
-        ("aug_only_vs_base", "segformer_physaug", "segformer_noaug"),
-        ("gate_plus_aug_vs_aug_only", "corrfusion_physaug", "segformer_physaug"),
-        ("gate_plus_aug_vs_gate_only", "corrfusion_physaug", "corrfusion_noaug"),
-        ("gate_plus_aug_vs_base", "corrfusion_physaug", "segformer_noaug"),
+        ("gate_only_vs_base", c_gate_noaug, c_noaug),
+        ("aug_only_vs_base", c_physaug, c_noaug),
+        ("gate_plus_aug_vs_aug_only", c_gate_physaug, c_physaug),
+        ("gate_plus_aug_vs_gate_only", c_gate_physaug, c_gate_noaug),
+        ("gate_plus_aug_vs_base", c_gate_physaug, c_noaug),
     ]
     paired_stats: dict[str, Any] = {}
     metrics_to_test = [m for m in ("clean_miou", "in_family_miou", "combined_miou", "oof_miou", "ostrava_dice") if m in next(iter(cell_seed_avg_per_img.values()))]
@@ -348,9 +362,10 @@ def _aggregate_factorial(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run 2x2 x 3-seed controlled factorial v3.0.")
+    parser.add_argument("--family", choices=["transformer", "cnn"], default="transformer")
     parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     parser.add_argument("--splits-path", type=Path, default=Path("data/splits/splits_v3_grouped.json"))
-    parser.add_argument("--out-dir", type=Path, default=Path("outputs/factorial_v3"))
+    parser.add_argument("--out-dir", type=Path, default=None)
     parser.add_argument("--epochs", type=int, default=25)
     parser.add_argument("--patience", type=int, default=8)
     parser.add_argument("--batch-size", type=int, default=8)
@@ -360,10 +375,13 @@ def main() -> None:
     parser.add_argument("--eval-only", action="store_true")
     args = parser.parse_args()
 
+    cells = FACTORIAL_CELLS_BY_FAMILY[args.family]
+    out_dir = args.out_dir or (Path("outputs/factorial_v3") if args.family == "transformer" else Path("outputs/factorial_v3_cnn"))
+
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     class_names = [cfg["classes"][i]["name"] for i in range(3)]
-    ckpt_dir = args.out_dir / "checkpoints"
-    hist_dir = args.out_dir / "histories"
+    ckpt_dir = out_dir / "checkpoints"
+    hist_dir = out_dir / "histories"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
     hist_dir.mkdir(parents=True, exist_ok=True)
 
@@ -372,7 +390,7 @@ def main() -> None:
 
     # Phase 1: Train all 4 x len(seeds) runs (skipping completed checkpoints cleanly)
     if not args.eval_only:
-        for spec in FACTORIAL_CELLS:
+        for spec in cells:
             for seed in seeds:
                 run_name = f"{spec['cell']}_s{seed}"
                 ckpt_path = ckpt_dir / f"{run_name}.pt"
@@ -434,7 +452,7 @@ def main() -> None:
 
     device = select_device()
     run_results: dict[str, dict[str, Any]] = {}
-    for spec in FACTORIAL_CELLS:
+    for spec in cells:
         for seed in seeds:
             run_name = f"{spec['cell']}_s{seed}"
             ckpt_path = ckpt_dir / f"{run_name}.pt"
@@ -476,10 +494,11 @@ def main() -> None:
                 flush=True,
             )
 
-    cell_summary, effects, paired_stats = _aggregate_factorial(run_results, seeds)
+    cell_summary, effects, paired_stats = _aggregate_factorial(run_results, seeds, cells=cells)
 
     payload = _clean_json({
-        "protocol": "v3_controlled_2x2_x_3seed_factorial",
+        "protocol": f"v3_controlled_2x2_x_3seed_factorial_{args.family}",
+        "family": args.family,
         "splits_path": str(args.splits_path),
         "split_counts": splits.get("split_counts", {}),
         "device": str(device),
@@ -493,11 +512,11 @@ def main() -> None:
         "runs": run_results,
     })
 
-    json_path = args.out_dir / "factorial_results.json"
+    json_path = out_dir / "factorial_results.json"
     json_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
 
     # Write compact CSV 1: Seed-level mean +- SD summary
-    csv_summary = args.out_dir / "factorial_summary.csv"
+    csv_summary = out_dir / "factorial_summary.csv"
     with csv_summary.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow([
@@ -506,7 +525,7 @@ def main() -> None:
             "Shadow_mIoU", "Combined_mIoU", "OOF_Mean_mIoU", "Ostrava_BinDice",
             "Ostrava_Dark_Dice", "Ostrava_R2",
         ])
-        for spec in FACTORIAL_CELLS:
+        for spec in cells:
             c = cell_summary.get(spec["cell"])
             if not c:
                 continue
@@ -522,7 +541,7 @@ def main() -> None:
             ])
 
     # Write compact CSV 2: Planned paired contrasts + Holm-Bonferroni + 95% Diff CI
-    csv_stats = args.out_dir / "factorial_paired_stats.csv"
+    csv_stats = out_dir / "factorial_paired_stats.csv"
     with csv_stats.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["Metric", "Contrast", "Model_A", "Model_B", "Mean_Diff", "Diff_95CI", "p_raw", "p_holm", "Sig_Holm_05"])

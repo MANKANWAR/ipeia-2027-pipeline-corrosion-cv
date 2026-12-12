@@ -16,6 +16,7 @@ data/external_ostrava/processed/
 # Large PyTorch model weights & ONNX exports (reproduce via src/train_* & src/export_edge_onnx.py)
 outputs/checkpoints/*.pt
 outputs/factorial_v3/checkpoints/*.pt
+outputs/factorial_v3_cnn/checkpoints/*.pt
 outputs/predictions/
 outputs/edge_onnx/*.onnx
 outputs/edge_onnx/*.onnx.data

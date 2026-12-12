@@ -593,7 +593,7 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     parser.add_argument(
         "--arch",
-        choices=["mobilenetv2_unet", "mit_b1_segformer", "resnet34_deeplabv3plus", "corrfusion_net", "corrfusion_former"],
+        choices=["dl_only", "mobilenetv2_unet", "mit_b1_segformer", "resnet34_deeplabv3plus", "corrfusion_net", "corrfusion_former"],
         required=True,
     )
     parser.add_argument("--epochs", type=int, default=30)
