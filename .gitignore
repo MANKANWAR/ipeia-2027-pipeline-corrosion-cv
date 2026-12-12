@@ -13,9 +13,11 @@ data/external_ostrava/raw/
 data/external_ostrava/extracted/
 data/external_ostrava/processed/
 
-# Large PyTorch model weights (reproduce via src/train_segmentation.py)
+# Large PyTorch model weights & ONNX exports (reproduce via src/train_* & src/export_edge_onnx.py)
 outputs/checkpoints/*.pt
 outputs/predictions/
+outputs/edge_onnx/*.onnx
+outputs/edge_onnx/*.onnx.data
 
 # LaTeX build artifacts
 paper/*.aux

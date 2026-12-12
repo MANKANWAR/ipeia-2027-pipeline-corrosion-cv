@@ -161,6 +161,30 @@ class CorrFusionNet(nn.Module):
         return self.backbone(fused_rgb)
 
 
+class CorrFusionFormer(nn.Module):
+    """Physics-Informed 6-Channel Residual-Gated Vision Transformer (PhysicsChannelGate + SegFormer MiT-B1).
+
+    Unites local illumination-invariant glare/shadow rescue (PhysicsChannelGate)
+    with hierarchical self-attention for global lighting and cross-domain transfer.
+    """
+
+    def __init__(self, encoder_name: str = "mit_b1", encoder_weights: str | None = "imagenet") -> None:
+        super().__init__()
+        self.physics_gate = PhysicsChannelGate(hidden_channels=24)
+        self.backbone = smp.Segformer(
+            encoder_name=encoder_name,
+            encoder_weights=encoder_weights,
+            in_channels=3,
+            classes=3,
+        )
+        self.last_gate_map: torch.Tensor | None = None
+
+    def forward(self, x6: torch.Tensor) -> torch.Tensor:
+        fused_rgb, gate = self.physics_gate(x6)
+        self.last_gate_map = gate.detach()
+        return self.backbone(fused_rgb)
+
+
 def build_arch_model(arch: str, encoder_weights: str | None = "imagenet") -> nn.Module:
     """Instantiate any supported benchmark architecture."""
     if arch == "mobilenetv2_unet":
@@ -171,6 +195,8 @@ def build_arch_model(arch: str, encoder_weights: str | None = "imagenet") -> nn.
         return smp.DeepLabV3Plus(encoder_name="resnet34", encoder_weights=encoder_weights, in_channels=3, classes=3)
     if arch == "corrfusion_net":
         return CorrFusionNet(encoder_name="resnet34", encoder_weights=encoder_weights)
+    if arch == "corrfusion_former":
+        return CorrFusionFormer(encoder_name="mit_b1", encoder_weights=encoder_weights)
     if arch in ("dl_only", "hybrid"):
         return smp.Unet(encoder_name="resnet34", encoder_weights=encoder_weights, in_channels=3, classes=3)
     raise ValueError(f"Unknown architecture: {arch}")
@@ -178,11 +204,11 @@ def build_arch_model(arch: str, encoder_weights: str | None = "imagenet") -> nn.
 
 def get_optimizer_param_groups(model: nn.Module, arch: str, base_lr: float) -> list[dict[str, Any]]:
     """Build differential learning-rate parameter groups (gentle LR on pretrained encoder)."""
-    if arch == "corrfusion_net":
-        assert isinstance(model, CorrFusionNet)
+    if arch in ("corrfusion_net", "corrfusion_former"):
+        enc_scale = 0.25 if arch == "corrfusion_former" else 0.3
         return [
             {"params": model.physics_gate.parameters(), "lr": base_lr},
-            {"params": model.backbone.encoder.parameters(), "lr": base_lr * 0.3},
+            {"params": model.backbone.encoder.parameters(), "lr": base_lr * enc_scale},
             {"params": model.backbone.decoder.parameters(), "lr": base_lr},
             {"params": model.backbone.segmentation_head.parameters(), "lr": base_lr},
         ]
@@ -340,18 +366,26 @@ def evaluate_epoch(
     return total_loss / max(1, n_batches), metrics_from_confusion_matrix(cm, class_names)
 
 
-def train_architecture(cfg: dict[str, Any], arch: str, max_epochs: int = 30, patience: int = 8) -> dict[str, Any]:
+def train_architecture(
+    cfg: dict[str, Any],
+    arch: str,
+    max_epochs: int = 30,
+    patience: int = 8,
+    batch_size_override: int | None = None,
+    accum_steps: int = 1,
+) -> dict[str, Any]:
     seed = int(cfg["seed"])
     set_seed(seed)
     device = select_device()
-    use_physics_6ch = arch == "corrfusion_net"
+    use_physics_6ch = arch in ("corrfusion_net", "corrfusion_former")
     class_names = [cfg["classes"][i]["name"] for i in range(3)]
 
     splits = json.loads(Path(cfg["dataset"]["splits_path"]).read_text(encoding="utf-8"))
     train_ds = MultiArchCorrosionDataset(splits["splits"]["train"], cfg, use_physics_6ch=use_physics_6ch, train=True, seed=seed)
     val_ds = MultiArchCorrosionDataset(splits["splits"]["val"], cfg, use_physics_6ch=use_physics_6ch, train=False, seed=seed)
 
-    batch_size = int(cfg["deep_learning"]["batch_size"])
+    batch_size = int(batch_size_override or cfg["deep_learning"]["batch_size"])
+    accum_steps = max(1, int(accum_steps))
     base_lr = float(cfg["deep_learning"]["learning_rate"])
     weight_decay = float(cfg["deep_learning"]["weight_decay"])
 
@@ -391,21 +425,27 @@ def train_architecture(cfg: dict[str, Any], arch: str, max_epochs: int = 30, pat
         tr_loss_sum = 0.0
         n_batches = 0
 
-        for x, y in train_loader:
+        optimizer.zero_grad(set_to_none=True)
+        for step_idx, (x, y) in enumerate(train_loader, start=1):
             x = x.to(device)
             y = y.to(device)
-            optimizer.zero_grad(set_to_none=True)
             logits = model(x)
             loss = criterion(logits, y)
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=2.0)
-            optimizer.step()
+            (loss / accum_steps).backward()
+            if step_idx % accum_steps == 0 or step_idx == len(train_loader):
+                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=2.0)
+                optimizer.step()
+                optimizer.zero_grad(set_to_none=True)
             tr_loss_sum += float(loss.item())
             n_batches += 1
 
         scheduler.step()
+        if device.type == "mps":
+            torch.mps.empty_cache()
         tr_loss = tr_loss_sum / max(1, n_batches)
         val_loss, val_m = evaluate_epoch(model, val_loader, criterion, device, class_names)
+        if device.type == "mps":
+            torch.mps.empty_cache()
         val_miou = float(val_m["miou"])
         val_dice = float(val_m["macro_dice"])
         val_bin = float(val_m["binary_corrosion"]["iou"])
@@ -424,7 +464,8 @@ def train_architecture(cfg: dict[str, Any], arch: str, max_epochs: int = 30, pat
         )
         print(
             f"  Epoch {epoch:02d}/{max_epochs} | tr={tr_loss:.4f} | val={val_loss:.4f} | "
-            f"val_mIoU={val_miou:.4f} | val_Dice={val_dice:.4f} | val_BinIoU={val_bin:.4f} ({ep_sec:.1f}s)"
+            f"val_mIoU={val_miou:.4f} | val_Dice={val_dice:.4f} | val_BinIoU={val_bin:.4f} ({ep_sec:.1f}s)",
+            flush=True,
         )
 
         if val_miou > best_val_miou + 1e-4:
@@ -470,15 +511,24 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=Path("configs/default.yaml"))
     parser.add_argument(
         "--arch",
-        choices=["mobilenetv2_unet", "mit_b1_segformer", "resnet34_deeplabv3plus", "corrfusion_net"],
+        choices=["mobilenetv2_unet", "mit_b1_segformer", "resnet34_deeplabv3plus", "corrfusion_net", "corrfusion_former"],
         required=True,
     )
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--patience", type=int, default=8)
+    parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--accum-steps", type=int, default=1)
     args = parser.parse_args()
 
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
-    train_architecture(cfg, args.arch, max_epochs=args.epochs, patience=args.patience)
+    train_architecture(
+        cfg,
+        args.arch,
+        max_epochs=args.epochs,
+        patience=args.patience,
+        batch_size_override=args.batch_size,
+        accum_steps=args.accum_steps,
+    )
 
 
 if __name__ == "__main__":

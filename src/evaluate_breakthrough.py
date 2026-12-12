@@ -80,7 +80,7 @@ class GenericArchPipeline:
         self.device = device or select_device()
         self.image_size = int(cfg["image_size"])
         ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
-        self.use_physics_6ch = bool(ckpt.get("use_physics_6ch", arch == "corrfusion_net"))
+        self.use_physics_6ch = bool(ckpt.get("use_physics_6ch", arch in ("corrfusion_net", "corrfusion_former")))
         self.model = build_arch_model(arch, encoder_weights=None)
         self.model.load_state_dict(ckpt["model_state_dict"])
         self.model.to(self.device)
@@ -201,7 +201,8 @@ def plot_fig5_pareto_and_ablation(in_domain: dict[str, Any], out_path: Path) -> 
         ("dl_only", "ResNet34 U-Net (Raw)", "#2980b9", "o"),
         ("hybrid", "Hybrid (Uncond. CLAHE)", "#e67e22", "P"),
         ("adaptive_hybrid", "Adaptive Hybrid", "#27ae60", "X"),
-        ("corrfusion_net", "CorrFusion-Net (6-Ch)", "#c0392b", "*"),
+        ("corrfusion_net", "CorrFusion-Net (R34)", "#c0392b", "*"),
+        ("corrfusion_former", "CorrFusion-Former (MiT-B1)", "#111827", "*"),
     ]
 
     # Panel (a): Pareto scatter (Latency vs 3-Class mIoU, bubble size ~ params)
@@ -294,15 +295,15 @@ def plot_fig6_stress_and_crossdomain(
         ("mit_b1_segformer", "SegFormer MiT-B1", "#8e44ad", "-", "D"),
         ("dl_only", "ResNet34 U-Net (Raw)", "#2980b9", "-", "o"),
         ("hybrid", "Hybrid (Uncond.)", "#e67e22", "-.", "P"),
-        ("adaptive_hybrid", "Adaptive Hybrid", "#27ae60", "-", "X"),
-        ("corrfusion_net", "CorrFusion-Net (6-Ch)", "#c0392b", "-", "*"),
+        ("corrfusion_net", "CorrFusion-Net (R34)", "#c0392b", "-", "*"),
+        ("corrfusion_former", "CorrFusion-Former (MiT-B1)", "#111827", "-", "*"),
     ]
     cx = np.arange(len(conditions))
     for key, label, col, ls, mk in plot_models:
         if key not in stress_results:
             continue
         ys = [stress_results[key][c]["miou"] * 100.0 for c in conditions]
-        lw = 2.6 if key in ("corrfusion_net", "mit_b1_segformer") else 1.6
+        lw = 2.6 if key in ("corrfusion_net", "corrfusion_former", "mit_b1_segformer") else 1.5
         ms = 9 if mk == "*" else 6
         ax_st.plot(cx, ys, linestyle=ls, marker=mk, color=col, linewidth=lw, markersize=ms, label=label)
 
@@ -483,7 +484,7 @@ def main() -> None:
         device=device,
     )
     arch_pipes: dict[str, GenericArchPipeline] = {}
-    for arch in ("mobilenetv2_unet", "mit_b1_segformer", "resnet34_deeplabv3plus", "corrfusion_net"):
+    for arch in ("mobilenetv2_unet", "mit_b1_segformer", "resnet34_deeplabv3plus", "corrfusion_net", "corrfusion_former"):
         ckpt_p = Path(f"outputs/checkpoints/{arch}.pt")
         if ckpt_p.exists():
             arch_pipes[arch] = GenericArchPipeline(arch, ckpt_p, cfg, device=device)
@@ -497,6 +498,7 @@ def main() -> None:
     print("[step 1] Calibrating Adaptive Hybrid gate and Temperature Scaling strictly on val (n=66)...")
     val_diags, val_dl_probs, val_hy_probs, val_targets = [], [], [], []
     val_cf_logits = []
+    val_cff_logits = []
     for rec in val_records:
         bgr = cv2.imread(rec["image"], cv2.IMREAD_COLOR)
         gt = np.array(Image.open(rec["mask"]), dtype=np.uint8)
@@ -508,6 +510,8 @@ def main() -> None:
         val_targets.append(gt)
         if "corrfusion_net" in arch_pipes:
             val_cf_logits.append(arch_pipes["corrfusion_net"].predict_logits(bgr))
+        if "corrfusion_former" in arch_pipes:
+            val_cff_logits.append(arch_pipes["corrfusion_former"].predict_logits(bgr))
 
     gate_cal = calibrate_adaptive_gate_on_val(
         val_diags,
@@ -535,6 +539,10 @@ def main() -> None:
     if "corrfusion_net" in arch_pipes:
         cf_temp = fit_temperature_scaling(val_cf_logits, val_targets, seed=42)
         print(f"  [temp-val] CorrFusion-Net optimal temperature T = {cf_temp:.4f}")
+    cff_temp = 1.0
+    if "corrfusion_former" in arch_pipes:
+        cff_temp = fit_temperature_scaling(val_cff_logits, val_targets, seed=42)
+        print(f"  [temp-val] CorrFusion-Former optimal temperature T = {cff_temp:.4f}")
 
     # Unified callable registry: name -> (label, params_m, predict_fn(bgr)->mask)
     def make_eval_registry() -> list[tuple[str, str, float, Callable[[np.ndarray], np.ndarray]]]:
@@ -562,7 +570,10 @@ def main() -> None:
         ])
         if "corrfusion_net" in arch_pipes:
             p = arch_pipes["corrfusion_net"]
-            reg.append(("corrfusion_net", "CorrFusion-Net (Physics 6-Ch)", p.params / 1e6, lambda bgr, _p=p: _p.predict(bgr)[0]))
+            reg.append(("corrfusion_net", "CorrFusion-Net (R34 6-Ch)", p.params / 1e6, lambda bgr, _p=p: _p.predict(bgr)[0]))
+        if "corrfusion_former" in arch_pipes:
+            p = arch_pipes["corrfusion_former"]
+            reg.append(("corrfusion_former", "CorrFusion-Former (MiT-B1 6-Ch)", p.params / 1e6, lambda bgr, _p=p: _p.predict(bgr)[0]))
         return reg
 
     registry = make_eval_registry()
@@ -629,16 +640,21 @@ def main() -> None:
             f"R2={m['area_r2']:.4f} | UT_Safe={m['ut_non_undercall_pct']:.1f}% | {m['inference_time_ms_per_image']:.1f}ms"
         )
 
-    # Paired Wilcoxon tests comparing focal model (corrfusion_net if available, else dl_only) vs every baseline
-    focal_key = "corrfusion_net" if "corrfusion_net" in per_image_miou_map else "dl_only"
+    # Paired Wilcoxon tests comparing both corrfusion_net and corrfusion_former vs every baseline
+    focal_key = "corrfusion_former" if (
+        "corrfusion_former" in in_domain_results
+        and in_domain_results["corrfusion_former"]["miou"] >= in_domain_results.get("corrfusion_net", {}).get("miou", -1.0)
+    ) else ("corrfusion_net" if "corrfusion_net" in per_image_miou_map else "dl_only")
+
     wilcoxon_tests: dict[str, Any] = {}
-    for other_key in per_image_miou_map:
-        if other_key == focal_key:
-            continue
-        wilcoxon_tests[f"{focal_key}_vs_{other_key}"] = {
-            "miou": paired_wilcoxon_test(per_image_miou_map[focal_key], per_image_miou_map[other_key]),
-            "binary_dice": paired_wilcoxon_test(per_image_bdice_map[focal_key], per_image_bdice_map[other_key]),
-        }
+    for anchor_key in [k for k in ("corrfusion_net", "corrfusion_former") if k in per_image_miou_map]:
+        for other_key in per_image_miou_map:
+            if other_key == anchor_key:
+                continue
+            wilcoxon_tests[f"{anchor_key}_vs_{other_key}"] = {
+                "miou": paired_wilcoxon_test(per_image_miou_map[anchor_key], per_image_miou_map[other_key]),
+                "binary_dice": paired_wilcoxon_test(per_image_bdice_map[anchor_key], per_image_bdice_map[other_key]),
+            }
 
     # =========================================================================
     # STEP 3: ASME Sec. V Field Lighting Stress-Test Suite (5 conditions x 66 images)
@@ -668,7 +684,7 @@ def main() -> None:
                 "miou_retention_pct": round(100.0 * float(m["miou"]) / max(1e-6, clean_miou), 2),
             }
         print(f"  [stress:{cond:8s}] " + " | ".join(
-            f"{k}={stress_results[k][cond]['miou']:.4f}" for k in ("classical_cv", "dl_only", "hybrid", "adaptive_hybrid", "corrfusion_net") if k in stress_results
+            f"{k}={stress_results[k][cond]['miou']:.4f}" for k in ("classical_cv", "mit_b1_segformer", "dl_only", "corrfusion_net", "corrfusion_former") if k in stress_results
         ))
 
     # =========================================================================
@@ -724,27 +740,26 @@ def main() -> None:
     print("[step 5] Running Temperature Scaling ECE + 4-View TTA Epistemic Uncertainty & Risk-Coverage...")
     focal_pipe = arch_pipes[focal_key] if focal_key in arch_pipes else None
     assert focal_pipe is not None
+    focal_temp = cff_temp if focal_key == "corrfusion_former" else cf_temp
+    focal_display_name = "CorrFusion-Former (TTA)" if focal_key == "corrfusion_former" else "CorrFusion-Net (TTA)"
 
     raw_probs_list, cal_probs_list = [], []
     tta_preds, tta_uncs, tta_mis, tta_maps = [], [], [], []
 
     for bgr in test_bgrs:
         logits = focal_pipe.predict_logits(bgr)
-        # Uncalibrated probs
         sh = logits - np.max(logits, axis=0, keepdims=True)
         ex = np.exp(sh)
         raw_probs_list.append(ex / np.sum(ex, axis=0, keepdims=True))
 
-        # Calibrated probs (T = cf_temp)
-        sh_t = (logits / cf_temp) - np.max(logits / cf_temp, axis=0, keepdims=True)
+        sh_t = (logits / focal_temp) - np.max(logits / focal_temp, axis=0, keepdims=True)
         ex_t = np.exp(sh_t)
         cal_probs_list.append(ex_t / np.sum(ex_t, axis=0, keepdims=True))
 
-        # 4-View TTA epistemic uncertainty
         tta_out = predict_with_tta_uncertainty(
             focal_pipe.model,
             bgr,
-            temperature=cf_temp,
+            temperature=focal_temp,
             input_builder=focal_pipe.build_input_tensor,
             device=device,
             color_order="bgr",
@@ -757,7 +772,6 @@ def main() -> None:
     ece_before = compute_ece(raw_probs_list, test_gts, n_bins=15)
     ece_after = compute_ece(cal_probs_list, test_gts, n_bins=15)
 
-    # TTA segmentation metrics
     tta_cm = compute_confusion_matrix(tta_preds, test_gts, num_classes=3)
     tta_m = metrics_from_confusion_matrix(tta_cm, class_names)
     tta_img_mious, _ = per_image_miou_and_bin_dice(tta_preds, test_gts)
@@ -771,10 +785,10 @@ def main() -> None:
         abstention_rates=(0.0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30),
     )
     print(
-        f"  [calibration] ECE: {ece_before['ece']:.4f} -> {ece_after['ece']:.4f} (T={cf_temp:.3f}) | "
-        f"CorrFusion+TTA mIoU={tta_m['miou']:.4f}, MacroDice={tta_m['macro_dice']:.4f}, "
+        f"  [calibration:{focal_key}] ECE: {ece_before['ece']:.4f} -> {ece_after['ece']:.4f} (T={focal_temp:.3f}) | "
+        f"TTA mIoU={tta_m['miou']:.4f}, MacroDice={tta_m['macro_dice']:.4f}, "
         f"UT_Safe@100%={rc_curve['retained_non_undercall_safety_pct'][0]:.1f}% -> "
-        f"UT_Safe@80%={rc_curve['retained_non_undercall_safety_pct'][4]:.1f}%"
+        f"UT_Safe@89%={rc_curve['retained_non_undercall_safety_pct'][2]:.1f}%"
     )
 
     # =========================================================================
@@ -810,7 +824,7 @@ def main() -> None:
         lighting_diag=rep_diag,
         out_path=Path("outputs/figures/fig8_api570_inspection_sheet.png"),
         sample_id=rep_rec["id"],
-        model_name="CorrFusion-Net (TTA)",
+        model_name=focal_display_name,
     )
 
     # Pick a high-uncertainty representative image for Fig 7 Panel (c)
@@ -842,7 +856,10 @@ def main() -> None:
         "num_test_images": len(test_records),
         "num_ostrava_external_images": len(ostrava_results[focal_key]["per_image_dices"]) if ostrava_results else 0,
         "adaptive_gate_params": gate_cal,
+        "focal_model_key": focal_key,
         "corrfusion_temperature": round(cf_temp, 6),
+        "corrfusion_former_temperature": round(cff_temp, 6),
+        "focal_temperature": round(focal_temp, 6),
         "in_domain": _clean_json(in_domain_results),
         "corrfusion_tta_in_domain": {
             "miou": round(float(tta_m["miou"]), 6),
@@ -944,7 +961,7 @@ def main() -> None:
     # Generate 300 DPI Breakthrough Figures 5..7 (Fig 8 already generated above!)
     plot_fig5_pareto_and_ablation(in_domain_results, Path("outputs/figures/fig5_architecture_pareto_and_ablation.png"))
     plot_fig6_stress_and_crossdomain(stress_results, ostrava_results, ostrava_visual_samples, Path("outputs/figures/fig6_lighting_stress_and_crossdomain.png"))
-    plot_fig7_uncertainty_and_risk_coverage(ece_before, ece_after, cf_temp, rc_curve, example_unc, Path("outputs/figures/fig7_uncertainty_and_risk_coverage.png"))
+    plot_fig7_uncertainty_and_risk_coverage(ece_before, ece_after, focal_temp, rc_curve, example_unc, Path("outputs/figures/fig7_uncertainty_and_risk_coverage.png"))
 
     print("\n[DONE] Breakthrough evaluation complete! Saved metrics_v2.json, 4 CSV tables, and 300 DPI fig5..fig8.")
 

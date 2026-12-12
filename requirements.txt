@@ -16,3 +16,6 @@ tqdm>=4.66
 requests>=2.31
 nbformat>=5.10
 ipykernel>=6.29
+onnx>=1.16
+onnxscript>=0.1
+onnxruntime>=1.19
