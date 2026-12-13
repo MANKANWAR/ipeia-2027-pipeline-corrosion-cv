@@ -1,0 +1,26 @@
+Metric,Contrast,Model_A,Model_B,Mean_Diff,Diff_95CI,p_raw,p_holm,Sig_Holm_05
+clean_miou,gate_only_vs_base,corrfusion_net_noaug,resnet34_noaug,+0.0015,"[-0.0086, +0.0117]",0.8305,1,False
+clean_miou,aug_only_vs_base,resnet34_physaug,resnet34_noaug,+0.0026,"[-0.0111, +0.0179]",0.2728,1,False
+clean_miou,gate_plus_aug_vs_aug_only,corrfusion_net_physaug,resnet34_physaug,+0.0002,"[-0.0122, +0.0117]",0.6493,1,False
+clean_miou,gate_plus_aug_vs_gate_only,corrfusion_net_physaug,corrfusion_net_noaug,+0.0014,"[-0.0088, +0.0118]",0.7584,1,False
+clean_miou,gate_plus_aug_vs_base,corrfusion_net_physaug,resnet34_noaug,+0.0029,"[-0.0079, +0.0155]",0.8725,1,False
+in_family_miou,gate_only_vs_base,corrfusion_net_noaug,resnet34_noaug,-0.0042,"[-0.0116, +0.0027]",0.1505,0.4515,False
+in_family_miou,aug_only_vs_base,resnet34_physaug,resnet34_noaug,-0.0030,"[-0.0111, +0.0047]",0.4743,0.5001,False
+in_family_miou,gate_plus_aug_vs_aug_only,corrfusion_net_physaug,resnet34_physaug,+0.0096,"[+0.0021, +0.0174]",0.03574,0.143,False
+in_family_miou,gate_plus_aug_vs_gate_only,corrfusion_net_physaug,corrfusion_net_noaug,+0.0108,"[+0.0031, +0.0188]",0.01335,0.06673,False
+in_family_miou,gate_plus_aug_vs_base,corrfusion_net_physaug,resnet34_noaug,+0.0066,"[-0.0013, +0.0145]",0.25,0.5001,False
+combined_miou,gate_only_vs_base,corrfusion_net_noaug,resnet34_noaug,+0.0031,"[-0.0066, +0.0133]",0.7788,1,False
+combined_miou,aug_only_vs_base,resnet34_physaug,resnet34_noaug,-0.0060,"[-0.0186, +0.0065]",0.7942,1,False
+combined_miou,gate_plus_aug_vs_aug_only,corrfusion_net_physaug,resnet34_physaug,+0.0167,"[+0.0030, +0.0314]",0.02975,0.119,False
+combined_miou,gate_plus_aug_vs_gate_only,corrfusion_net_physaug,corrfusion_net_noaug,+0.0077,"[-0.0034, +0.0188]",0.2063,0.6188,False
+combined_miou,gate_plus_aug_vs_base,corrfusion_net_physaug,resnet34_noaug,+0.0108,"[+0.0008, +0.0205]",0.01925,0.09626,False
+oof_miou,gate_only_vs_base,corrfusion_net_noaug,resnet34_noaug,+0.0000,"[-0.0070, +0.0069]",0.9254,1,False
+oof_miou,aug_only_vs_base,resnet34_physaug,resnet34_noaug,+0.0023,"[-0.0046, +0.0088]",0.3631,1,False
+oof_miou,gate_plus_aug_vs_aug_only,corrfusion_net_physaug,resnet34_physaug,+0.0025,"[-0.0039, +0.0089]",0.3738,1,False
+oof_miou,gate_plus_aug_vs_gate_only,corrfusion_net_physaug,corrfusion_net_noaug,+0.0047,"[-0.0019, +0.0118]",0.2968,1,False
+oof_miou,gate_plus_aug_vs_base,corrfusion_net_physaug,resnet34_noaug,+0.0048,"[-0.0020, +0.0115]",0.1394,0.6971,False
+ostrava_dice,gate_only_vs_base,corrfusion_net_noaug,resnet34_noaug,-0.0097,"[-0.0219, +0.0013]",0.04325,0.2163,False
+ostrava_dice,aug_only_vs_base,resnet34_physaug,resnet34_noaug,+0.0010,"[-0.0143, +0.0170]",0.6607,1,False
+ostrava_dice,gate_plus_aug_vs_aug_only,corrfusion_net_physaug,resnet34_physaug,+0.0027,"[-0.0115, +0.0183]",0.6319,1,False
+ostrava_dice,gate_plus_aug_vs_gate_only,corrfusion_net_physaug,corrfusion_net_noaug,+0.0135,"[-0.0011, +0.0290]",0.3956,1,False
+ostrava_dice,gate_plus_aug_vs_base,corrfusion_net_physaug,resnet34_noaug,+0.0037,"[-0.0135, +0.0207]",0.424,1,False
