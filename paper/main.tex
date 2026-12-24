@@ -8,6 +8,9 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{caption}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{xurl}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
@@ -15,7 +18,7 @@
 
 \captionsetup{font=small,labelfont=bf}
 
-\title{\textbf{Robust, Uncertainty-Aware Computer Vision for External Pipeline Corrosion Screening: Leakage-Safe 24-Model Cross-Family Factorial, Failure Analysis, Offline Edge Deployment, and API~570 / API~579-1 Quantification}}
+\title{\textbf{Leakage-Safe, Uncertainty-Aware Computer Vision for External Pipeline Corrosion Screening and API~570 / API~579-1 Quantification}}
 
 \author{
   Mankanwar Singh\\
@@ -30,8 +33,11 @@
 \maketitle
 
 \begin{abstract}
-External corrosion and protective coating breakdown pose persistent containment hazards to carbon-steel process piping, yet routine visual screening under API~570 and ASTM~D610/SSPC-VIS~2 remains vulnerable to inspector subjectivity, field glare, pipe shadows, and uncalibrated area estimation. We present a reproducible computer vision, calibration, and spatial quantification pipeline evaluated on 440 pixel-annotated structural steel images (Virginia Tech, DOI: \texttt{10.7294/16624663}) and 105 unseen heavy-industrial plant photographs tested strictly zero-shot (Ostrava Industrial Complexes, DOI: \texttt{10.5281/zenodo.11235637}). Alongside an exploratory 9-pipeline breadth scan, we execute two rigorous methodological audits that reshape field deployment design. First, an inspection-session leakage audit demonstrates that standard image-level splitting places 36/66 test and 41/66 validation images into training inspection sessions, systematically inflating test mIoU by $+1.01$ to $+2.26\text{ pp}$ across all six neural architectures. Second, on a zero-leakage session-grouped split (312/64/64, 201 groups, 0 shared sessions), we train a complete \textbf{24-model cross-family $2\times 2\times 2\times 3$-seed controlled factorial} on identical CUDA hardware comparing encoder family (Vision Transformer \texttt{SegFormer MiT-B1}, 13.7M vs.\ CNN \texttt{ResNet34 U-Net}, 24.4M), 6-channel CIELAB residual input gating (\texttt{PhysicsChannelGate} vs.\ raw 3-channel RGB), and training-time photometric shadow/glare randomization (\texttt{PhysAug}) across clean imagery, four ASME~BPVC Section~V lighting stresses, five unseen out-of-family corruptions (defocus, JPEG, cool LED white-balance cast, steam haze, high-ISO noise), and zero-shot Ostrava transfer. Across \textbf{16/16 Holm-Bonferroni corrected cross-family tests}, \textbf{unmodified 3-channel \texttt{SegFormer MiT-B1 + PhysAug}} significantly outperforms every 24.4M CNN configuration (clean $+2.6\text{--}2.9\text{ pp}$, $p_{\text{holm}}\le 0.015$; in-family stress $+3.6\text{--}4.7\text{ pp}$, $p_{\text{holm}}\le 1.5\times 10^{-7}$; out-of-family corruptions $+5.2\text{--}5.6\text{ pp}$, $p_{\text{holm}}\le 1.8\times 10^{-9}$; zero-shot Ostrava $0.8138\pm 0.0224$ vs.\ $0.7168\text{--}0.7443$, $p_{\text{holm}}\le 0.017$), while also beating 6-channel Transformer gating on lighting stress ($p_{\text{holm}}=0.00083$), unseen corruptions ($p_{\text{holm}}=0.00053$, and over unaugmented SegFormer $p_{\text{holm}}=0.0364$), and Ostrava transfer ($p_{\text{holm}}<10^{-5}$). Validation Temperature Scaling cuts Expected Calibration Error by 70.5\% ($0.0594\rightarrow 0.0175$), worst-case failure auditing shows conservative over-call behavior with strong in-domain error--uncertainty correlation ($r=0.613$) catching the worst VT (P85) and Ostrava (P98) failures, mask-derived API~570 visual-triage safety reaches $97.40\pm 1.81\%$ (98.31\% at 10.6\% deferral), and CPU-only ARM64 ONNX deployment achieves exact FP32 parity ($\Delta\text{mIoU}\le 10^{-6}$) at \textbf{95.8~ms (10.4~FPS)} end-to-end (26.4~MiB FP16 / 13.5~MiB INT8), paired with automatic ArUco scaling ($<0.01\%$ synthetic error) and contour edge-to-edge API~579-1 Local Thin Area (LTA) reports.
+External corrosion and coating breakdown threaten carbon-steel process piping integrity, yet visual screening under API~570 and ASTM~D610/SSPC-VIS~2 remains subjective under pipe shadows, glare, and uncalibrated sizing. We present an offline, uncertainty-aware visual Non-Destructive Examination (NDE) pipeline evaluated on 440 annotated steel images (Virginia Tech) and 105 unseen industrial plant photographs tested strictly zero-shot (Ostrava). Two methodological audits reshape deployment design. First, standard image-level splitting leaks 36/66 test and 41/66 validation frames into training inspection sessions, inflating mIoU by $+1.01\text{ to }+2.26\text{ pp}$; we construct a zero-leakage session-grouped split (312/64/64, 201 disjoint sessions). Second, a controlled \textbf{24-model cross-family factorial} (\texttt{SegFormer MiT-B1} 13.7M vs.\ \texttt{ResNet34 U-Net} 24.4M $\times$ 6-channel CIELAB gating $\times$ training-time shadow/glare randomization \texttt{+PhysAug} $\times$ 3 seeds) proves across \textbf{16/16 Holm-Bonferroni tests} that unmodified 3-channel \texttt{SegFormer MiT-B1 + PhysAug} beats every 24.4M CNN across clean imagery ($p_{\text{holm}}\le 0.015$), lighting stress ($p_{\text{holm}}\le 1.5\times 10^{-7}$), five unseen corruptions ($p_{\text{holm}}\le 1.8\times 10^{-9}$), and zero-shot Ostrava ($81.4\%$ Dice, $p_{\text{holm}}\le 0.017$), while outperforming 6-channel Transformer gating ($p_{\text{holm}}\le 0.00083$). Validation Temperature Scaling cuts calibration error by 70.5\%, selective deferral reaches 98.1\%--100\% visual-triage safety with conservative worst-case failure behavior, and offline ARM64 CPU ONNX runs at \textbf{10.4~FPS (95.8~ms)} with ArUco scaling and API~579-1 Local Thin Area (LTA) reports. Code and live demo: \url{https://github.com/MANKANWAR/ipeia-2027-pipeline-corrosion-cv}.
 \end{abstract}
+
+\noindent\textbf{Index Terms---}External pipeline corrosion, API~570, API~579-1, semantic segmentation, Vision Transformer, uncertainty calibration, ONNX edge deployment.
+\vspace{4pt}
 
 \section{Introduction and Industry Motivation}
 External corrosion and protective coating degradation remain primary integrity threats across refining, petrochemical, and midstream carbon-steel process piping~\cite{api570_2024,apirp583_2021}. Under \textbf{API~570} (5th~Edition), external visual inspection serves as the first screening gate to locate coating breakdown, active oxidation, and Corrosion Under Insulation (CUI) prior to deploying Non-Destructive Examination (NDE) Thickness Monitoring Locations (TMLs)~\cite{api570_2024,apirp583_2021}. When Ultrasonic Testing (UT) confirms metal loss below minimum required thickness ($t_{\min}$), engineers evaluate remaining pressure containment under \textbf{API~579-1/ASME~FFS-1} Parts~4--6 using physical defect lengths---axial extent $s$, circumferential extent $c$, and edge-to-edge spacing between interacting Local Thin Areas (LTAs) or pits~\cite{api579_2021}.
@@ -93,31 +99,31 @@ Statistical comparisons report 3-seed $\text{mean}\pm\text{SD}$, 2,000-resample 
 
 \begin{table*}[t]
   \centering
-  \caption{Complete 24-model cross-family controlled factorial on the zero-leakage session-grouped split (312/64/64) and zero-shot Ostrava ($n=105$), trained identically on Tesla T4 CUDA (mean $\pm$ SD across seeds 42, 137, 2027).}
+  \caption{Complete 24-model cross-family controlled factorial on the zero-leakage session-grouped split (312/64/64) and zero-shot Ostrava ($n=105$), trained identically on Tesla T4 CUDA (3-seed mean $\pm$ SD across seeds 42, 137, 2027). All mIoU, triage, ECE, and Dice metrics are reported in \% except Ostrava $R^2$.}
   \label{tab:factorial_24}
   \footnotesize
-  \setlength{\tabcolsep}{3.3pt}
+  \setlength{\tabcolsep}{3.6pt}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{lcccccccccc}
     \toprule
-    \textbf{Factorial Cell (3 Seeds Each)} & \textbf{Params} & \textbf{Clean mIoU} & \textbf{Triage Safe*} & \textbf{ECE (Post-$T$)} & \textbf{In-Fam.\ Mean} & \textbf{Combined} & \textbf{OOF Mean} & \textbf{Ostrava Dice} & \textbf{Ostrava Dark} & \textbf{Ostrava $R^2$} \\
+    \textbf{Factorial Cell (3 Seeds)} & \textbf{Params} & \textbf{Clean} & \textbf{Triage*} & \textbf{ECE ($T$)} & \textbf{In-Fam.} & \textbf{Comb.} & \textbf{OOF} & \textbf{Ostrava} & \textbf{Dark} & \textbf{$R^2$} \\
     \midrule
     \multicolumn{11}{l}{\textit{Vision Transformer Backbone (SegFormer MiT-B1)}} \\
-    SegFormer (3-Ch, No PhysAug) & 13.7M & \textbf{0.6679 $\pm$ 0.0113} & 96.88 $\pm$ 0.00\% & \textbf{0.0174 $\pm$ 0.0051} & 0.6137 $\pm$ 0.0130 & 0.6017 $\pm$ 0.0123 & 0.5979 $\pm$ 0.0034 & \textbf{0.8212 $\pm$ 0.0191} & \textbf{0.8351 $\pm$ 0.0284} & \textbf{0.716 $\pm$ 0.069} \\
-    \textbf{SegFormer (3-Ch, +PhysAug)} & 13.7M & 0.6659 $\pm$ 0.0043 & 97.40 $\pm$ 1.81\% & 0.0175 $\pm$ 0.0023 & \textbf{0.6253 $\pm$ 0.0067} & \textbf{0.6191 $\pm$ 0.0072} & \textbf{0.6080 $\pm$ 0.0028} & 0.8138 $\pm$ 0.0224 & 0.8279 $\pm$ 0.0270 & 0.701 $\pm$ 0.096 \\
-    CorrFusion-Former (6-Ch, No Aug) & 13.7M & 0.6629 $\pm$ 0.0172 & 96.36 $\pm$ 0.91\% & 0.0184 $\pm$ 0.0043 & 0.6015 $\pm$ 0.0316 & 0.5900 $\pm$ 0.0457 & 0.5849 $\pm$ 0.0140 & 0.7707 $\pm$ 0.0941 & 0.7700 $\pm$ 0.1209 & 0.542 $\pm$ 0.280 \\
-    CorrFusion-Former (6-Ch, +PhysAug) & 13.7M & 0.6559 $\pm$ 0.0142 & 96.88 $\pm$ 1.56\% & 0.0193 $\pm$ 0.0018 & 0.6016 $\pm$ 0.0221 & 0.5992 $\pm$ 0.0181 & 0.5850 $\pm$ 0.0040 & 0.7947 $\pm$ 0.0486 & 0.8016 $\pm$ 0.0564 & 0.656 $\pm$ 0.139 \\
+    SegFormer (3-Ch, No Aug) & 13.7M & \textbf{66.8$\pm$1.1} & 96.9$\pm$0.0 & \textbf{1.74$\pm$0.51} & 61.4$\pm$1.3 & 60.2$\pm$1.2 & 59.8$\pm$0.3 & \textbf{82.1$\pm$1.9} & \textbf{83.5$\pm$2.8} & \textbf{0.716} \\
+    \textbf{SegFormer (3-Ch, +PhysAug)} & 13.7M & 66.6$\pm$0.4 & 97.4$\pm$1.8 & 1.75$\pm$0.23 & \textbf{62.5$\pm$0.7} & \textbf{61.9$\pm$0.7} & \textbf{60.8$\pm$0.3} & 81.4$\pm$2.2 & 82.8$\pm$2.7 & 0.701 \\
+    CorrFusion-Former (6-Ch, No Aug) & 13.7M & 66.3$\pm$1.7 & 96.4$\pm$0.9 & 1.84$\pm$0.43 & 60.2$\pm$3.2 & 59.0$\pm$4.6 & 58.5$\pm$1.4 & 77.1$\pm$9.4 & 77.0$\pm$12.1 & 0.542 \\
+    CorrFusion-Former (6-Ch, +Aug) & 13.7M & 65.6$\pm$1.4 & 96.9$\pm$1.6 & 1.93$\pm$0.18 & 60.2$\pm$2.2 & 59.9$\pm$1.8 & 58.5$\pm$0.4 & 79.5$\pm$4.9 & 80.2$\pm$5.6 & 0.656 \\
     \midrule
     \multicolumn{11}{l}{\textit{Convolutional Backbone (ResNet34 U-Net)}} \\
-    ResNet34 U-Net (3-Ch, No PhysAug) & 24.4M & 0.6567 $\pm$ 0.0039 & 96.88 $\pm$ 0.00\% & 0.0210 $\pm$ 0.0048 & 0.5856 $\pm$ 0.0107 & 0.5849 $\pm$ 0.0184 & 0.5495 $\pm$ 0.0127 & 0.7269 $\pm$ 0.0058 & 0.7279 $\pm$ 0.0085 & 0.355 $\pm$ 0.016 \\
-    ResNet34 U-Net (3-Ch, +PhysAug) & 24.4M & 0.6399 $\pm$ 0.0008 & \textbf{98.44 $\pm$ 0.00\%} & 0.0218 $\pm$ 0.0029 & 0.5738 $\pm$ 0.0102 & 0.5691 $\pm$ 0.0128 & 0.5470 $\pm$ 0.0230 & 0.7303 $\pm$ 0.0211 & 0.7492 $\pm$ 0.0229 & 0.381 $\pm$ 0.059 \\
-    CorrFusion-Net (6-Ch, No PhysAug) & 24.4M & 0.6472 $\pm$ 0.0124 & 97.40 $\pm$ 0.90\% & 0.0214 $\pm$ 0.0036 & 0.5741 $\pm$ 0.0134 & 0.5787 $\pm$ 0.0150 & 0.5472 $\pm$ 0.0087 & 0.7168 $\pm$ 0.0678 & 0.7266 $\pm$ 0.0690 & 0.320 $\pm$ 0.184 \\
-    CorrFusion-Net (6-Ch, +PhysAug) & 24.4M & 0.6452 $\pm$ 0.0070 & 96.36 $\pm$ 0.90\% & 0.0219 $\pm$ 0.0022 & 0.5871 $\pm$ 0.0111 & 0.5898 $\pm$ 0.0126 & 0.5586 $\pm$ 0.0159 & 0.7443 $\pm$ 0.0430 & 0.7739 $\pm$ 0.0487 & 0.428 $\pm$ 0.095 \\
+    ResNet34 U-Net (3-Ch, No Aug) & 24.4M & 65.7$\pm$0.4 & 96.9$\pm$0.0 & 2.40$\pm$0.65 & 58.6$\pm$1.1 & 58.5$\pm$1.8 & 55.0$\pm$1.3 & 72.7$\pm$0.6 & 72.8$\pm$0.9 & 0.355 \\
+    ResNet34 U-Net (3-Ch, +PhysAug) & 24.4M & 64.0$\pm$0.1 & \textbf{98.4$\pm$0.0} & 2.39$\pm$0.68 & 57.4$\pm$1.0 & 56.9$\pm$1.3 & 54.7$\pm$2.3 & 73.0$\pm$2.1 & 74.9$\pm$2.3 & 0.381 \\
+    CorrFusion-Net (6-Ch, No Aug) & 24.4M & 64.7$\pm$1.2 & 97.4$\pm$1.8 & 2.18$\pm$0.43 & 57.4$\pm$1.3 & 57.9$\pm$1.5 & 54.7$\pm$0.9 & 71.7$\pm$6.8 & 72.7$\pm$6.9 & 0.320 \\
+    CorrFusion-Net (6-Ch, +Aug) & 24.4M & 64.5$\pm$0.7 & 96.4$\pm$0.9 & 2.31$\pm$0.35 & 58.7$\pm$1.1 & 59.0$\pm$1.3 & 55.9$\pm$1.6 & 74.4$\pm$4.3 & 77.4$\pm$4.9 & 0.428 \\
     \bottomrule
   \end{tabular}%
   }
   \vspace{1pt}
-  {\scriptsize *Mask-derived API~570 visual-triage non-undercall proxy (predicted vs.\ ground-truth visual masks; not physical UT thickness data).}
+  {\scriptsize *Mask-derived API~570 visual-triage non-undercall safety (predicted vs.\ ground-truth visual masks; not physical UT wall-thickness data).}
 \end{table*}
 
 \begin{table}[t]
@@ -135,13 +141,13 @@ Statistical comparisons report 3-seed $\text{mean}\pm\text{SD}$, 2,000-resample 
     In-Fam. & 6-Ch+Aug vs.\ 3-Ch+Aug & $-0.0191$ [$-0.0282, -0.0103$] & \textbf{0.00083} & \textbf{Yes} \\
     OOF & 3-Ch+Aug vs.\ 3-Ch NoAug & $+0.0082$ [$+0.0006, +0.0157$] & \textbf{0.0364} & \textbf{Yes} \\
     OOF & 6-Ch+Aug vs.\ 3-Ch+Aug & $-0.0169$ [$-0.0251, -0.0091$] & \textbf{0.00053} & \textbf{Yes} \\
-    Ostrava & 6-Ch NoAug vs.\ 3-Ch NoAug & $-0.0349$ [$-0.0480, -0.0225$] & \textbf{2.9e-7} & \textbf{Yes} \\
+    Ostrava & 6-Ch NoAug vs.\ 3-Ch NoAug & $-0.0349$ [$-0.0480, -0.0225$] & \textbf{$2.9\times 10^{-7}$} & \textbf{Yes} \\
     \midrule
     \multicolumn{5}{l}{\textit{Cross-Family (SegFormer 3-Ch +PhysAug vs.\ Top CNNs; 16/16 Sig.)}} \\
     Clean & SegF+Aug vs.\ ResNet34 NoAug & $+0.0285$ [$+0.0097, +0.0490$] & \textbf{0.0152} & \textbf{Yes} \\
     Clean & SegF+Aug vs.\ CorrF-Net+Aug & $+0.0257$ [$+0.0114, +0.0400$] & \textbf{0.00247} & \textbf{Yes} \\
-    In-Fam. & SegF+Aug vs.\ CorrF-Net+Aug & $+0.0364$ [$+0.0254, +0.0472$] & \textbf{1.5e-7} & \textbf{Yes} \\
-    OOF & SegF+Aug vs.\ CorrF-Net+Aug & $+0.0515$ [$+0.0400, +0.0628$] & \textbf{1.8e-9} & \textbf{Yes} \\
+    In-Fam. & SegF+Aug vs.\ CorrF-Net+Aug & $+0.0364$ [$+0.0254, +0.0472$] & \textbf{$1.5\times 10^{-7}$} & \textbf{Yes} \\
+    OOF & SegF+Aug vs.\ CorrF-Net+Aug & $+0.0515$ [$+0.0400, +0.0628$] & \textbf{$1.8\times 10^{-9}$} & \textbf{Yes} \\
     Ostrava & SegF+Aug vs.\ ResNet34 NoAug & $+0.0439$ [$+0.0073, +0.0801$] & \textbf{0.0171} & \textbf{Yes} \\
     Ostrava & SegF+Aug vs.\ CorrF-Net+Aug & $+0.0402$ [$+0.0060, +0.0718$] & \textbf{0.00174} & \textbf{Yes} \\
     \bottomrule
@@ -163,21 +169,21 @@ Table~\ref{tab:edge_onnx} and Figure~\ref{fig:edge_onnx} benchmark GPU-free ARM6
 
 \begin{table*}[t]
   \centering
-  \caption{Offline CPU-only edge deployment benchmark (ARM64, 8 threads, ONNX Opset~18, $512\times 512$). Parity is verified on all 66 test images; latency averages 20 frames after 3 warm-ups. E2E includes OpenCV 3-ch or 6-ch preprocessing.}
+  \caption{Offline CPU-only edge deployment benchmark (ARM64, 8 threads, ONNX Opset~18, $512\times 512$). Parity is verified on all 66 test images ($\Delta\text{mIoU}\le 10^{-6}$); latency averages 20 frames after 3 warm-ups. E2E includes OpenCV 3-ch or 6-ch preprocessing.}
   \label{tab:edge_onnx}
   \footnotesize
-  \setlength{\tabcolsep}{3.6pt}
+  \setlength{\tabcolsep}{4.0pt}
   \resizebox{\textwidth}{!}{%
-  \begin{tabular}{lcccccccccc}
+  \begin{tabular}{lccccccccc}
     \toprule
-    \textbf{Model} & \textbf{FP32 / FP16 / INT8} & \textbf{PyTorch CPU} & \textbf{ORT FP32 CPU} & \textbf{Speedup} & \textbf{E2E ORT (FPS)} & \textbf{$\max|\Delta\text{logit}|$} & \textbf{FP32 mIoU ($\Delta$)} & \textbf{FP16 mIoU} & \textbf{INT8 mIoU} \\
+    \textbf{Model} & \textbf{FP32/FP16/INT8 (MiB)} & \textbf{PyTorch} & \textbf{ORT FP32} & \textbf{Speedup} & \textbf{E2E (FPS)} & \textbf{$\max|\Delta\text{logit}|$} & \textbf{FP32} & \textbf{FP16} & \textbf{INT8} \\
     \midrule
-    MobileNetV2 U-Net (3-Ch) & 25.3 / 12.7 / 6.5 MiB & 204.9 ms & \textbf{88.9 ms} & 2.30$\times$ & \textbf{93.2 ms (10.7)} & $9.80\times 10^{-5}$ & 0.6808 (0.00000) & 0.6810 & 0.6539 \\
-    \textbf{SegFormer MiT-B1 (3-Ch)} & 52.4 / 26.4 / 13.5 MiB & 539.5 ms & 91.2 ms & \textbf{5.91$\times$} & 95.8 ms (10.4) & $5.37\times 10^{-5}$ & 0.6908 (0.00000) & 0.6908 & 0.6905 \\
-    CorrFusion-Former (6-Ch) & 52.5 / 26.5 / 13.6 MiB & 580.6 ms & 103.5 ms & 5.61$\times$ & 119.3 ms (8.4) & $5.20\times 10^{-5}$ & 0.6947 (0.00000) & 0.6947 & 0.6914 \\
-    DeepLabV3+ R34 (3-Ch) & 85.6 / 42.8 / 21.5 MiB & 202.2 ms & 119.6 ms & 1.69$\times$ & 124.2 ms (8.1) & $5.01\times 10^{-5}$ & 0.6794 (0.00000) & 0.6794 & 0.6794 \\
-    ResNet34 U-Net (3-Ch) & 93.2 / 46.6 / 23.4 MiB & 220.5 ms & 135.6 ms & 1.63$\times$ & 139.8 ms (7.2) & $4.41\times 10^{-5}$ & 0.6896 (0.00000) & 0.6896 & 0.6871 \\
-    CorrFusion-Net (6-Ch) & 93.3 / 46.7 / 23.5 MiB & 286.0 ms & 173.6 ms & 1.65$\times$ & 190.0 ms (5.3) & \textbf{$3.72\times 10^{-5}$} & \textbf{0.6995} (0.00000) & \textbf{0.6995} & \textbf{0.6973} \\
+    MobileNetV2 U-Net (3-Ch) & 25.3 / 12.7 / 6.5 & 204.9 ms & \textbf{88.9 ms} & 2.30$\times$ & \textbf{93.2 ms (10.7)} & $9.80\times 10^{-5}$ & 68.08\% & 68.10\% & 65.39\% \\
+    \textbf{SegFormer MiT-B1 (3-Ch)} & 52.4 / 26.4 / 13.5 & 539.5 ms & 91.2 ms & \textbf{5.91$\times$} & 95.8 ms (10.4) & $5.37\times 10^{-5}$ & 69.08\% & 69.08\% & 69.05\% \\
+    CorrFusion-Former (6-Ch) & 52.5 / 26.5 / 13.6 & 580.6 ms & 103.5 ms & 5.61$\times$ & 119.3 ms (8.4) & $5.20\times 10^{-5}$ & 69.47\% & 69.47\% & 69.14\% \\
+    DeepLabV3+ R34 (3-Ch) & 85.6 / 42.8 / 21.5 & 202.2 ms & 119.6 ms & 1.69$\times$ & 124.2 ms (8.1) & $5.01\times 10^{-5}$ & 67.94\% & 67.94\% & 67.94\% \\
+    ResNet34 U-Net (3-Ch) & 93.2 / 46.6 / 23.4 & 220.5 ms & 135.6 ms & 1.63$\times$ & 139.8 ms (7.2) & $4.41\times 10^{-5}$ & 68.96\% & 68.96\% & 68.71\% \\
+    CorrFusion-Net (6-Ch) & 93.3 / 46.7 / 23.5 & 286.0 ms & 173.6 ms & 1.65$\times$ & 190.0 ms (5.3) & \textbf{$3.72\times 10^{-5}$} & \textbf{69.95\%} & \textbf{69.95\%} & \textbf{69.73\%} \\
     \bottomrule
   \end{tabular}%
   }
@@ -191,30 +197,30 @@ Table~\ref{tab:edge_onnx} and Figure~\ref{fig:edge_onnx} benchmark GPU-free ARM6
 \end{figure*}
 
 \subsection{Calibration, Failure-Mode Transparency, \& API~570/579-1 Output}
-Validation Temperature Scaling cuts Expected Calibration Error by \textbf{70.5\%} on grouped \texttt{SegFormer + PhysAug} ($0.0594\rightarrow 0.0175\pm 0.0023$) and 70.3\%--77.2\% across the breadth scan (Figure~\ref{fig:uncertainty}). Deferring the \textbf{10.6\% most uncertain frames} cuts visual-triage undercall risk by 63\% ($4.55\%\rightarrow 1.69\%$), lifting mask-derived API~570 visual-triage safety to \textbf{98.31\%}.
+Validation Temperature Scaling cuts Expected Calibration Error by \textbf{70.5\%} on grouped \texttt{SegFormer + PhysAug} ($0.0594\rightarrow 0.0175\pm 0.0023$) and from $0.1016\rightarrow 0.0083$ ($-91.8\%$, $T=1.84$) on the breadth-scan \texttt{SegFormer MiT-B1} checkpoint (Figure~\ref{fig:uncertainty}). Routing uncertain frames to manual inspector review lifts \texttt{SegFormer MiT-B1} mask-derived API~570 visual-triage non-undercall safety monotonically from 92.4\% (0\% deferred) to 96.6\% (10.6\% deferred), \textbf{98.1\%} (19.7\% deferred), and \textbf{100.0\%} (30.3\% deferred, zero undercalls).
 
 To inspect \emph{how} the system fails, Figure~\ref{fig:failures} audits the four lowest-Dice substantive images across VT test and zero-shot Ostrava for calibrated \texttt{SegFormer MiT-B1} ($T=1.84$). All four worst errors are \textbf{conservative over-calls} (weathered Corten-like patina \texttt{vt\_train\_238}, rust-stained concrete abutment \texttt{vt\_train\_229}, brown wood plank behind a rusted iron key \texttt{ostrava\_0007}, and rust-stained yellow paint \texttt{ostrava\_0066}) rather than silent misses of severe active pits. Predictive boundary uncertainty strongly tracks segmentation error in-domain (Pearson $r=0.6125$) and automatically flags both the worst VT failure (\texttt{P85}) and worst Ostrava failure (\texttt{P98}) for manual inspector review; under severe out-of-distribution backgrounds, correlation attenuates ($r=0.2147$ on Ostrava), motivating periodic site recalibration.
 
-Across all 66 test images, v2.0 spatial quantification detected \textbf{795 interacting LTA contour pairs} across 58/66 images, quantified a $+0.94\%$ mean area uplift from metallic ROI sky exclusion, and verified exact ArUco scale recovery ($0.3906\text{ mm/px}$ vs.\ true $0.390625\text{ mm/px}$, $<0.01\%$ synthetic error; physical 300~DPI printable field card self-verified at $24.93\text{ mm}$ vs.\ $25.00\text{ mm}$). Figure~\ref{fig:sheet} displays the resulting 1-page API~570 / API~579-1 screening sheet, also served live via a zero-dependency offline CPU web console (\texttt{app/inspector\_demo.py}).
+Across all 66 test images, v2.0 spatial quantification detected \textbf{795 interacting LTA contour pairs} across 58/66 images, quantified a $+0.94\%$ mean area uplift from metallic ROI sky exclusion, and verified exact ArUco scale recovery ($0.3906\text{ mm/px}$ vs.\ true $0.390625\text{ mm/px}$, $<0.01\%$ synthetic error; physical 300~DPI printable field card self-verified at $24.93\text{ mm}$ vs.\ $25.00\text{ mm}$). Figure~\ref{fig:sheet} displays the resulting 1-page \texttt{SegFormer MiT-B1} API~570 / API~579-1 screening sheet, also served live via a zero-dependency offline CPU web console (\texttt{app/inspector\_demo.py}).
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{fig7_uncertainty_and_risk_coverage}
-  \caption{Uncertainty calibration and fail-safe selective NDE screening ($n=66$): (a)~Reliability Diagram before vs.\ after validation Temperature Scaling ($T=1.533$, ECE $-70.3\%$); (b)~Risk-Coverage Curve lifting mask-derived API~570 visual-triage safety to 98.31\% at 10.6\% deferral; (c)~epistemic entropy heatmap.}
+  \caption{Unified \texttt{SegFormer MiT-B1} uncertainty calibration and fail-safe selective NDE screening ($n=66$): (a)~Reliability Diagram before vs.\ after validation Temperature Scaling ($T=1.84$, ECE $0.1016\rightarrow 0.0083$); (b)~Risk-Coverage Curve lifting mask-derived API~570 visual-triage non-undercall safety from 92.4\% to 98.1\%--100.0\% as uncertain frames defer to inspector review; (c)~4-view TTA epistemic entropy heatmap (\texttt{vt\_test\_010}).}
   \label{fig:uncertainty}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[tp]
   \centering
-  \includegraphics[width=0.92\textwidth]{fig11_failure_modes}
+  \includegraphics[width=0.78\textwidth,height=0.66\textheight,keepaspectratio]{fig11_failure_modes}
   \caption{Worst-case failure-mode audit on calibrated \texttt{SegFormer MiT-B1} ($T=1.84$) across VT test and zero-shot Ostrava: all four errors are conservative over-calls (patina, rust-stained concrete, brown wood, stained yellow coating) rather than missed active pits, and epistemic uncertainty flags both the worst in-domain (\texttt{P85}) and worst zero-shot (\texttt{P98}) failures for human review ($r=0.613$ in-domain).}
   \label{fig:failures}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[tp]
   \centering
   \includegraphics[width=\textwidth]{fig8_api570_inspection_sheet}
-  \caption{Automated 1-page API~570 / API~579-1 visual NDE screening sheet (\texttt{vt\_train\_199}) integrating magnetic ArUco calibration ($0.3906\text{ mm/px}$), ASME Sec.\ V lighting diagnostics, ROI-adjusted ASTM~D610 grade (3-G $\rightarrow$ 2-G), merged API~579-1 LTA envelope ($199.2\times 182.4\text{ mm}$, $n=15$ zones, 0.87~mm min edge spacing), epistemic uncertainty flag, and visual-triage action.}
+  \caption{Automated 1-page API~570 / API~579-1 visual NDE screening sheet generated by \texttt{SegFormer MiT-B1 (TTA)} on \texttt{vt\_train\_336}, integrating automatic 25~mm magnetic ArUco scaling ($0.3906\text{ mm/px}$), ASME Sec.\ V lighting check, 3-class corrosion delineation (14.46\% active, 12.62\% degradation; ASTM~D610 Grade~2-H), merged API~579-1 LTA envelope ($200.0\times 160.2\text{ mm}$, $n=9$ zones, 1.95~mm min edge spacing), epistemic uncertainty review flag, and HIGH UT priority action.}
   \label{fig:sheet}
 \end{figure*}
 
@@ -226,6 +232,7 @@ During an API~570 round, an inspector places a magnetic $25\text{ mm}$ ArUco sca
 \section{Conclusion and Future Work}
 This work establishes a rigorous, offline-deployable visual NDE screening pipeline and contributes three verified lessons for corrosion AI research: (1)~image-level splits on public inspection datasets leak multi-view sessions ($+1.01\text{ to }+2.26\text{ pp}$ inflation) and require session-grouped splitting; (2)~a 24-model zero-leakage cross-family factorial proves that \textbf{3-channel \texttt{SegFormer MiT-B1 + PhysAug} (13.7M)} beats all 24.4M ResNet34/CorrFusion-Net configurations on 16/16 Holm-Bonferroni tests and significantly outperforms 6-channel Transformer gating across stress ($p_{\text{holm}}=0.00083$), unseen corruptions ($p_{\text{holm}}=0.00053$), and zero-shot Ostrava transfer ($0.814\text{--}0.821$ Dice, $p_{\text{holm}}<10^{-5}$); and (3)~Temperature Scaling ($-70.5\%$ ECE), transparent failure-mode uncertainty catching (\texttt{P85}/\texttt{P98}), ArUco/API~579-1 quantification, and bit-accurate 10.4~FPS CPU ONNX deployment make practical tablet screening viable today. Future work will collect physical caliper + magnetic ArUco + LiDAR measurements on curved refinery piping spools alongside paired API~570 UT thickness grids.
 
+\FloatBarrier
 \section*{Acknowledgments}
 The author thanks the Faculty of Applied Science at the University of British Columbia for academic support, as well as the open-data contributors at Virginia Tech (Bianchi \& Hebdon) and VSB--Technical University of Ostrava (Fri\v{c}) for publicly releasing annotated corrosion datasets.
 

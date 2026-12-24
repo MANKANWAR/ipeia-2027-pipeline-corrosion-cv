@@ -198,7 +198,7 @@ def _evaluate_uncertainty_summary(
     else:
         if defect_norm >= 0.35 or mean_norm >= 0.25:
             short = "LOW CONFIDENCE"
-            review_status = "LOW — API 570 Human Review Required"
+            review_status = "LOW — API 570 Inspector Review"
             col = "#b91c1c"
         elif defect_norm >= 0.18 or mean_norm >= 0.12:
             short = "MODERATE CONF."
@@ -749,7 +749,7 @@ def generate_api570_inspection_sheet(
         ("Interacting LTA Pairs:", f"{num_pairs} {pair_lbl}  →  {num_lta_groups} {grp_lbl} ({num_merged_lta} merged)", "#b45309" if num_pairs > 0 else "#0f172a"),
         ("Largest LTA Envelope:", lta_env_str, "#0f172a"),
         ("Envelope Members:", lta_mem_str, "#334155"),
-        ("AI Confidence / Review:", _truncate(unc_info["review_status"], 34), unc_info["color"]),
+        ("AI Confidence / Review:", _truncate(unc_info["review_status"], 38), unc_info["color"]),
     ]
     _draw_kv_column(div2_x + 0.014, 0.964, "API 579-1 LTA INTERACTION & AI CONFIDENCE", col3_rows)
 

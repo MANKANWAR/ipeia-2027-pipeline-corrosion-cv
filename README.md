@@ -19,10 +19,10 @@ Auditing the Virginia Tech structural steel dataset (`DOI: 10.7294/16624663`, 44
 | **SegFormer (3-Ch, +PhysAug)** | 13.7M | 0.6659 ± 0.0043 | 97.40 ± 1.81% | 0.0175 ± 0.0023 | **0.6253 ± 0.0067** | **0.6080 ± 0.0028** | 0.8138 ± 0.0224 (0.701) | **95.8 ms (10.4 FPS)** |
 | CorrFusion-Former (6-Ch, No Aug) | 13.7M | 0.6629 ± 0.0172 | 96.36 ± 0.91% | 0.0184 ± 0.0043 | 0.6015 ± 0.0316 | 0.5849 ± 0.0140 | 0.7707 ± 0.0941 (0.542) | 119.3 ms (8.4 FPS) |
 | CorrFusion-Former (6-Ch, +PhysAug) | 13.7M | 0.6559 ± 0.0142 | 96.88 ± 1.56% | 0.0193 ± 0.0018 | 0.6016 ± 0.0221 | 0.5850 ± 0.0040 | 0.7947 ± 0.0486 (0.656) | 119.3 ms (8.4 FPS) |
-| ResNet34 U-Net (3-Ch, No PhysAug) | 24.4M | 0.6567 ± 0.0039 | 96.88 ± 0.00% | 0.0210 ± 0.0048 | 0.5856 ± 0.0107 | 0.5495 ± 0.0127 | 0.7269 ± 0.0058 (0.355) | 139.8 ms (7.2 FPS) |
-| ResNet34 U-Net (3-Ch, +PhysAug) | 24.4M | 0.6399 ± 0.0008 | **98.44 ± 0.00%** | 0.0218 ± 0.0029 | 0.5738 ± 0.0102 | 0.5470 ± 0.0230 | 0.7303 ± 0.0211 (0.381) | 139.8 ms (7.2 FPS) |
-| CorrFusion-Net (6-Ch, No PhysAug) | 24.4M | 0.6472 ± 0.0124 | 97.40 ± 0.90% | 0.0214 ± 0.0036 | 0.5741 ± 0.0134 | 0.5472 ± 0.0087 | 0.7168 ± 0.0678 (0.320) | 190.0 ms (5.3 FPS) |
-| CorrFusion-Net (6-Ch, +PhysAug) | 24.4M | 0.6452 ± 0.0070 | 96.36 ± 0.90% | 0.0219 ± 0.0022 | 0.5871 ± 0.0111 | 0.5586 ± 0.0159 | 0.7443 ± 0.0430 (0.428) | 190.0 ms (5.3 FPS) |
+| ResNet34 U-Net (3-Ch, No PhysAug) | 24.4M | 0.6567 ± 0.0039 | 96.88 ± 0.00% | 0.0240 ± 0.0065 | 0.5856 ± 0.0107 | 0.5495 ± 0.0127 | 0.7269 ± 0.0058 (0.355) | 139.8 ms (7.2 FPS) |
+| ResNet34 U-Net (3-Ch, +PhysAug) | 24.4M | 0.6399 ± 0.0008 | **98.44 ± 0.00%** | 0.0239 ± 0.0068 | 0.5738 ± 0.0102 | 0.5470 ± 0.0230 | 0.7303 ± 0.0211 (0.381) | 139.8 ms (7.2 FPS) |
+| CorrFusion-Net (6-Ch, No PhysAug) | 24.4M | 0.6472 ± 0.0124 | 97.40 ± 1.81% | 0.0218 ± 0.0043 | 0.5741 ± 0.0134 | 0.5472 ± 0.0087 | 0.7168 ± 0.0678 (0.320) | 190.0 ms (5.3 FPS) |
+| CorrFusion-Net (6-Ch, +PhysAug) | 24.4M | 0.6452 ± 0.0070 | 96.36 ± 0.91% | 0.0231 ± 0.0035 | 0.5871 ± 0.0111 | 0.5586 ± 0.0159 | 0.7443 ± 0.0430 (0.428) | 190.0 ms (5.3 FPS) |
 
 - **16/16 Cross-Family Holm-Bonferroni Wins:** `SegFormer 3-Ch + PhysAug` (`13.7M`, `95.8 ms` CPU) significantly beats ALL four `24.4M` CNN cells across Clean (`p_holm ≤ 0.015`), In-Family Stress (`p_holm ≤ 1.5e-7`), Out-of-Family Corruptions (`p_holm ≤ 1.8e-9`), and Zero-Shot Ostrava (`p_holm ≤ 0.017`).
 - **De-Confounded Within-Family Insight:** On Vision Transformers, training-time `PhysAug` significantly improves unseen corruptions (`p_holm = 0.0364`; steam haze `+2.88 pp`, JPEG `+2.03 pp`) while 6-ch CIELAB gating degrades robustness (`p_holm ≤ 0.00083`) and Ostrava transfer (`p_holm < 1e-5`). On CNNs, `Gate × PhysAug` shows a positive interaction (`CorrFusion-Net + PhysAug` modestly edges raw CNNs, `p_holm ≥ 0.096`), yet even the best 6-ch CNN trails 3-ch `SegFormer + PhysAug` by `3.8–7.0 pp`.

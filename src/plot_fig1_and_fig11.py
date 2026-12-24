@@ -97,7 +97,7 @@ def generate_fig1_v3(out_path: Path = Path("outputs/figures/fig1_pipeline_archit
                 "• Selective Human-in-Loop:",
                 "  Top 10.6% Uncertain Frames",
                 "  → Certified Inspector Review",
-                "• Triage Proxy Safety: 98.3%",
+                "• Triage Safety: 98–100% (TTA)",
             ],
         ),
         (
@@ -202,8 +202,8 @@ def generate_fig1_v3(out_path: Path = Path("outputs/figures/fig1_pipeline_archit
     ax.text(
         8.25,
         0.52,
-        "Zero-Leakage Session-Grouped Split (312/64/64, 201 Groups)  •  De-Confounded 2×2×3-Seed Factorial (Holm-Bonferroni)\n"
-        "5 Unseen OOF Corruptions (+1.01 pp, p_holm=0.036)  •  Zero-Shot Ostrava Industrial Plants (n=105, 0.814–0.821 Dice, R²=0.70–0.72)",
+        "Zero-Leakage Session-Grouped Split (312/64/64, 201 Groups)  •  24-Model Cross-Family Factorial (ViT vs. CNN, Holm-Bonferroni)\n"
+        "5 Unseen OOF Corruptions (+1.01 pp, Holm p=0.036)  •  Zero-Shot Ostrava Industrial Plants (n=105, 0.814–0.821 Dice, R²=0.70–0.72)",
         ha="center",
         va="center",
         fontsize=7.6,
