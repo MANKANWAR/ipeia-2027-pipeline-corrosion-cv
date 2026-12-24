@@ -52,7 +52,10 @@ PYTHONPATH=. .venv/bin/python app/inspector_demo.py --smoke-test
 ```text
 Research IPEIA/
 ├── app/inspector_demo.py                # Zero-dependency offline CPU ONNX inspector web app
-├── assets/aruco_25mm_field_card.png     # Exact-scale 300 DPI printable 25.0 mm ArUco field card
+├── assets/
+│   ├── aruco_25mm_field_card.png        # Exact-scale 300 DPI printable 25.0 mm ArUco field card
+│   ├── ubc_logo.png                     # Official UBC logo used on the 48"×48" IPEIA poster
+│   └── github_qr_code.png               # Scannable QR code linking to this repository
 ├── configs/default.yaml                 # Centralized seeds, preprocessing, model & API 570 parameters
 ├── data/
 │   ├── README.md                        # In-domain (VT 10.7294/16624663) & external Ostrava docs
@@ -76,6 +79,8 @@ Research IPEIA/
 │   ├── main.md                          # Synchronized Markdown paper
 │   └── references.bib                   # 33 verified BibTeX references
 ├── poster/
+│   ├── IPEIA_2027_STPT1076_Poster.pptx  # Print-ready 48"×48" official IPEIA Student Poster (UBC)
+│   ├── IPEIA_2027_STPT1076_Poster_preview.png # High-res visual verification render of final poster
 │   ├── poster_content.md                # 400–500 word IPEIA 2027 Student Poster copy
 │   └── judge_pitch_and_booth_guide.md   # 90-second judge pitch, layout map & booth demo checklist
 ├── src/
@@ -89,6 +94,7 @@ Research IPEIA/
 │   ├── uncertainty.py                   # Temp scaling, 4-view TTA, Risk-Coverage, bootstrap CIs & Holm
 │   ├── quantify.py                      # v2.0 ArUco calibration, API 579-1 LTA grouping & ROI grading
 │   ├── inspection_report.py             # 300 DPI 1-page API 570 visual NDE report generator
+│   ├── build_ipeia_poster.py            # Programmatic 48"×48" official IPEIA PPTX poster builder
 │   └── export_edge_onnx.py              # Offline ONNX FP32/FP16/INT8 export, parity & CPU benchmark
 ├── tests/                               # 34/34 unit tests (uncertainty, quantify_v2, edge_onnx, v3_rigor)
 └── requirements.txt

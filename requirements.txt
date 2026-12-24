@@ -19,3 +19,5 @@ ipykernel>=6.29
 onnx>=1.16
 onnxscript>=0.1
 onnxruntime>=1.19
+python-pptx>=1.0
+qrcode>=8.0
