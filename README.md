@@ -72,7 +72,7 @@ Research IPEIA/
 │   ├── edge_onnx/edge_benchmark.json    # 6-model FP32/FP16/INT8 CPU ONNX benchmark (.onnx ignored)
 │   ├── factorial_v3/                    # 12-run Transformer factorial JSON & Holm CSVs (.pt ignored)
 │   ├── factorial_v3_cnn/                # 12-run CNN factorial JSON, Holm CSVs & cross-family stats
-│   ├── figures/                         # 11 x 300 DPI publication figures (fig1..fig11)
+│   ├── figures/                         # 11 x 300 DPI paper figures (fig1..fig11) + 5 poster-scale figures (poster/)
 │   └── tables/                          # benchmark_v2, leakage_audit, failure_mode_audit, edge_deployment
 ├── paper/
 │   ├── main.tex                         # Overleaf-ready two-column LaTeX paper (0 lint errors)
@@ -94,6 +94,7 @@ Research IPEIA/
 │   ├── uncertainty.py                   # Temp scaling, 4-view TTA, Risk-Coverage, bootstrap CIs & Holm
 │   ├── quantify.py                      # v2.0 ArUco calibration, API 579-1 LTA grouping & ROI grading
 │   ├── inspection_report.py             # 300 DPI 1-page API 570 visual NDE report generator
+│   ├── build_poster_figures.py          # Generates 5 dedicated large-font 300 DPI poster figures
 │   ├── build_ipeia_poster.py            # Programmatic 48"×48" official IPEIA PPTX poster builder
 │   └── export_edge_onnx.py              # Offline ONNX FP32/FP16/INT8 export, parity & CPU benchmark
 ├── tests/                               # 34/34 unit tests (uncertainty, quantify_v2, edge_onnx, v3_rigor)
