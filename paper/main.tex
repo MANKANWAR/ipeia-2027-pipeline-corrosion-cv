@@ -52,7 +52,7 @@ Classical preprocessing isolates iron-oxide chromaticity via HSV and CIELAB spac
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig1_pipeline_architecture.png}
+  \includegraphics[width=\textwidth]{fig1_pipeline_architecture}
   \caption{Verified v3.0 end-to-end automated corrosion inspection architecture integrating training-time photometric randomization (Stage~1), GPU-free CPU ONNX \texttt{SegFormer MiT-B1} inference (Stage~2), temperature-scaled epistemic uncertainty gating (Stage~3), and ArUco-calibrated API~570 / API~579-1 spatial quantification (Stage~4).}
   \label{fig:architecture}
 \end{figure*}
@@ -83,7 +83,7 @@ Statistical comparisons report 3-seed $\text{mean}\pm\text{SD}$, 2,000-resample 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig10_factorial_and_leakage_rigor.png}
+  \includegraphics[width=\textwidth]{fig10_factorial_and_leakage_rigor}
   \caption{Methodological rigor audit: (a)~same-session leakage inflates mIoU by $+1.01$ to $+2.26\text{ pp}$ on the original image-level test split ($n=36$ shared vs.\ $n=30$ disjoint); (b)~complete 24-model cross-family zero-leakage factorial ($n=64$ grouped test \& $n=105$ Ostrava, 3 seeds each) with Holm-Bonferroni significance; (c)~3-seed unseen out-of-family corruption profiles comparing Vision Transformers (solid) vs.\ CNNs (dashed).}
   \label{fig:rigor}
 \end{figure*}
@@ -185,7 +185,7 @@ Table~\ref{tab:edge_onnx} and Figure~\ref{fig:edge_onnx} benchmark GPU-free ARM6
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig9_edge_onnx_deployment.png}
+  \includegraphics[width=\textwidth]{fig9_edge_onnx_deployment}
   \caption{Offline ARM64 CPU-only ONNX deployment benchmark (Opset~18, 8 threads): (a)~PyTorch vs.\ ONNX Runtime latency showing 5.61--5.91$\times$ Vision Transformer acceleration and explicit 6-channel preprocessing overhead; (b)~single-file FP32$\rightarrow$FP16 footprint vs.\ bit-accurate held-out 3-class mIoU parity ($n=66$).}
   \label{fig:edge_onnx}
 \end{figure*}
@@ -199,21 +199,21 @@ Across all 66 test images, v2.0 spatial quantification detected \textbf{795 inte
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig7_uncertainty_and_risk_coverage.png}
+  \includegraphics[width=\textwidth]{fig7_uncertainty_and_risk_coverage}
   \caption{Uncertainty calibration and fail-safe selective NDE screening ($n=66$): (a)~Reliability Diagram before vs.\ after validation Temperature Scaling ($T=1.533$, ECE $-70.3\%$); (b)~Risk-Coverage Curve lifting mask-derived API~570 visual-triage safety to 98.31\% at 10.6\% deferral; (c)~epistemic entropy heatmap.}
   \label{fig:uncertainty}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{fig11_failure_modes.png}
+  \includegraphics[width=0.92\textwidth]{fig11_failure_modes}
   \caption{Worst-case failure-mode audit on calibrated \texttt{SegFormer MiT-B1} ($T=1.84$) across VT test and zero-shot Ostrava: all four errors are conservative over-calls (patina, rust-stained concrete, brown wood, stained yellow coating) rather than missed active pits, and epistemic uncertainty flags both the worst in-domain (\texttt{P85}) and worst zero-shot (\texttt{P98}) failures for human review ($r=0.613$ in-domain).}
   \label{fig:failures}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig8_api570_inspection_sheet.png}
+  \includegraphics[width=\textwidth]{fig8_api570_inspection_sheet}
   \caption{Automated 1-page API~570 / API~579-1 visual NDE screening sheet (\texttt{vt\_train\_199}) integrating magnetic ArUco calibration ($0.3906\text{ mm/px}$), ASME Sec.\ V lighting diagnostics, ROI-adjusted ASTM~D610 grade (3-G $\rightarrow$ 2-G), merged API~579-1 LTA envelope ($199.2\times 182.4\text{ mm}$, $n=15$ zones, 0.87~mm min edge spacing), epistemic uncertainty flag, and visual-triage action.}
   \label{fig:sheet}
 \end{figure*}
@@ -229,7 +229,7 @@ This work establishes a rigorous, offline-deployable visual NDE screening pipeli
 \section*{Acknowledgments}
 The author thanks the Faculty of Applied Science at the University of British Columbia for academic support, as well as the open-data contributors at Virginia Tech (Bianchi \& Hebdon) and VSB--Technical University of Ostrava (Fri\v{c}) for publicly releasing annotated corrosion datasets.
 
-\bibliographystyle{IEEEtran}
+\bibliographystyle{IEEEtranN}
 \bibliography{references}
 
 \end{document}
