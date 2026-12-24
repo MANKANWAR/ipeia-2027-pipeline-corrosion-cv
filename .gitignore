@@ -31,3 +31,5 @@ paper/*.toc
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
+paper/*.zip
+poster/~$*.pptx

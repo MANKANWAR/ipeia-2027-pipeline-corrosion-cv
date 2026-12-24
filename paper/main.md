@@ -1,7 +1,8 @@
 # Robust, Uncertainty-Aware Computer Vision for External Pipeline Corrosion Screening: Leakage-Safe 24-Model Cross-Family Factorial, Failure Analysis, Offline Edge Deployment, and API 570 / API 579-1 Quantification
 
 **2027 IPEIA Conference & Exhibition — Student Poster Track (Submission ID: STPT-1076)**  
-**Author:** Mankanwar Singh
+**Author:** Mankanwar Singh  
+**Affiliation:** Faculty of Applied Science, University of British Columbia (`smankanwar0@gmail.com`)
 
 ---
 

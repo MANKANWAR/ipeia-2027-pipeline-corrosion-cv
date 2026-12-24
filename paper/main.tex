@@ -19,6 +19,8 @@
 
 \author{
   Mankanwar Singh\\
+  Faculty of Applied Science, University of British Columbia\\
+  \texttt{smankanwar0@gmail.com}\\
   \textit{2027 IPEIA Conference \& Exhibition --- Student Poster Track (Submission ID: STPT-1076)}
 }
 
@@ -223,6 +225,9 @@ During an API~570 round, an inspector places a magnetic $25\text{ mm}$ ArUco sca
 
 \section{Conclusion and Future Work}
 This work establishes a rigorous, offline-deployable visual NDE screening pipeline and contributes three verified lessons for corrosion AI research: (1)~image-level splits on public inspection datasets leak multi-view sessions ($+1.01\text{ to }+2.26\text{ pp}$ inflation) and require session-grouped splitting; (2)~a 24-model zero-leakage cross-family factorial proves that \textbf{3-channel \texttt{SegFormer MiT-B1 + PhysAug} (13.7M)} beats all 24.4M ResNet34/CorrFusion-Net configurations on 16/16 Holm-Bonferroni tests and significantly outperforms 6-channel Transformer gating across stress ($p_{\text{holm}}=0.00083$), unseen corruptions ($p_{\text{holm}}=0.00053$), and zero-shot Ostrava transfer ($0.814\text{--}0.821$ Dice, $p_{\text{holm}}<10^{-5}$); and (3)~Temperature Scaling ($-70.5\%$ ECE), transparent failure-mode uncertainty catching (\texttt{P85}/\texttt{P98}), ArUco/API~579-1 quantification, and bit-accurate 10.4~FPS CPU ONNX deployment make practical tablet screening viable today. Future work will collect physical caliper + magnetic ArUco + LiDAR measurements on curved refinery piping spools alongside paired API~570 UT thickness grids.
+
+\section*{Acknowledgments}
+The author thanks the Faculty of Applied Science at the University of British Columbia for academic support, as well as the open-data contributors at Virginia Tech (Bianchi \& Hebdon) and VSB--Technical University of Ostrava (Fri\v{c}) for publicly releasing annotated corrosion datasets.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
